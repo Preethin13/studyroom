@@ -1,0 +1,70 @@
+{
+  "course": "18.404",
+  "note": "This is the class plan from the course calendar. Each item is tied to a lecture. The calendar does not give a clock time.",
+  "grading": [
+    {
+      "activity": "Homework",
+      "weight": "35%",
+      "detail": "6 biweekly problem sets. Writeups are individual."
+    },
+    {
+      "activity": "Quizzes",
+      "weight": "25%",
+      "detail": "Given during each live lecture and following each recorded lecture"
+    },
+    {
+      "activity": "Midterm exam",
+      "weight": "15%",
+      "detail": "During a class session. Open book and open notes."
+    },
+    {
+      "activity": "Final exam",
+      "weight": "25%",
+      "detail": "During finals week. Open book and open notes."
+    }
+  ],
+  "rules": [
+    "Lectures meet twice a week for 1.5 hours. Recitation is once a week for 1 hour.",
+    "There are 6 biweekly problem sets. Thinking together is allowed. The writeup is individual.",
+    "The exams are open book and open notes. The notes are the textbook and notes from lecture and recitation."
+  ],
+  "sessions": [
+    {"number": 1, "topic": "Introduction, Finite Automata, Regular Expressions", "key_date": null},
+    {"number": 2, "topic": "Nondeterminism, Closure Properties, Regular Expressions to Finite Automata", "key_date": null},
+    {"number": 3, "topic": "The Regular Pumping Lemma, Finite Automata to Regular Expressions, CFGs", "key_date": null},
+    {"number": 4, "topic": "Pushdown Automata, CFG and PDA", "key_date": null},
+    {"number": 5, "topic": "The CF Pumping Lemma, Turing Machines", "key_date": "Homework 1 due"},
+    {"number": 6, "topic": "TM Variants, the Church-Turing Thesis", "key_date": null},
+    {"number": 7, "topic": "Decision Problems for Automata and Grammars", "key_date": null},
+    {"number": 8, "topic": "Undecidability", "key_date": null},
+    {"number": 9, "topic": "Reducibility", "key_date": "Homework 2 due"},
+    {"number": 10, "topic": "The Computation History Method", "key_date": null},
+    {"number": 11, "topic": "The Recursion Theorem and Logic", "key_date": null},
+    {"number": 12, "topic": "Time Complexity", "key_date": "Homework 3 due"},
+    {"number": 13, "topic": "Midterm Exam", "key_date": null},
+    {"number": 14, "topic": "P and NP, SAT, Poly-time Reducibility", "key_date": null},
+    {"number": 15, "topic": "NP-Completeness", "key_date": null},
+    {"number": 16, "topic": "Cook-Levin Theorem", "key_date": "Homework 4 due"},
+    {"number": 17, "topic": "Space Complexity, PSPACE, Savitch's Theorem", "key_date": null},
+    {"number": 18, "topic": "PSPACE-Completeness", "key_date": null},
+    {"number": 19, "topic": "Games, Generalized Geography", "key_date": null},
+    {"number": 20, "topic": "L and NL, NL = coNL", "key_date": "Homework 5 due"},
+    {"number": 21, "topic": "Hierarchy Theorems", "key_date": null},
+    {"number": 22, "topic": "Provably Intractable Problems, Oracles", "key_date": null},
+    {"number": 23, "topic": "Probabilistic Computation, BPP", "key_date": null},
+    {"number": 24, "topic": "Probabilistic Computation (cont.)", "key_date": null},
+    {"number": 25, "topic": "Interactive Proof Systems, IP", "key_date": "Homework 6 due"},
+    {"number": 26, "topic": "coNP is in IP", "key_date": null},
+    {"number": 27, "topic": "Final Exam", "key_date": null}
+  ],
+  "deadlines": [
+    {"id": "toc-hw1", "title": "Homework 1", "session": 5, "kind": "homework", "file": "hw1.pdf", "date": null, "problems": []},
+    {"id": "toc-hw2", "title": "Homework 2", "session": 9, "kind": "homework", "file": "hw2.pdf", "date": null, "problems": []},
+    {"id": "toc-hw3", "title": "Homework 3", "session": 12, "kind": "homework", "file": "hw3.pdf", "date": null, "problems": []},
+    {"id": "toc-midterm", "title": "Midterm exam", "session": 13, "kind": "exam", "file": null, "date": null, "problems": []},
+    {"id": "toc-hw4", "title": "Homework 4", "session": 16, "kind": "homework", "file": "hw4.pdf", "date": null, "problems": []},
+    {"id": "toc-hw5", "title": "Homework 5", "session": 20, "kind": "homework", "file": "hw5.pdf", "date": null, "problems": []},
+    {"id": "toc-hw6", "title": "Homework 6", "session": 25, "kind": "homework", "file": "hw6.pdf", "date": null, "problems": []},
+    {"id": "toc-final", "title": "Final exam", "session": 27, "kind": "exam", "file": null, "date": null, "problems": []}
+  ]
+}

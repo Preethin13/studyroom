@@ -1,0 +1,49 @@
+[project]
+name = "course-assistant"
+version = "0.1.0"
+description = "Local, citation-first assistant over MIT 6.0001 course files, with a speech vs. slide-text vs. slide-image retrieval study."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "numpy",
+    "torch",
+    "transformers",
+    "faiss-cpu",
+    "anthropic",
+    "pypdf",
+    "pypdfium2",
+    "pillow",
+]
+
+[project.optional-dependencies]
+# Slide-image embeddings (the later image-retrieval comparison).
+ml = [
+    "open-clip-torch",
+]
+dev = [
+    "pytest",
+    "httpx",
+    "ruff",
+]
+
+[tool.setuptools]
+packages = ["backend", "ingestion", "qa"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "qa"]
+python_files = ["test_*.py"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+extend-exclude = ["course", "data", "training", "frontend", "watcher", ".venv", ".pydeps"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E501", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"backend/ask.py" = ["E402"]  # sys.path bootstrap before sibling-package import

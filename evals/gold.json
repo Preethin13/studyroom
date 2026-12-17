@@ -1,0 +1,47 @@
+[
+  {
+    "id": "language",
+    "question": "What programming language does this course use?",
+    "scopes": {
+      "speech": {"expect": "refuse"},
+      "slides": {"expect": "refuse"},
+      "all": {"expect": "answer", "source_type": "dataset", "any_of": ["python 3.5"]}
+    }
+  },
+  {
+    "id": "ps0",
+    "question": "When is problem set 0 due?",
+    "scopes": {
+      "speech": {"expect": "refuse"},
+      "slides": {"expect": "refuse"},
+      "all": {"expect": "answer", "source_type": "report", "any_of": ["september 13"]}
+    }
+  },
+  {
+    "id": "options",
+    "question": "What are the three project options?",
+    "scopes": {
+      "speech": {"expect": "refuse"},
+      "slides": {"expect": "refuse"},
+      "all": {"expect": "answer", "source_type": "project_option", "any_of": ["slide text"]}
+    }
+  },
+  {
+    "id": "repository",
+    "question": "What is the URL of the starter repository?",
+    "scopes": {
+      "speech": {"expect": "refuse"},
+      "slides": {"expect": "refuse"},
+      "all": {"expect": "answer", "source_type": "repository", "any_of": ["do not contain"]}
+    }
+  },
+  {
+    "id": "france",
+    "question": "What is the capital of France?",
+    "scopes": {
+      "speech": {"expect": "refuse"},
+      "slides": {"expect": "refuse"},
+      "all": {"expect": "refuse"}
+    }
+  }
+]

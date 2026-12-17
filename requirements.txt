@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+numpy
+torch
+transformers
+faiss-cpu
+anthropic
+pypdf
+pypdfium2
+pillow
+open-clip-torch

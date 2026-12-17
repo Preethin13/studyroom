@@ -1,0 +1,6609 @@
+1
+00:00:00,000 --> 00:00:01,984
+[SQUEAKING]
+
+2
+00:00:01,984 --> 00:00:03,968
+[RUSTLING]
+
+3
+00:00:03,968 --> 00:00:05,456
+[CLICKING]
+
+4
+00:00:05,456 --> 00:00:25,300
+
+
+5
+00:00:25,300 --> 00:00:28,030
+MICHAEL SIPSER: Hi, everybody.
+
+6
+00:00:28,030 --> 00:00:31,690
+Glad to have you all
+back for our next
+
+7
+00:00:31,690 --> 00:00:37,780
+to last installment of
+theory of computation.
+
+8
+00:00:37,780 --> 00:00:45,730
+Today, we are going to embark
+on the very last big topic
+
+9
+00:00:45,730 --> 00:00:51,150
+for the semester, and
+that is, in some ways,
+
+10
+00:00:51,150 --> 00:00:57,210
+going to be following on what
+we started a couple of lectures
+
+11
+00:00:57,210 --> 00:01:00,450
+back when we looked at
+probabilistic Turing
+
+12
+00:01:00,450 --> 00:01:05,459
+machines and probabilistic
+computation and its associated
+
+13
+00:01:05,459 --> 00:01:07,900
+class BPP.
+
+14
+00:01:07,900 --> 00:01:12,670
+Now what we're going to
+discuss is, in some sense,
+
+15
+00:01:12,670 --> 00:01:17,350
+a probabilistic version of NP.
+
+16
+00:01:17,350 --> 00:01:18,820
+And that's going
+to be a complexity
+
+17
+00:01:18,820 --> 00:01:22,810
+class called IP, which stands
+for Interactive Proof systems.
+
+18
+00:01:22,810 --> 00:01:26,080
+
+
+19
+00:01:26,080 --> 00:01:28,320
+And so we're going
+to present that model
+
+20
+00:01:28,320 --> 00:01:32,890
+and look at a
+couple of examples.
+
+21
+00:01:32,890 --> 00:01:35,010
+I would just like to
+say at the beginning
+
+22
+00:01:35,010 --> 00:01:38,710
+that this model is a
+very important one.
+
+23
+00:01:38,710 --> 00:01:41,550
+It really has been
+the starting point
+
+24
+00:01:41,550 --> 00:01:47,140
+for a great deal of research
+in complexity theory.
+
+25
+00:01:47,140 --> 00:01:49,420
+So we're just really going
+to be touching on it,
+
+26
+00:01:49,420 --> 00:01:52,050
+but there's a lot
+more that people
+
+27
+00:01:52,050 --> 00:01:54,900
+have pursued with this model.
+
+28
+00:01:54,900 --> 00:01:59,790
+And it's also a connection
+into the cryptography field,
+
+29
+00:01:59,790 --> 00:02:04,020
+which also makes use of the
+interactive proof system model.
+
+30
+00:02:04,020 --> 00:02:09,270
+In fact, some of the
+genesis of that model
+
+31
+00:02:09,270 --> 00:02:12,630
+comes out of
+cryptography where you're
+
+32
+00:02:12,630 --> 00:02:19,170
+having multiple parties either
+communicating or, in some ways,
+
+33
+00:02:19,170 --> 00:02:26,490
+interacting to achieve
+certain goals of communication
+
+34
+00:02:26,490 --> 00:02:31,120
+or signing or passwords
+or what have you.
+
+35
+00:02:31,120 --> 00:02:35,490
+So this is both an
+applied area and also
+
+36
+00:02:35,490 --> 00:02:39,570
+one that has a lot of very
+interesting theory associated
+
+37
+00:02:39,570 --> 00:02:40,433
+to it.
+
+38
+00:02:40,433 --> 00:02:41,850
+So with that, why
+don't we-- we're
+
+39
+00:02:41,850 --> 00:02:50,200
+going to jump in and start
+out by making myself smaller
+
+40
+00:02:50,200 --> 00:02:53,920
+and just do an introduction.
+
+41
+00:02:53,920 --> 00:02:57,880
+I'm going to introduce
+the model or the concept
+
+42
+00:02:57,880 --> 00:03:02,080
+of an interactive
+proof with an example,
+
+43
+00:03:02,080 --> 00:03:07,600
+and that example involves the
+graph isomorphism problem.
+
+44
+00:03:07,600 --> 00:03:10,750
+That's the problem of testing
+whether two graphs are
+
+45
+00:03:10,750 --> 00:03:12,010
+isomorphic.
+
+46
+00:03:12,010 --> 00:03:14,500
+What do we mean by two
+graphs being isomorphic
+
+47
+00:03:14,500 --> 00:03:20,050
+is that they're really just
+the same graph with one of them
+
+48
+00:03:20,050 --> 00:03:27,480
+perhaps being relabeled or
+permuted so that they may look
+
+49
+00:03:27,480 --> 00:03:29,970
+superficially different,
+they may appear
+
+50
+00:03:29,970 --> 00:03:31,950
+with a different
+sequence of labels,
+
+51
+00:03:31,950 --> 00:03:34,810
+or the nodes are appearing
+in a different order,
+
+52
+00:03:34,810 --> 00:03:40,270
+but except for that, it's
+really just the same graph.
+
+53
+00:03:40,270 --> 00:03:43,440
+So I'm kind of illustrating that
+here if you can see those two
+
+54
+00:03:43,440 --> 00:03:46,300
+graphs here, which look
+different from each other.
+
+55
+00:03:46,300 --> 00:03:47,700
+Both on 8 nodes.
+
+56
+00:03:47,700 --> 00:03:49,890
+They are, in fact,
+the same graph
+
+57
+00:03:49,890 --> 00:03:52,980
+as I can illustrate by a
+little animation which will
+
+58
+00:03:52,980 --> 00:03:54,810
+convert this one into that one.
+
+59
+00:03:54,810 --> 00:04:04,510
+
+
+60
+00:04:04,510 --> 00:04:12,350
+So the two graphs, these
+graphs being the same,
+
+61
+00:04:12,350 --> 00:04:14,510
+we call that isomorphic.
+
+62
+00:04:14,510 --> 00:04:18,329
+So these are graphs G and H, and
+they're really the same graph.
+
+63
+00:04:18,329 --> 00:04:21,470
+So we called them
+isomorphic graphs,
+
+64
+00:04:21,470 --> 00:04:26,180
+and we have an associated
+computational problem called
+
+65
+00:04:26,180 --> 00:04:31,190
+ISO, which is given a pair
+of graphs, we'd like to know,
+
+66
+00:04:31,190 --> 00:04:32,330
+are they isomorphic or not?
+
+67
+00:04:32,330 --> 00:04:33,920
+So ISO is the
+collection of pairs
+
+68
+00:04:33,920 --> 00:04:36,380
+of graphs which are isomorphic.
+
+69
+00:04:36,380 --> 00:04:43,490
+And it's easy to see that
+this problem is an NP
+
+70
+00:04:43,490 --> 00:04:49,220
+problem because all you need to
+do in order to see or to give
+
+71
+00:04:49,220 --> 00:04:51,230
+a certificate that
+the two graphs are
+
+72
+00:04:51,230 --> 00:04:53,900
+isomorphic to each
+other is tell you--
+
+73
+00:04:53,900 --> 00:04:56,750
+it's just to say which
+nodes in the one graph
+
+74
+00:04:56,750 --> 00:05:00,390
+correspond to which other
+nodes in the other graph.
+
+75
+00:05:00,390 --> 00:05:01,950
+And then you all
+you'll need to check
+
+76
+00:05:01,950 --> 00:05:04,650
+is that the edge
+relationships are
+
+77
+00:05:04,650 --> 00:05:08,070
+consistent with that
+mapping or that isomorphism,
+
+78
+00:05:08,070 --> 00:05:08,760
+as it's called.
+
+79
+00:05:08,760 --> 00:05:11,330
+
+
+80
+00:05:11,330 --> 00:05:15,310
+So it's easy to see that
+the ISO problem is an NP.
+
+81
+00:05:15,310 --> 00:05:16,810
+And if you're not
+getting that, make
+
+82
+00:05:16,810 --> 00:05:21,670
+sure you understand because the
+whole first part of the lecture
+
+83
+00:05:21,670 --> 00:05:25,510
+will be lost if you don't
+understand this ISO problem.
+
+84
+00:05:25,510 --> 00:05:29,200
+Now, the question
+of whether you can
+
+85
+00:05:29,200 --> 00:05:36,590
+test two graphs being
+isomorphic in polynomial time
+
+86
+00:05:36,590 --> 00:05:37,580
+is not clear.
+
+87
+00:05:37,580 --> 00:05:42,530
+And in fact, that's an
+unsolved problem to this day.
+
+88
+00:05:42,530 --> 00:05:44,270
+And it's a problem
+that has generated
+
+89
+00:05:44,270 --> 00:05:48,230
+an enormous literature.
+
+90
+00:05:48,230 --> 00:05:52,220
+There are hundreds of papers on
+the graph isomorphism problem,
+
+91
+00:05:52,220 --> 00:05:58,050
+as it's called, to
+try to resolve--
+
+92
+00:05:58,050 --> 00:06:01,140
+to try to see if one can find
+a polynomial time algorithm.
+
+93
+00:06:01,140 --> 00:06:04,700
+And in fact, it was a very
+big result just in the last 10
+
+94
+00:06:04,700 --> 00:06:08,060
+years where there was
+subexponential algorithm given,
+
+95
+00:06:08,060 --> 00:06:12,950
+so that was more faster than
+the brute force search approach
+
+96
+00:06:12,950 --> 00:06:15,680
+but didn't get it all the
+way down to polynomial.
+
+97
+00:06:15,680 --> 00:06:17,690
+Now, why is there so
+much attention just
+
+98
+00:06:17,690 --> 00:06:19,820
+to this one
+particular NP problem?
+
+99
+00:06:19,820 --> 00:06:24,020
+It's because it's not known
+whether the graph isomorphism
+
+100
+00:06:24,020 --> 00:06:25,370
+problem is NP complete.
+
+101
+00:06:25,370 --> 00:06:27,920
+ISO is not known to be
+an NP complete problem,
+
+102
+00:06:27,920 --> 00:06:30,890
+and that puts it into a
+very, very small class
+
+103
+00:06:30,890 --> 00:06:34,160
+of problems in NP
+which are not known
+
+104
+00:06:34,160 --> 00:06:37,580
+to be either NP or NP complete.
+
+105
+00:06:37,580 --> 00:06:41,000
+It's kind of a curiosity
+that for NP problems,
+
+106
+00:06:41,000 --> 00:06:45,800
+almost all of them have ended up
+being in one side or the other.
+
+107
+00:06:45,800 --> 00:06:49,075
+And in fact, it's a--
+
+108
+00:06:49,075 --> 00:06:54,030
+
+
+109
+00:06:54,030 --> 00:07:00,910
+in fact, I think it's
+the only problem that
+
+110
+00:07:00,910 --> 00:07:03,820
+just involves graphs
+that's not known
+
+111
+00:07:03,820 --> 00:07:07,690
+to be either in P or an NP.
+
+112
+00:07:07,690 --> 00:07:09,730
+So I got a question here.
+
+113
+00:07:09,730 --> 00:07:12,370
+What would be in between
+exponential and polynomial?
+
+114
+00:07:12,370 --> 00:07:15,400
+For example, I don't
+remember what the bound is,
+
+115
+00:07:15,400 --> 00:07:22,490
+but it's something in the
+range of n to the log n,
+
+116
+00:07:22,490 --> 00:07:24,860
+a time complexity for
+the graph isomorphism.
+
+117
+00:07:24,860 --> 00:07:26,900
+I may be getting that wrong.
+
+118
+00:07:26,900 --> 00:07:29,000
+I don't remember exactly
+what the bound is.
+
+119
+00:07:29,000 --> 00:07:33,290
+But that's significantly
+better than 2
+
+120
+00:07:33,290 --> 00:07:37,220
+to the n or some
+exponential amount of time,
+
+121
+00:07:37,220 --> 00:07:40,260
+but it's more than
+n to any constant,
+
+122
+00:07:40,260 --> 00:07:41,930
+so it's more than
+any polynomial time.
+
+123
+00:07:41,930 --> 00:07:45,030
+
+
+124
+00:07:45,030 --> 00:07:50,030
+So another question
+of the same sort
+
+125
+00:07:50,030 --> 00:07:52,880
+is whether the complementary
+problem is an NP
+
+126
+00:07:52,880 --> 00:07:56,450
+or whether ISO is
+in coNP, or let's
+
+127
+00:07:56,450 --> 00:07:58,220
+talk about it in terms
+of the complement,
+
+128
+00:07:58,220 --> 00:08:01,490
+whether the complement
+of ISO, which I'll
+
+129
+00:08:01,490 --> 00:08:04,910
+refer to as the non-ISO
+problem, whether that's
+
+130
+00:08:04,910 --> 00:08:06,320
+known to be an NP.
+
+131
+00:08:06,320 --> 00:08:07,670
+So that's also not known.
+
+132
+00:08:07,670 --> 00:08:10,850
+
+
+133
+00:08:10,850 --> 00:08:13,490
+In other words, if I
+give you two graphs
+
+134
+00:08:13,490 --> 00:08:16,677
+and I ask you to show that
+they're not isomorphic,
+
+135
+00:08:16,677 --> 00:08:18,260
+suppose they aren't
+isomorphic and you
+
+136
+00:08:18,260 --> 00:08:20,522
+go through the effort
+of determining that
+
+137
+00:08:20,522 --> 00:08:21,980
+by a brute force
+search and now you
+
+138
+00:08:21,980 --> 00:08:26,030
+want to prove that
+they're not isomorphic,
+
+139
+00:08:26,030 --> 00:08:29,280
+well, it's not known
+to be an NP either.
+
+140
+00:08:29,280 --> 00:08:34,799
+So there's no known short
+certificate of two graphs
+
+141
+00:08:34,799 --> 00:08:36,600
+not being isomorphic.
+
+142
+00:08:36,600 --> 00:08:38,309
+We don't know how
+to do that either.
+
+143
+00:08:38,309 --> 00:08:42,539
+But there's something that's
+very interesting, nevertheless,
+
+144
+00:08:42,539 --> 00:08:47,970
+and it has to do with
+the ability for one party
+
+145
+00:08:47,970 --> 00:08:51,780
+to prove to another that graphs
+are either isomorphic or not
+
+146
+00:08:51,780 --> 00:08:52,960
+isomorphic.
+
+147
+00:08:52,960 --> 00:08:55,440
+So if you're just
+having it like a prover,
+
+148
+00:08:55,440 --> 00:08:57,270
+we haven't really
+been necessarily
+
+149
+00:08:57,270 --> 00:08:59,760
+formulating that this way
+so much in this class,
+
+150
+00:08:59,760 --> 00:09:01,770
+but this is a completely
+equivalent way
+
+151
+00:09:01,770 --> 00:09:04,290
+of formulating the
+notion of NP whether you
+
+152
+00:09:04,290 --> 00:09:07,290
+have a polynomial time
+verifier and a prover who
+
+153
+00:09:07,290 --> 00:09:08,730
+can produce certificates.
+
+154
+00:09:08,730 --> 00:09:10,830
+Say it's a powerful prover.
+
+155
+00:09:10,830 --> 00:09:14,910
+So if you have a
+problem that's in NP,
+
+156
+00:09:14,910 --> 00:09:18,360
+a prover can convince a
+polynomial time verifier
+
+157
+00:09:18,360 --> 00:09:22,380
+that strings are in the
+language if in fact they are.
+
+158
+00:09:22,380 --> 00:09:24,870
+So in the case of
+the ISO problem,
+
+159
+00:09:24,870 --> 00:09:27,510
+a prover can convince a
+polynomial time verifier
+
+160
+00:09:27,510 --> 00:09:32,950
+that graphs are isomorphic just
+by exhibiting the isomorphism.
+
+161
+00:09:32,950 --> 00:09:38,040
+Now, for the
+non-isomorphism case,
+
+162
+00:09:38,040 --> 00:09:40,260
+we don't know that
+that problem is in NP,
+
+163
+00:09:40,260 --> 00:09:43,740
+but it's still
+possible for a prover
+
+164
+00:09:43,740 --> 00:09:49,960
+to convince a verifier that
+graphs are not isomorphic
+
+165
+00:09:49,960 --> 00:09:54,010
+if you change the rules
+of the game slightly.
+
+166
+00:09:54,010 --> 00:09:57,910
+So even though the
+non-ISO problem is not
+
+167
+00:09:57,910 --> 00:10:00,400
+known to be an NP,
+a prover can still
+
+168
+00:10:00,400 --> 00:10:02,530
+convince a polynomial
+time verifier
+
+169
+00:10:02,530 --> 00:10:04,765
+that graphs are not
+isomorphic, assuming
+
+170
+00:10:04,765 --> 00:10:07,510
+they are, in fact,
+not isomorphic,
+
+171
+00:10:07,510 --> 00:10:13,310
+provided the prover
+and the verifier
+
+172
+00:10:13,310 --> 00:10:15,210
+can interact with one another.
+
+173
+00:10:15,210 --> 00:10:18,260
+So the verifier can ask
+questions of the prover,
+
+174
+00:10:18,260 --> 00:10:21,990
+and the verifier gets
+to be probabilistic.
+
+175
+00:10:21,990 --> 00:10:24,420
+So that's in this--
+
+176
+00:10:24,420 --> 00:10:26,370
+that's in a sense
+in which I mean
+
+177
+00:10:26,370 --> 00:10:30,930
+that this notion is a kind of
+a probabilistic version of NP.
+
+178
+00:10:30,930 --> 00:10:33,950
+
+
+179
+00:10:33,950 --> 00:10:34,450
+OK.
+
+180
+00:10:34,450 --> 00:10:40,950
+So let me show you
+how that's done.
+
+181
+00:10:40,950 --> 00:10:46,040
+So before we jump in to
+the method for a prover
+
+182
+00:10:46,040 --> 00:10:52,295
+to show a verifier that
+graphs are not isomorphic,
+
+183
+00:10:52,295 --> 00:10:54,330
+let's try to get a little
+clearer on the model.
+
+184
+00:10:54,330 --> 00:10:56,420
+So I'm going to first
+show it to you informally,
+
+185
+00:10:56,420 --> 00:10:57,878
+and then we'll look
+at it formally.
+
+186
+00:10:57,878 --> 00:10:59,960
+
+
+187
+00:10:59,960 --> 00:11:00,460
+OK.
+
+188
+00:11:00,460 --> 00:11:06,310
+So in interactive proofs,
+there are two parties.
+
+189
+00:11:06,310 --> 00:11:09,310
+And I'm going to think
+about them as one of them
+
+190
+00:11:09,310 --> 00:11:12,620
+is going to be the professor.
+
+191
+00:11:12,620 --> 00:11:16,700
+So the professor is going to
+play the role of the verifier,
+
+192
+00:11:16,700 --> 00:11:21,200
+in a sense, but it's
+like the one who checks.
+
+193
+00:11:21,200 --> 00:11:26,780
+And the professor, being kind of
+old and tired and teaching too
+
+194
+00:11:26,780 --> 00:11:34,870
+long maybe, can only operate in
+probabilistic polynomial time.
+
+195
+00:11:34,870 --> 00:11:37,980
+So the professor, if he wants
+to tell whether two graphs are
+
+196
+00:11:37,980 --> 00:11:41,220
+isomorphic or not,
+probabilistic polynomial time
+
+197
+00:11:41,220 --> 00:11:44,940
+doesn't seem to be enough to
+tell whether two graphs are
+
+198
+00:11:44,940 --> 00:11:47,430
+isomorphic or not
+because it seems to be
+
+199
+00:11:47,430 --> 00:11:50,480
+a more than polynomial problem.
+
+200
+00:11:50,480 --> 00:11:58,440
+However, the professor has help.
+
+201
+00:11:58,440 --> 00:12:05,370
+It has an army of
+graduate students,
+
+202
+00:12:05,370 --> 00:12:07,620
+and the graduate
+students, they're
+
+203
+00:12:07,620 --> 00:12:10,710
+not limited in the same
+way the professor is.
+
+204
+00:12:10,710 --> 00:12:12,570
+The graduate students are young.
+
+205
+00:12:12,570 --> 00:12:16,050
+They are energetic.
+
+206
+00:12:16,050 --> 00:12:17,460
+They can stay up all night.
+
+207
+00:12:17,460 --> 00:12:19,420
+They know how to code.
+
+208
+00:12:19,420 --> 00:12:23,670
+So the graduate students
+have unlimited computational
+
+209
+00:12:23,670 --> 00:12:25,838
+ability.
+
+210
+00:12:25,838 --> 00:12:28,380
+So then we're going to think of
+the graduate students playing
+
+211
+00:12:28,380 --> 00:12:31,860
+the role of the prover
+because they're not
+
+212
+00:12:31,860 --> 00:12:34,230
+limited in their
+capabilities, we'll assume.
+
+213
+00:12:34,230 --> 00:12:36,580
+The professor, on the
+other hand, is limited.
+
+214
+00:12:36,580 --> 00:12:39,120
+So the professor wants
+to know if the two
+
+215
+00:12:39,120 --> 00:12:45,780
+graphs are isomorphic, let's
+say, whatever they are.
+
+216
+00:12:45,780 --> 00:12:48,450
+Can't do it by
+himself, so he's going
+
+217
+00:12:48,450 --> 00:12:54,690
+to ask his students to figure
+out the answer and report back.
+
+218
+00:12:54,690 --> 00:12:56,490
+Now, there's only one problem.
+
+219
+00:12:56,490 --> 00:13:00,237
+The professor knows
+that students--
+
+220
+00:13:00,237 --> 00:13:02,070
+well, in the old days,
+they'd like to party.
+
+221
+00:13:02,070 --> 00:13:06,840
+I guess these days, they like
+to play computer games a lot.
+
+222
+00:13:06,840 --> 00:13:10,050
+And so they're not really that
+eager to spend all their time
+
+223
+00:13:10,050 --> 00:13:12,850
+figuring out whether
+graphs are isomorphic.
+
+224
+00:13:12,850 --> 00:13:15,790
+So he's worried that
+the students will just
+
+225
+00:13:15,790 --> 00:13:18,070
+come up with some answer
+and figure that he won't
+
+226
+00:13:18,070 --> 00:13:21,620
+be able to tell the difference.
+
+227
+00:13:21,620 --> 00:13:25,220
+So the professor does
+not trust the students.
+
+228
+00:13:25,220 --> 00:13:27,820
+It's not enough
+for the professor
+
+229
+00:13:27,820 --> 00:13:29,320
+to give the problem
+to the students
+
+230
+00:13:29,320 --> 00:13:31,487
+and just take any answer
+that they're going to give.
+
+231
+00:13:31,487 --> 00:13:34,870
+The professor wants
+to be convinced.
+
+232
+00:13:34,870 --> 00:13:38,080
+
+
+233
+00:13:38,080 --> 00:13:47,590
+So now, how could the students
+convince the professor
+
+234
+00:13:47,590 --> 00:13:49,590
+of the answer, that they've
+really done the work
+
+235
+00:13:49,590 --> 00:13:52,380
+and figured out whether the
+graphs are isomorphic or not?
+
+236
+00:13:52,380 --> 00:13:54,600
+Well, if the graphs
+are isomorphic,
+
+237
+00:13:54,600 --> 00:13:56,610
+if it turns out that the
+graphs were isomorphic
+
+238
+00:13:56,610 --> 00:13:59,230
+and the students
+figure that out,
+
+239
+00:13:59,230 --> 00:14:02,400
+then life is good
+because what are they
+
+240
+00:14:02,400 --> 00:14:05,730
+going to do to
+convince the professor?
+
+241
+00:14:05,730 --> 00:14:07,500
+They're going to hand
+over the isomorphism
+
+242
+00:14:07,500 --> 00:14:11,690
+and show, yeah,
+I mean, they are.
+
+243
+00:14:11,690 --> 00:14:13,640
+Those graphs really
+are isomorphic,
+
+244
+00:14:13,640 --> 00:14:15,760
+and here's how the
+correspondence works.
+
+245
+00:14:15,760 --> 00:14:18,800
+Professor can check, oh, yeah.
+
+246
+00:14:18,800 --> 00:14:20,630
+Now I'm convinced.
+
+247
+00:14:20,630 --> 00:14:24,972
+But suppose the graphs
+were not isomorphic.
+
+248
+00:14:24,972 --> 00:14:26,180
+What are we going to do then?
+
+249
+00:14:26,180 --> 00:14:29,165
+
+
+250
+00:14:29,165 --> 00:14:31,780
+The students have figured
+out graphs are not isom--
+
+251
+00:14:31,780 --> 00:14:33,880
+the professor wants
+to be convinced.
+
+252
+00:14:33,880 --> 00:14:34,420
+Oh, no.
+
+253
+00:14:34,420 --> 00:14:35,720
+What are we going to do?
+
+254
+00:14:35,720 --> 00:14:38,283
+Well, in fact, we're
+going to engage--
+
+255
+00:14:38,283 --> 00:14:39,700
+the professor and
+the students are
+
+256
+00:14:39,700 --> 00:14:43,130
+going to engage in the
+following protocol.
+
+257
+00:14:43,130 --> 00:14:45,530
+Dialogue.
+
+258
+00:14:45,530 --> 00:14:47,000
+What's going to happen is--
+
+259
+00:14:47,000 --> 00:14:48,960
+now, you have to
+make sure your--
+
+260
+00:14:48,960 --> 00:14:53,018
+this is critical to understand
+this little part of the story
+
+261
+00:14:53,018 --> 00:14:54,560
+here because it's
+really going to set
+
+262
+00:14:54,560 --> 00:14:57,080
+the pattern for everything
+in today's and tomorr--
+
+263
+00:14:57,080 --> 00:15:00,900
+in today's lecture
+and the next lecture.
+
+264
+00:15:00,900 --> 00:15:05,940
+So we're going to engage in
+the following interaction
+
+265
+00:15:05,940 --> 00:15:08,640
+between the students
+and the professor,
+
+266
+00:15:08,640 --> 00:15:12,330
+which is going to enable
+the students to convince
+
+267
+00:15:12,330 --> 00:15:16,290
+the professor that the
+two graphs really are not
+
+268
+00:15:16,290 --> 00:15:18,230
+isomorphic.
+
+269
+00:15:18,230 --> 00:15:21,140
+So how is that going to work?
+
+270
+00:15:21,140 --> 00:15:24,780
+This is a beautiful
+little thing, by the way.
+
+271
+00:15:24,780 --> 00:15:28,260
+So the professor is going
+to take the two graphs
+
+272
+00:15:28,260 --> 00:15:31,960
+and pick one of them at random.
+
+273
+00:15:31,960 --> 00:15:35,710
+Has these two graphs,
+G and H. Let's
+
+274
+00:15:35,710 --> 00:15:38,352
+say they really
+are not isomorphic.
+
+275
+00:15:38,352 --> 00:15:40,060
+The professor doesn't
+know that for sure.
+
+276
+00:15:40,060 --> 00:15:41,352
+That's what the students claim.
+
+277
+00:15:41,352 --> 00:15:43,900
+The professor really
+wants to be convinced
+
+278
+00:15:43,900 --> 00:15:45,940
+that the students are right.
+
+279
+00:15:45,940 --> 00:15:48,534
+So the professor's going to
+pick one of the two at random.
+
+280
+00:15:48,534 --> 00:15:53,380
+Randomly permute
+that choice, the one
+
+281
+00:15:53,380 --> 00:15:56,740
+that he picked, and hand
+it over to the students.
+
+282
+00:15:56,740 --> 00:16:03,590
+Say, OK, here is one of those
+two graphs randomly scrambled.
+
+283
+00:16:03,590 --> 00:16:06,845
+Then I'm going to ask the
+students, which one did I pick?
+
+284
+00:16:06,845 --> 00:16:13,350
+
+
+285
+00:16:13,350 --> 00:16:18,880
+Now, if the graphs were
+really not isomorphic,
+
+286
+00:16:18,880 --> 00:16:23,020
+the students can check
+whether that randomly
+
+287
+00:16:23,020 --> 00:16:26,140
+scrambled graph is
+isomorphic to either G
+
+288
+00:16:26,140 --> 00:16:29,973
+or to H. It's going to be
+isomorphic to one or the other.
+
+289
+00:16:29,973 --> 00:16:31,640
+And then the students
+can figure it out,
+
+290
+00:16:31,640 --> 00:16:34,100
+and they say, oh you
+picked G. Or no, you
+
+291
+00:16:34,100 --> 00:16:36,630
+picked H, as the case may be.
+
+292
+00:16:36,630 --> 00:16:38,640
+The students can
+figure that out.
+
+293
+00:16:38,640 --> 00:16:42,770
+But if the graphs
+were isomorphic,
+
+294
+00:16:42,770 --> 00:16:46,730
+then that scrambled
+version of G or H
+
+295
+00:16:46,730 --> 00:16:49,430
+could equally well have
+come from either of them.
+
+296
+00:16:49,430 --> 00:16:51,863
+
+
+297
+00:16:51,863 --> 00:16:53,280
+And the students
+would have no way
+
+298
+00:16:53,280 --> 00:16:59,150
+of knowing which one
+the professor picked.
+
+299
+00:16:59,150 --> 00:17:01,700
+So there's nothing
+they could do which
+
+300
+00:17:01,700 --> 00:17:05,040
+would be better than guessing.
+
+301
+00:17:05,040 --> 00:17:07,339
+So if we do that a bunch
+of times, the professor
+
+302
+00:17:07,339 --> 00:17:12,470
+picks at random, sometimes
+go secretly of course,
+
+303
+00:17:12,470 --> 00:17:18,520
+picks either G or picks
+H and the students get it
+
+304
+00:17:18,520 --> 00:17:22,440
+right every time,
+either the students
+
+305
+00:17:22,440 --> 00:17:25,349
+are really doing the work
+and the graphs are really
+
+306
+00:17:25,349 --> 00:17:30,570
+not isomorphic or the students
+are just incredibly lucky.
+
+307
+00:17:30,570 --> 00:17:33,465
+They're managing to guess
+right, let's say, 100 times.
+
+308
+00:17:33,465 --> 00:17:38,480
+
+
+309
+00:17:38,480 --> 00:17:40,180
+So how would the stu--
+
+310
+00:17:40,180 --> 00:17:44,320
+the professor randomly
+and secretly picks G or H,
+
+311
+00:17:44,320 --> 00:17:46,240
+uses its probablism.
+
+312
+00:17:46,240 --> 00:17:47,890
+Flips a coin.
+
+313
+00:17:47,890 --> 00:17:49,660
+Just a two-sided coin.
+
+314
+00:17:49,660 --> 00:17:51,610
+Says, OK, sometimes
+I'm going to do G,
+
+315
+00:17:51,610 --> 00:17:55,520
+sometimes I'm going to do H.
+Just completely at random picks
+
+316
+00:17:55,520 --> 00:17:57,120
+one or the other.
+
+317
+00:17:57,120 --> 00:18:00,380
+Then with some more
+randomness, finds
+
+318
+00:18:00,380 --> 00:18:03,890
+a random permutation of the
+one that he picked and then
+
+319
+00:18:03,890 --> 00:18:06,200
+sends that over to
+the students and say,
+
+320
+00:18:06,200 --> 00:18:07,640
+which one did it come from?
+
+321
+00:18:07,640 --> 00:18:15,680
+
+
+322
+00:18:15,680 --> 00:18:16,720
+So I'm not sure--
+
+323
+00:18:16,720 --> 00:18:19,005
+OK, so let's pause here.
+
+324
+00:18:19,005 --> 00:18:21,130
+Let's make sure we all
+understand this because this
+
+325
+00:18:21,130 --> 00:18:23,420
+is really important.
+
+326
+00:18:23,420 --> 00:18:25,000
+So I'm getting a question here.
+
+327
+00:18:25,000 --> 00:18:28,060
+How do we-- I'm not sure
+what your question is.
+
+328
+00:18:28,060 --> 00:18:30,768
+OK, so let me just say the
+professor is going to play
+
+329
+00:18:30,768 --> 00:18:31,810
+the role of the verifier.
+
+330
+00:18:31,810 --> 00:18:33,050
+The graduate students
+play the role
+
+331
+00:18:33,050 --> 00:18:34,510
+of the prover that's
+coming, but I really
+
+332
+00:18:34,510 --> 00:18:36,040
+want to understand
+this protocol here.
+
+333
+00:18:36,040 --> 00:18:36,540
+OK.
+
+334
+00:18:36,540 --> 00:18:40,660
+So how is the professor
+picking the graphs again?
+
+335
+00:18:40,660 --> 00:18:42,670
+OK, I don't-- picking
+the graphs at random.
+
+336
+00:18:42,670 --> 00:18:43,780
+You have just two graphs.
+
+337
+00:18:43,780 --> 00:18:45,630
+They're part of the input.
+
+338
+00:18:45,630 --> 00:18:49,537
+Both the students and the
+professor can see the graphs,
+
+339
+00:18:49,537 --> 00:18:51,370
+and the professor's
+just picking one of them
+
+340
+00:18:51,370 --> 00:18:52,340
+at random using a coin.
+
+341
+00:18:52,340 --> 00:18:54,340
+So I'm not sure I understand
+the question there.
+
+342
+00:18:54,340 --> 00:18:56,050
+Could P and V
+engage in a protocol
+
+343
+00:18:56,050 --> 00:18:58,990
+where the secret here is
+on the prover side instead?
+
+344
+00:18:58,990 --> 00:19:02,050
+The question of revealing the
+isomorphism-- there is no iso--
+
+345
+00:19:02,050 --> 00:19:04,750
+I'm not sure I understand
+this question either.
+
+346
+00:19:04,750 --> 00:19:06,040
+Maybe we'll make this clear--
+
+347
+00:19:06,040 --> 00:19:08,750
+
+
+348
+00:19:08,750 --> 00:19:14,140
+for this little illustration,
+the professor doesn't know.
+
+349
+00:19:14,140 --> 00:19:15,790
+The graphs could be
+isomorphic or they
+
+350
+00:19:15,790 --> 00:19:19,000
+could be not isomorphic.
+
+351
+00:19:19,000 --> 00:19:22,540
+And so the professor wants to be
+convinced either way, whatever
+
+352
+00:19:22,540 --> 00:19:25,090
+the students-- whatever answer
+the students come up with.
+
+353
+00:19:25,090 --> 00:19:28,240
+We're going to shift
+this into a problem
+
+354
+00:19:28,240 --> 00:19:31,307
+about deciding a language next.
+
+355
+00:19:31,307 --> 00:19:32,890
+But right now, I'm
+just trying to give
+
+356
+00:19:32,890 --> 00:19:35,230
+a sense of how the model works.
+
+357
+00:19:35,230 --> 00:19:37,150
+I want to move from
+this informal model,
+
+358
+00:19:37,150 --> 00:19:40,630
+and now I'm going to formalize
+that in terms of model
+
+359
+00:19:40,630 --> 00:19:43,960
+which will be
+deciding a language.
+
+360
+00:19:43,960 --> 00:19:46,030
+OK?
+
+361
+00:19:46,030 --> 00:19:50,530
+So the interactive
+proof system model,
+
+362
+00:19:50,530 --> 00:19:54,040
+we have two interacting
+parties, a verifier, which
+
+363
+00:19:54,040 --> 00:19:56,230
+is probabilistic
+polynomial time,
+
+364
+00:19:56,230 --> 00:19:58,780
+played by the professor
+in the previous slide,
+
+365
+00:19:58,780 --> 00:20:01,990
+and the prover, which is
+unlimited computational power,
+
+366
+00:20:01,990 --> 00:20:04,810
+played by the students
+in the previous slide.
+
+367
+00:20:04,810 --> 00:20:08,210
+
+
+368
+00:20:08,210 --> 00:20:11,030
+Both of them get to
+see the input, which
+
+369
+00:20:11,030 --> 00:20:13,980
+in the previous case,
+well, it could be,
+
+370
+00:20:13,980 --> 00:20:17,360
+for example, the pair of graphs.
+
+371
+00:20:17,360 --> 00:20:20,660
+The exchange of number of
+polynomial-size messages.
+
+372
+00:20:20,660 --> 00:20:27,210
+So the whole exchange, including
+the verifier's own computation,
+
+373
+00:20:27,210 --> 00:20:28,920
+is going to be polynomial.
+
+374
+00:20:28,920 --> 00:20:31,020
+The only thing
+that's not included
+
+375
+00:20:31,020 --> 00:20:34,800
+within the computational
+cost is the prover's work,
+
+376
+00:20:34,800 --> 00:20:35,820
+which is unlimited.
+
+377
+00:20:35,820 --> 00:20:40,170
+
+
+378
+00:20:40,170 --> 00:20:42,510
+After that, the verifier--
+after the interaction,
+
+379
+00:20:42,510 --> 00:20:45,430
+the verifier will
+accept or reject.
+
+380
+00:20:45,430 --> 00:20:47,970
+And we're going to
+define the probability
+
+381
+00:20:47,970 --> 00:20:51,120
+that the verifier, together
+with a particular prover,
+
+382
+00:20:51,120 --> 00:20:57,570
+ends up accepting as you look
+over the different possible
+
+383
+00:20:57,570 --> 00:21:02,210
+coin tosses of the
+verifier, which could lead
+
+384
+00:21:02,210 --> 00:21:06,325
+to different behavior on
+the part of the verifier
+
+385
+00:21:06,325 --> 00:21:07,700
+and therefore,
+different behavior
+
+386
+00:21:07,700 --> 00:21:10,530
+on the part of the prover.
+
+387
+00:21:10,530 --> 00:21:13,470
+So over all the
+different possibilities
+
+388
+00:21:13,470 --> 00:21:15,840
+for the verifier's
+computation, we're
+
+389
+00:21:15,840 --> 00:21:18,120
+going to look at the
+probability that the verifier
+
+390
+00:21:18,120 --> 00:21:20,752
+with this particular
+prover ends up accepting.
+
+391
+00:21:20,752 --> 00:21:21,960
+And I've written it this way.
+
+392
+00:21:21,960 --> 00:21:24,930
+It says the probability of
+the verifier interacting
+
+393
+00:21:24,930 --> 00:21:27,840
+with the prover
+accepts the input.
+
+394
+00:21:27,840 --> 00:21:28,830
+It's just simply that.
+
+395
+00:21:28,830 --> 00:21:32,580
+
+
+396
+00:21:32,580 --> 00:21:35,170
+And so we're going to
+work through an example.
+
+397
+00:21:35,170 --> 00:21:39,150
+We're going to work through
+the previous example more
+
+398
+00:21:39,150 --> 00:21:40,560
+precisely in a second.
+
+399
+00:21:40,560 --> 00:21:43,110
+
+
+400
+00:21:43,110 --> 00:21:45,810
+The class IP for
+Interactive Proofs
+
+401
+00:21:45,810 --> 00:21:49,170
+stands for-- it's a
+class of languages
+
+402
+00:21:49,170 --> 00:21:54,460
+such that for some
+verifier and a prover,
+
+403
+00:21:54,460 --> 00:21:58,030
+for strings in the
+language, the prover
+
+404
+00:21:58,030 --> 00:22:01,870
+makes the verifier accept
+with high probability.
+
+405
+00:22:01,870 --> 00:22:03,580
+And here is the
+interesting part.
+
+406
+00:22:03,580 --> 00:22:06,520
+For strings not in the
+language, the prover
+
+407
+00:22:06,520 --> 00:22:08,560
+makes it accept with
+low probability,
+
+408
+00:22:08,560 --> 00:22:10,930
+but there's no prover
+which can make it
+
+409
+00:22:10,930 --> 00:22:12,590
+accept with high probability.
+
+410
+00:22:12,590 --> 00:22:16,160
+So there's no way to cheat.
+
+411
+00:22:16,160 --> 00:22:18,380
+If you think about it
+in the case of the graph
+
+412
+00:22:18,380 --> 00:22:27,130
+non-isomorphism, if the
+graphs were really isomorphic
+
+413
+00:22:27,130 --> 00:22:30,890
+and the students were
+trying to, in a devious way,
+
+414
+00:22:30,890 --> 00:22:35,210
+prove through that protocol
+that they're not isomorphic,
+
+415
+00:22:35,210 --> 00:22:38,660
+they would fail because
+there's nothing they can do.
+
+416
+00:22:38,660 --> 00:22:42,740
+If the graphs were
+isomorphic, then when
+
+417
+00:22:42,740 --> 00:22:46,490
+the verifier, or the professor,
+picks one or the other
+
+418
+00:22:46,490 --> 00:22:50,500
+at random and scrambles
+it, the students
+
+419
+00:22:50,500 --> 00:22:53,290
+would have no way of telling
+which one the professor did.
+
+420
+00:22:53,290 --> 00:22:57,220
+So no matter what kind of
+scheme they try to come up with,
+
+421
+00:22:57,220 --> 00:22:59,220
+they're going to be out of luck.
+
+422
+00:22:59,220 --> 00:23:03,230
+So it's no ma--
+for any strategy,
+
+423
+00:23:03,230 --> 00:23:07,610
+for strings that are not in
+the language, for any prover--
+
+424
+00:23:07,610 --> 00:23:09,830
+calling that P with
+a tilde to stand
+
+425
+00:23:09,830 --> 00:23:13,520
+for a devious or crooked prover.
+
+426
+00:23:13,520 --> 00:23:17,210
+For any possibly crooked
+prover, even that
+
+427
+00:23:17,210 --> 00:23:19,040
+would be working with
+the verifier is still
+
+428
+00:23:19,040 --> 00:23:23,600
+going to end up accepting
+with low probability.
+
+429
+00:23:23,600 --> 00:23:25,520
+So strings in the
+language, there's
+
+430
+00:23:25,520 --> 00:23:27,410
+going to be an honest
+prover who just follows
+
+431
+00:23:27,410 --> 00:23:30,920
+the protocol in the correct way,
+which makes the verifier accept
+
+432
+00:23:30,920 --> 00:23:32,210
+with high probability.
+
+433
+00:23:32,210 --> 00:23:35,600
+For strings not in the
+language, every prover
+
+434
+00:23:35,600 --> 00:23:39,373
+is going to fail to make it
+accept with high probability.
+
+435
+00:23:39,373 --> 00:23:42,190
+
+
+436
+00:23:42,190 --> 00:23:42,690
+OK.
+
+437
+00:23:42,690 --> 00:23:44,107
+So I mean, the way
+I like to think
+
+438
+00:23:44,107 --> 00:23:49,278
+about it is that P tilde is a
+possibly crooked prover which
+
+439
+00:23:49,278 --> 00:23:51,570
+is trying to make the verifier
+accept when it shouldn't
+
+440
+00:23:51,570 --> 00:23:55,620
+because the string is
+not in the language.
+
+441
+00:23:55,620 --> 00:23:59,910
+It's like you can think of this
+in the case of satisfiability.
+
+442
+00:23:59,910 --> 00:24:04,780
+
+
+443
+00:24:04,780 --> 00:24:08,080
+A crooked prover might try
+to convince the verifier
+
+444
+00:24:08,080 --> 00:24:11,980
+that the formula's satisfiable
+when it isn't by somehow trying
+
+445
+00:24:11,980 --> 00:24:13,510
+to produce a
+satisfying assignment,
+
+446
+00:24:13,510 --> 00:24:14,990
+but that's going
+to be impossible.
+
+447
+00:24:14,990 --> 00:24:17,230
+There's nothing any
+strategy can possibly
+
+448
+00:24:17,230 --> 00:24:19,663
+work when the formula
+is not satisfiable
+
+449
+00:24:19,663 --> 00:24:21,580
+if that's what the
+verifier is going to check.
+
+450
+00:24:21,580 --> 00:24:24,670
+It's going to be looking for
+that satisfying assignment.
+
+451
+00:24:24,670 --> 00:24:25,510
+OK?
+
+452
+00:24:25,510 --> 00:24:27,970
+And by the way, we're
+not going to prove this,
+
+453
+00:24:27,970 --> 00:24:30,310
+but it's really going to
+be proved in the same way.
+
+454
+00:24:30,310 --> 00:24:32,770
+You can make that
+one third error
+
+455
+00:24:32,770 --> 00:24:35,860
+that occurs here,
+something very tiny,
+
+456
+00:24:35,860 --> 00:24:40,170
+by the same kind of
+repetition argument.
+
+457
+00:24:40,170 --> 00:24:40,890
+OK?
+
+458
+00:24:40,890 --> 00:24:42,105
+So let's see.
+
+459
+00:24:42,105 --> 00:24:44,980
+
+
+460
+00:24:44,980 --> 00:24:49,420
+So why can't the prover in
+the first case be crooked?
+
+461
+00:24:49,420 --> 00:24:51,760
+The prover in the first
+case could be crooked,
+
+462
+00:24:51,760 --> 00:24:54,055
+but that's not going
+to serve the purposes.
+
+463
+00:24:54,055 --> 00:24:56,930
+
+
+464
+00:24:56,930 --> 00:24:59,750
+What we want to show--
+
+465
+00:24:59,750 --> 00:25:03,760
+think about it like
+we think about NP.
+
+466
+00:25:03,760 --> 00:25:06,310
+For strings in the language,
+there exists a certificate.
+
+467
+00:25:06,310 --> 00:25:09,530
+There is a proof that
+you're in the language.
+
+468
+00:25:09,530 --> 00:25:17,240
+So if somebody is going
+to not produce the proof,
+
+469
+00:25:17,240 --> 00:25:18,620
+that's irrelevant.
+
+470
+00:25:18,620 --> 00:25:20,780
+The question is, if
+you look at the best
+
+471
+00:25:20,780 --> 00:25:26,720
+possible case, the best possible
+prover who's going to be able--
+
+472
+00:25:26,720 --> 00:25:28,700
+we're asking, does
+there exist a way
+
+473
+00:25:28,700 --> 00:25:35,940
+to convince the verifier that
+the string is in the language?
+
+474
+00:25:35,940 --> 00:25:40,650
+So it doesn't matter that there
+might be some other silly way
+
+475
+00:25:40,650 --> 00:25:41,400
+that doesn't work.
+
+476
+00:25:41,400 --> 00:25:43,583
+We just were looking at
+the best possible way.
+
+477
+00:25:43,583 --> 00:25:45,750
+So the best possible way
+when you're in the language
+
+478
+00:25:45,750 --> 00:25:47,542
+is going to end up with
+the verifier having
+
+479
+00:25:47,542 --> 00:25:48,900
+high probability.
+
+480
+00:25:48,900 --> 00:25:51,150
+When you're not in the
+language, the best possible way
+
+481
+00:25:51,150 --> 00:25:53,430
+is still going to end
+up with low probability.
+
+482
+00:25:53,430 --> 00:25:55,830
+When I talk about
+best possible, I'm
+
+483
+00:25:55,830 --> 00:25:58,582
+trying to maximize the
+probability that the verifier
+
+484
+00:25:58,582 --> 00:25:59,790
+is going to end up accepting.
+
+485
+00:25:59,790 --> 00:26:01,453
+Let's continue.
+
+486
+00:26:01,453 --> 00:26:03,120
+Not sure I was as
+clear as I would like,
+
+487
+00:26:03,120 --> 00:26:08,520
+but maybe again we're going
+to stick with that example
+
+488
+00:26:08,520 --> 00:26:13,320
+because this is a
+very helpful example
+
+489
+00:26:13,320 --> 00:26:17,920
+to try to understand the setup.
+
+490
+00:26:17,920 --> 00:26:20,160
+And so we're going to--
+
+491
+00:26:20,160 --> 00:26:22,740
+I'm going to revisit
+that previous example
+
+492
+00:26:22,740 --> 00:26:26,970
+about non-isomorphism but now
+in the context of this thinking
+
+493
+00:26:26,970 --> 00:26:28,590
+about it as a language.
+
+494
+00:26:28,590 --> 00:26:31,465
+So we're going to take
+this non-isomorphism--
+
+495
+00:26:31,465 --> 00:26:37,650
+
+
+496
+00:26:37,650 --> 00:26:38,940
+yeah.
+
+497
+00:26:38,940 --> 00:26:41,790
+We're going to take the
+non-isomorphism problem
+
+498
+00:26:41,790 --> 00:26:43,230
+and show that it's an IP.
+
+499
+00:26:43,230 --> 00:26:45,360
+So there's going to
+be a verifier together
+
+500
+00:26:45,360 --> 00:26:48,150
+with a prover, which are going
+to make the verifier accept
+
+501
+00:26:48,150 --> 00:26:51,990
+with high probability for
+strings in the language, namely
+
+502
+00:26:51,990 --> 00:26:55,923
+graphs not being isomorphic,
+and nothing that's
+
+503
+00:26:55,923 --> 00:26:57,840
+going to be no way to
+make the verifier accept
+
+504
+00:26:57,840 --> 00:27:00,840
+with high probability for
+strings out of the language.
+
+505
+00:27:00,840 --> 00:27:04,220
+Therefore, that's when
+the graphs are isomorphic.
+
+506
+00:27:04,220 --> 00:27:06,080
+OK.
+
+507
+00:27:06,080 --> 00:27:07,970
+So the protocol is just
+we're going to repeat
+
+508
+00:27:07,970 --> 00:27:09,440
+the following thing twice.
+
+509
+00:27:09,440 --> 00:27:12,650
+You know, I said in the previous
+case do it 100 times just
+
+510
+00:27:12,650 --> 00:27:15,350
+to help us to think about
+it, but actually, twice
+
+511
+00:27:15,350 --> 00:27:17,750
+is going to be enough to
+get the bound we need.
+
+512
+00:27:17,750 --> 00:27:19,790
+So the verifier is
+going to operate
+
+513
+00:27:19,790 --> 00:27:22,970
+like this, in terms of
+this is the verifier's
+
+514
+00:27:22,970 --> 00:27:27,290
+first communicating, sending
+messages to the prover.
+
+515
+00:27:27,290 --> 00:27:30,890
+It's going to randomly
+choose G or H, just
+
+516
+00:27:30,890 --> 00:27:33,380
+like what the professor
+did last time,
+
+517
+00:27:33,380 --> 00:27:37,190
+randomly permute the result
+to get a new graph, K,
+
+518
+00:27:37,190 --> 00:27:39,140
+which was going to be--
+
+519
+00:27:39,140 --> 00:27:42,650
+which is isomorphic either to G
+or H depending upon the choice
+
+520
+00:27:42,650 --> 00:27:48,270
+the verifier made, and
+then send that graph K.
+
+521
+00:27:48,270 --> 00:27:51,960
+Now, the prover's turn
+is going to respond by--
+
+522
+00:27:51,960 --> 00:27:55,800
+the prover's going to
+compare K with both
+
+523
+00:27:55,800 --> 00:27:56,760
+of the original graphs.
+
+524
+00:27:56,760 --> 00:27:59,440
+It's got to be isomorphic
+to one or the other.
+
+525
+00:27:59,440 --> 00:28:02,980
+And it's going to
+report back which one.
+
+526
+00:28:02,980 --> 00:28:05,050
+Just going to say,
+well, you picked G. No.
+
+527
+00:28:05,050 --> 00:28:06,843
+Or you picked H.
+
+528
+00:28:06,843 --> 00:28:09,010
+Because the prover, with
+its unlimited capabilities,
+
+529
+00:28:09,010 --> 00:28:10,240
+can determine that.
+
+530
+00:28:10,240 --> 00:28:13,470
+
+
+531
+00:28:13,470 --> 00:28:16,235
+And then V accepts if the
+prover was right both times.
+
+532
+00:28:16,235 --> 00:28:19,440
+
+
+533
+00:28:19,440 --> 00:28:21,920
+And if the prover
+was ever not right,
+
+534
+00:28:21,920 --> 00:28:24,050
+the verifier says, oh,
+something's fishy here.
+
+535
+00:28:24,050 --> 00:28:27,710
+Because we know that the prover
+has unlimited capability,
+
+536
+00:28:27,710 --> 00:28:33,620
+so could get it right if
+this was an honest prover.
+
+537
+00:28:33,620 --> 00:28:38,450
+And so if it's not
+getting it right,
+
+538
+00:28:38,450 --> 00:28:40,160
+then the verifier
+is going to reject.
+
+539
+00:28:40,160 --> 00:28:43,350
+
+
+540
+00:28:43,350 --> 00:28:45,440
+So if the graphs
+are not isomorphic,
+
+541
+00:28:45,440 --> 00:28:47,990
+the prover can tell which
+one it picked randomly.
+
+542
+00:28:47,990 --> 00:28:52,610
+So therefore, if the
+graphs are not isomorphic,
+
+543
+00:28:52,610 --> 00:28:55,280
+the verifier with
+that honest prover
+
+544
+00:28:55,280 --> 00:29:00,090
+will accept with probability
+1 because that honest prover
+
+545
+00:29:00,090 --> 00:29:03,520
+is always going to get the right
+answer, which is at least 2/3,
+
+546
+00:29:03,520 --> 00:29:04,600
+is the bound we need.
+
+547
+00:29:04,600 --> 00:29:07,560
+
+
+548
+00:29:07,560 --> 00:29:12,490
+We don't care about the space
+used, in answer to a question.
+
+549
+00:29:12,490 --> 00:29:18,300
+If we were not in the language,
+so G and H are not isomorphic,
+
+550
+00:29:18,300 --> 00:29:21,030
+then there's nothing any
+crooked prover could possibly
+
+551
+00:29:21,030 --> 00:29:23,820
+do because it gets a graph.
+
+552
+00:29:23,820 --> 00:29:24,405
+Can't tell.
+
+553
+00:29:24,405 --> 00:29:26,280
+There's no way to tell
+whether it came from G
+
+554
+00:29:26,280 --> 00:29:32,700
+or came from H. So that
+crooked prover would have o--
+
+555
+00:29:32,700 --> 00:29:34,500
+the best thing it
+could do is guess.
+
+556
+00:29:34,500 --> 00:29:37,920
+So a 50% chance of answering
+correctly each time and only
+
+557
+00:29:37,920 --> 00:29:41,990
+a 25% chance for doing it twice.
+
+558
+00:29:41,990 --> 00:29:43,850
+And that's why I did
+it twice, in order
+
+559
+00:29:43,850 --> 00:29:49,190
+to get that error to be small.
+
+560
+00:29:49,190 --> 00:29:52,300
+So it's only a 25% chance
+of the prover getting lucky,
+
+561
+00:29:52,300 --> 00:29:56,030
+so that would be an error case
+if the prover, just by chance,
+
+562
+00:29:56,030 --> 00:29:59,990
+picked the right answer twice,
+even though the graphs were
+
+563
+00:29:59,990 --> 00:30:01,260
+isomorphic.
+
+564
+00:30:01,260 --> 00:30:04,670
+So therefore, for
+the isomorphic case,
+
+565
+00:30:04,670 --> 00:30:07,700
+the verifier interacting
+with any prover
+
+566
+00:30:07,700 --> 00:30:10,190
+is going to accept that
+input with, at most,
+
+567
+00:30:10,190 --> 00:30:13,620
+one quarter, 25% of the time,
+which is less than a third.
+
+568
+00:30:13,620 --> 00:30:16,910
+So that's just to
+achieve that bound.
+
+569
+00:30:16,910 --> 00:30:17,660
+OK?
+
+570
+00:30:17,660 --> 00:30:22,040
+So let's answer some questions
+first, and then I'll try to--
+
+571
+00:30:22,040 --> 00:30:28,130
+
+
+572
+00:30:28,130 --> 00:30:30,817
+I'll ask you.
+
+573
+00:30:30,817 --> 00:30:31,650
+You understand this?
+
+574
+00:30:31,650 --> 00:30:34,720
+So I think it's worth
+trying to understand
+
+575
+00:30:34,720 --> 00:30:39,910
+this model of this
+interactive proof system.
+
+576
+00:30:39,910 --> 00:30:41,890
+It's a little
+slippery, I realize,
+
+577
+00:30:41,890 --> 00:30:47,410
+but if you just hold onto your
+intuition of the prover trying
+
+578
+00:30:47,410 --> 00:30:50,800
+to convince--
+
+579
+00:30:50,800 --> 00:30:52,510
+a powerful prover
+trying to convince
+
+580
+00:30:52,510 --> 00:31:00,385
+a limited verifier of some
+string being in a language.
+
+581
+00:31:00,385 --> 00:31:03,430
+
+
+582
+00:31:03,430 --> 00:31:06,340
+You want the prover to be able
+to succeed when the string is
+
+583
+00:31:06,340 --> 00:31:08,410
+in the language but fail
+when the string is not
+
+584
+00:31:08,410 --> 00:31:09,077
+in the language.
+
+585
+00:31:09,077 --> 00:31:11,620
+
+
+586
+00:31:11,620 --> 00:31:12,120
+Yes.
+
+587
+00:31:12,120 --> 00:31:13,650
+We are going to--
+somebody's asking
+
+588
+00:31:13,650 --> 00:31:16,890
+if the prover is identifying
+G or H by brute force.
+
+589
+00:31:16,890 --> 00:31:17,610
+Yes.
+
+590
+00:31:17,610 --> 00:31:20,580
+The prover is going to use
+its unlimited capabilities
+
+591
+00:31:20,580 --> 00:31:30,310
+to determine, given K,
+whether it came from G or H.
+
+592
+00:31:30,310 --> 00:31:34,370
+The computational cost of the
+prover is irrelevant for this.
+
+593
+00:31:34,370 --> 00:31:37,610
+It's just like when we
+think about a certificate
+
+594
+00:31:37,610 --> 00:31:39,075
+for satisfiability.
+
+595
+00:31:39,075 --> 00:31:40,700
+We don't talk about
+the cost of finding
+
+596
+00:31:40,700 --> 00:31:43,430
+that certificate for NP.
+
+597
+00:31:43,430 --> 00:31:46,940
+For IP, again, we don't talk
+about the cost of the prover
+
+598
+00:31:46,940 --> 00:31:47,870
+running.
+
+599
+00:31:47,870 --> 00:31:50,510
+So somebody is asking,
+does the crooked prover
+
+600
+00:31:50,510 --> 00:31:54,530
+answer just randomly, or can the
+crooked prover have a strategy?
+
+601
+00:31:54,530 --> 00:31:58,200
+The crooked prover
+can have a strategy.
+
+602
+00:31:58,200 --> 00:32:01,150
+We're assuming the
+crooked prover is devious.
+
+603
+00:32:01,150 --> 00:32:03,030
+But it's still going to fail.
+
+604
+00:32:03,030 --> 00:32:04,033
+OK.
+
+605
+00:32:04,033 --> 00:32:04,950
+Let's do the check-in.
+
+606
+00:32:04,950 --> 00:32:07,550
+
+
+607
+00:32:07,550 --> 00:32:10,400
+Suppose we change the model
+so that the prover can
+
+608
+00:32:10,400 --> 00:32:15,410
+watch the verifier picking
+its random choices.
+
+609
+00:32:15,410 --> 00:32:18,300
+So the verifier cannot
+act in secret anymore,
+
+610
+00:32:18,300 --> 00:32:22,580
+but the prover can
+watch the verifier.
+
+611
+00:32:22,580 --> 00:32:24,920
+Now, let's suppose we
+had the same protocol
+
+612
+00:32:24,920 --> 00:32:26,330
+that I just described.
+
+613
+00:32:26,330 --> 00:32:28,370
+What language do we end up with?
+
+614
+00:32:28,370 --> 00:32:30,350
+Is it the same language,
+different language,
+
+615
+00:32:30,350 --> 00:32:33,170
+and what is that language?
+
+616
+00:32:33,170 --> 00:32:35,370
+So going to hopefully--
+
+617
+00:32:35,370 --> 00:32:39,190
+
+
+618
+00:32:39,190 --> 00:32:42,250
+it'll give me some sense of
+how well you're following me
+
+619
+00:32:42,250 --> 00:32:44,740
+by how well this goes.
+
+620
+00:32:44,740 --> 00:32:47,450
+Yeah, someone's asking about how
+this connects up, for example,
+
+621
+00:32:47,450 --> 00:32:48,280
+with NP.
+
+622
+00:32:48,280 --> 00:32:50,890
+So we're going to look
+at that also in a second.
+
+623
+00:32:50,890 --> 00:32:57,670
+
+
+624
+00:32:57,670 --> 00:32:59,890
+OK, so this is reassuring
+that most of you, I think,
+
+625
+00:32:59,890 --> 00:33:02,340
+are on the right track, at
+least for this check-in.
+
+626
+00:33:02,340 --> 00:33:05,910
+Do we assume P uses this
+access to guess right?
+
+627
+00:33:05,910 --> 00:33:06,840
+What access?
+
+628
+00:33:06,840 --> 00:33:08,160
+P is not really guessing.
+
+629
+00:33:08,160 --> 00:33:09,977
+The P is actually--
+
+630
+00:33:09,977 --> 00:33:12,060
+I don't think a P is
+non-deterministic or anything
+
+631
+00:33:12,060 --> 00:33:12,560
+like that.
+
+632
+00:33:12,560 --> 00:33:14,740
+P is actually trying
+to get the right answer
+
+633
+00:33:14,740 --> 00:33:18,180
+and using its
+computational ability
+
+634
+00:33:18,180 --> 00:33:20,700
+to do that if it's possible.
+
+635
+00:33:20,700 --> 00:33:21,720
+It may not be possible.
+
+636
+00:33:21,720 --> 00:33:23,820
+Then there's nothing you can do.
+
+637
+00:33:23,820 --> 00:33:25,560
+OK, so let's end this.
+
+638
+00:33:25,560 --> 00:33:28,340
+Are you all in?
+
+639
+00:33:28,340 --> 00:33:30,300
+Two seconds left.
+
+640
+00:33:30,300 --> 00:33:32,330
+Please vote.
+
+641
+00:33:32,330 --> 00:33:33,890
+Vote now or never.
+
+642
+00:33:33,890 --> 00:33:37,000
+OK, ending.
+
+643
+00:33:37,000 --> 00:33:41,540
+Yeah, so C is the
+correct answer here.
+
+644
+00:33:41,540 --> 00:33:44,510
+If the prover can watch
+what the verifier is doing,
+
+645
+00:33:44,510 --> 00:33:48,350
+the prover can see what graph
+the verifier picked right
+
+646
+00:33:48,350 --> 00:33:49,950
+from the beginning.
+
+647
+00:33:49,950 --> 00:33:52,640
+And so the prover, without
+having to do any work,
+
+648
+00:33:52,640 --> 00:33:53,810
+can say--
+
+649
+00:33:53,810 --> 00:33:56,120
+prover looks over the
+verifier's shoulder and says,
+
+650
+00:33:56,120 --> 00:33:59,810
+oh, you pick G. And now
+you're randomly permuting it,
+
+651
+00:33:59,810 --> 00:34:01,055
+but I don't care about that.
+
+652
+00:34:01,055 --> 00:34:08,520
+I know you pick G, so the prover
+is going to respond back a G.
+
+653
+00:34:08,520 --> 00:34:10,380
+Even if the graphs
+were isomorphic,
+
+654
+00:34:10,380 --> 00:34:13,050
+the prover is going to be
+able to get the right answer.
+
+655
+00:34:13,050 --> 00:34:18,610
+Kind of interestingly,
+you can make
+
+656
+00:34:18,610 --> 00:34:22,030
+a-- you can change
+the protocol somewhat
+
+657
+00:34:22,030 --> 00:34:26,560
+to make it that even if
+the prover has access
+
+658
+00:34:26,560 --> 00:34:29,360
+to the verifier's randomness,
+you can still achieve this,
+
+659
+00:34:29,360 --> 00:34:32,439
+but not with the same protocol.
+
+660
+00:34:32,439 --> 00:34:36,360
+So that's a separate question.
+
+661
+00:34:36,360 --> 00:34:38,639
+OK, so let's move on here.
+
+662
+00:34:38,639 --> 00:34:40,817
+Don't want to get
+too bogged down.
+
+663
+00:34:40,817 --> 00:34:41,984
+OK, here's another check-in.
+
+664
+00:34:41,984 --> 00:34:46,630
+
+
+665
+00:34:46,630 --> 00:34:52,440
+OK, so you have
+to tell me, which
+
+666
+00:34:52,440 --> 00:34:54,555
+of the following
+statements are true?
+
+667
+00:34:54,555 --> 00:34:57,130
+
+
+668
+00:34:57,130 --> 00:34:57,997
+As far as you know.
+
+669
+00:34:57,997 --> 00:35:01,820
+
+
+670
+00:35:01,820 --> 00:35:08,330
+You'll have to think a little
+bit how these relate to--
+
+671
+00:35:08,330 --> 00:35:13,340
+how NP and IP or BPP and
+IP relate to one another.
+
+672
+00:35:13,340 --> 00:35:15,850
+OK, how are we doing on this?
+
+673
+00:35:15,850 --> 00:35:24,660
+
+
+674
+00:35:24,660 --> 00:35:28,310
+So we're going to have to
+close this pretty soon too.
+
+675
+00:35:28,310 --> 00:35:29,570
+Do the best you can.
+
+676
+00:35:29,570 --> 00:35:30,500
+Interesting.
+
+677
+00:35:30,500 --> 00:35:31,310
+OK.
+
+678
+00:35:31,310 --> 00:35:32,120
+Closing up shop.
+
+679
+00:35:32,120 --> 00:35:35,270
+
+
+680
+00:35:35,270 --> 00:35:37,770
+Last vote.
+
+681
+00:35:37,770 --> 00:35:39,835
+OK, 1, 2, 3.
+
+682
+00:35:39,835 --> 00:35:41,210
+There's one more
+person out there
+
+683
+00:35:41,210 --> 00:35:43,320
+who hasn't voted
+who voted last time.
+
+684
+00:35:43,320 --> 00:35:43,820
+Oh well.
+
+685
+00:35:43,820 --> 00:35:47,160
+
+
+686
+00:35:47,160 --> 00:35:48,717
+All right.
+
+687
+00:35:48,717 --> 00:35:49,800
+In fact, they're all true.
+
+688
+00:35:49,800 --> 00:35:53,480
+
+
+689
+00:35:53,480 --> 00:35:53,980
+Let's see.
+
+690
+00:35:53,980 --> 00:35:58,072
+Why is NP contained with
+IP, contained in IP?
+
+691
+00:35:58,072 --> 00:35:59,780
+Well, many of you have
+seen this already,
+
+692
+00:35:59,780 --> 00:36:01,510
+so let's just quickly
+go through it.
+
+693
+00:36:01,510 --> 00:36:05,010
+
+
+694
+00:36:05,010 --> 00:36:16,790
+If we just had a deterministic
+V, maybe it's just--
+
+695
+00:36:16,790 --> 00:36:19,960
+is that going to be enough
+if deterministic V--
+
+696
+00:36:19,960 --> 00:36:21,870
+I think it's just
+going to be equivalent,
+
+697
+00:36:21,870 --> 00:36:23,930
+but actually, just
+to be doubly sure,
+
+698
+00:36:23,930 --> 00:36:26,690
+the deterministic
+V and the prover
+
+699
+00:36:26,690 --> 00:36:29,880
+just sends a message to the
+verifier and then checks it.
+
+700
+00:36:29,880 --> 00:36:33,107
+That's the way we normally think
+about a certificate for NP.
+
+701
+00:36:33,107 --> 00:36:34,940
+I don't think it's going
+to change anything,
+
+702
+00:36:34,940 --> 00:36:37,232
+but should double-check that,
+if the verifier can still
+
+703
+00:36:37,232 --> 00:36:38,160
+ask questions.
+
+704
+00:36:38,160 --> 00:36:40,670
+But I think as long as the
+verifier is deterministic,
+
+705
+00:36:40,670 --> 00:36:43,370
+you're going to get
+exactly NP here.
+
+706
+00:36:43,370 --> 00:36:46,680
+
+
+707
+00:36:46,680 --> 00:36:50,480
+And now, how about BPP?
+
+708
+00:36:50,480 --> 00:36:52,880
+Well, there you don't
+even need a prover
+
+709
+00:36:52,880 --> 00:36:55,400
+because the verifier is
+already probabilistic.
+
+710
+00:36:55,400 --> 00:36:59,410
+So verifier can
+ignore the prover.
+
+711
+00:36:59,410 --> 00:37:03,327
+And this one is a little
+tricky, IP contained in PSPACE,
+
+712
+00:37:03,327 --> 00:37:04,660
+because we haven't covered that.
+
+713
+00:37:04,660 --> 00:37:07,077
+So there's no way for you to
+know that unless you happened
+
+714
+00:37:07,077 --> 00:37:08,440
+to read ahead in the book.
+
+715
+00:37:08,440 --> 00:37:10,810
+But it's, in fact, true.
+
+716
+00:37:10,810 --> 00:37:14,080
+In some ways, it's a
+little bit like the proof
+
+717
+00:37:14,080 --> 00:37:20,380
+that NP is contained in PSPACE.
+
+718
+00:37:20,380 --> 00:37:23,510
+IP is sort of an
+enhanced version of NP.
+
+719
+00:37:23,510 --> 00:37:27,400
+And there's just basically
+a piece-based brute force
+
+720
+00:37:27,400 --> 00:37:31,570
+algorithm that goes through the
+entire tree of possibilities
+
+721
+00:37:31,570 --> 00:37:36,460
+of the verifier and verifier
+with exchanges with the prover
+
+722
+00:37:36,460 --> 00:37:41,680
+and can determine that
+the verifier is either
+
+723
+00:37:41,680 --> 00:37:44,230
+going to accept for some
+prover or is going to end up
+
+724
+00:37:44,230 --> 00:37:46,625
+rejecting for every prover.
+
+725
+00:37:46,625 --> 00:37:49,000
+So we're not going to prove
+this statement, but something
+
+726
+00:37:49,000 --> 00:37:52,980
+good for you to know
+anyway, just the fact.
+
+727
+00:37:52,980 --> 00:37:54,270
+But we're going to do--
+
+728
+00:37:54,270 --> 00:37:58,530
+the surprising thing,
+in reference to part C,
+
+729
+00:37:58,530 --> 00:38:01,270
+is that the containment
+also goes the other way.
+
+730
+00:38:01,270 --> 00:38:02,145
+This is the amazing--
+
+731
+00:38:02,145 --> 00:38:07,190
+
+
+732
+00:38:07,190 --> 00:38:13,540
+is an amazing result,
+that everything in PSPACE
+
+733
+00:38:13,540 --> 00:38:16,030
+you can do within IP.
+
+734
+00:38:16,030 --> 00:38:19,530
+So this is-- IP actually turns
+out to be incredibly powerful.
+
+735
+00:38:19,530 --> 00:38:21,390
+Gives you everything in PSPACE.
+
+736
+00:38:21,390 --> 00:38:23,940
+You get IP equals PSPACE.
+
+737
+00:38:23,940 --> 00:38:26,790
+So that says that any problem
+that you can solve in PSPACE,
+
+738
+00:38:26,790 --> 00:38:30,430
+like any of the-- a
+game, for example.
+
+739
+00:38:30,430 --> 00:38:35,280
+If you can imagine
+formulating checkers or chess
+
+740
+00:38:35,280 --> 00:38:37,830
+as a PSPACE problem,
+which depending
+
+741
+00:38:37,830 --> 00:38:39,750
+upon some details
+of the rules you
+
+742
+00:38:39,750 --> 00:38:42,480
+can do because you have
+to generalize it to an n
+
+743
+00:38:42,480 --> 00:38:45,750
+by n board, but OK.
+
+744
+00:38:45,750 --> 00:38:48,750
+Let's not quibble.
+
+745
+00:38:48,750 --> 00:38:59,960
+Then we don't know which side
+has a forced win in chess,
+
+746
+00:38:59,960 --> 00:39:02,540
+and even if somebody goes
+to the effort of going
+
+747
+00:39:02,540 --> 00:39:05,600
+through the game
+tree and determines
+
+748
+00:39:05,600 --> 00:39:08,520
+that, let's say, white
+has a forced win,
+
+749
+00:39:08,520 --> 00:39:10,490
+there's no way for them to--
+
+750
+00:39:10,490 --> 00:39:11,780
+there's no short certificate.
+
+751
+00:39:11,780 --> 00:39:14,330
+We don't know that that
+problem is not an NP.
+
+752
+00:39:14,330 --> 00:39:18,860
+But by going through
+an interactive proof,
+
+753
+00:39:18,860 --> 00:39:22,760
+an all-powerful prover could
+still convince somebody that
+
+754
+00:39:22,760 --> 00:39:24,815
+white had a forced--
+
+755
+00:39:24,815 --> 00:39:26,750
+convince somebody
+in polynomial time
+
+756
+00:39:26,750 --> 00:39:33,140
+that a white has a forced
+win, let's say, in chess.
+
+757
+00:39:33,140 --> 00:39:37,640
+Again, a little stretching
+things because this is--
+
+758
+00:39:37,640 --> 00:39:40,700
+you really need to talk about
+this as an n by n, not an 8
+
+759
+00:39:40,700 --> 00:39:45,950
+by 8, but I think
+the spirit is fair.
+
+760
+00:39:45,950 --> 00:39:50,110
+So OK.
+
+761
+00:39:50,110 --> 00:39:51,820
+So let's continue.
+
+762
+00:39:51,820 --> 00:39:54,550
+So we're not going
+to quite prove
+
+763
+00:39:54,550 --> 00:39:56,678
+that PSPACE is contained in IP.
+
+764
+00:39:56,678 --> 00:39:58,720
+We're going to prove a
+somewhat weaker statement,
+
+765
+00:39:58,720 --> 00:40:04,270
+but very similar and
+historically came first,
+
+766
+00:40:04,270 --> 00:40:07,510
+that coNP is contained in IP.
+
+767
+00:40:07,510 --> 00:40:09,670
+So not only is NP
+contained in IP,
+
+768
+00:40:09,670 --> 00:40:12,250
+but we're going to prove
+that coNP is contained in IP.
+
+769
+00:40:12,250 --> 00:40:17,230
+And this actually has most of
+the idea for the PSPACE being
+
+770
+00:40:17,230 --> 00:40:18,400
+contained in IP.
+
+771
+00:40:18,400 --> 00:40:20,748
+And itself, it's just
+an amazing proof.
+
+772
+00:40:20,748 --> 00:40:21,415
+A little easier.
+
+773
+00:40:21,415 --> 00:40:27,510
+
+
+774
+00:40:27,510 --> 00:40:28,620
+OK.
+
+775
+00:40:28,620 --> 00:40:31,770
+This was done, if I'm
+remembering-- somebody's
+
+776
+00:40:31,770 --> 00:40:33,360
+asking me, how old is this?
+
+777
+00:40:33,360 --> 00:40:36,990
+It's something in the, I
+think, late '90s, but I'm not--
+
+778
+00:40:36,990 --> 00:40:37,770
+I don't remember.
+
+779
+00:40:37,770 --> 00:40:39,180
+Maybe early '90s.
+
+780
+00:40:39,180 --> 00:40:42,810
+I think it's late '90s
+when this was shown,
+
+781
+00:40:42,810 --> 00:40:43,920
+so it's been a while now.
+
+782
+00:40:43,920 --> 00:40:46,830
+
+
+783
+00:40:46,830 --> 00:40:47,790
+OK.
+
+784
+00:40:47,790 --> 00:40:52,430
+So yeah.
+
+785
+00:40:52,430 --> 00:40:55,070
+So in terms of the
+relationship with cryptography,
+
+786
+00:40:55,070 --> 00:41:00,650
+there were two parallel
+threads that both independently
+
+787
+00:41:00,650 --> 00:41:05,090
+came up with the notion of
+an interactive proof system.
+
+788
+00:41:05,090 --> 00:41:08,510
+I was a little bit
+personally involved with this
+
+789
+00:41:08,510 --> 00:41:12,650
+in a way as well,
+but mainly that there
+
+790
+00:41:12,650 --> 00:41:16,400
+was one group in
+cryptography working on this,
+
+791
+00:41:16,400 --> 00:41:18,380
+and there was another
+group who was actually
+
+792
+00:41:18,380 --> 00:41:21,350
+coming out of the graph
+isomorphism world,
+
+793
+00:41:21,350 --> 00:41:22,040
+working on it.
+
+794
+00:41:22,040 --> 00:41:26,570
+And they came up with
+two separate models,
+
+795
+00:41:26,570 --> 00:41:29,780
+one involving the private
+randomness and one involving
+
+796
+00:41:29,780 --> 00:41:31,580
+the public randomness.
+
+797
+00:41:31,580 --> 00:41:36,590
+And it was turned out that
+they were actually equivalent.
+
+798
+00:41:36,590 --> 00:41:41,750
+And it's an interesting
+story, but unfortunately, we
+
+799
+00:41:41,750 --> 00:41:43,590
+don't have time for it.
+
+800
+00:41:43,590 --> 00:41:45,290
+So why don't we move on.
+
+801
+00:41:45,290 --> 00:41:47,720
+And I'm going to
+start showing you
+
+802
+00:41:47,720 --> 00:41:55,730
+how the proof that coNP
+is contained in IP goes.
+
+803
+00:41:55,730 --> 00:41:57,350
+And what we're
+going to do is work
+
+804
+00:41:57,350 --> 00:42:03,230
+with a problem that's almost
+like coNP complete, but going
+
+805
+00:42:03,230 --> 00:42:03,990
+to be--
+
+806
+00:42:03,990 --> 00:42:05,990
+well, it's going to
+be this #SAT problem.
+
+807
+00:42:05,990 --> 00:42:08,120
+We'll see the connection
+with coNP in a second.
+
+808
+00:42:08,120 --> 00:42:11,010
+
+
+809
+00:42:11,010 --> 00:42:15,930
+So coNP, so it's supposed
+to be exactly k satisfying
+
+810
+00:42:15,930 --> 00:42:17,190
+assignments.
+
+811
+00:42:17,190 --> 00:42:21,450
+Phi comma k is a
+set of pairs where
+
+812
+00:42:21,450 --> 00:42:24,223
+the formula phi has exactly
+k satisfying assignment.
+
+813
+00:42:24,223 --> 00:42:25,890
+So really, this is a
+problem of counting
+
+814
+00:42:25,890 --> 00:42:28,140
+how many satisfying assignments
+you have in a formula.
+
+815
+00:42:28,140 --> 00:42:30,702
+
+
+816
+00:42:30,702 --> 00:42:35,120
+So for NP, you
+have at least one.
+
+817
+00:42:35,120 --> 00:42:39,210
+But I want to know
+exactly how many.
+
+818
+00:42:39,210 --> 00:42:43,125
+So the #SAT problem is the
+pair's formula and the count.
+
+819
+00:42:43,125 --> 00:42:48,210
+
+
+820
+00:42:48,210 --> 00:42:53,490
+And so if we define
+the count, #phi
+
+821
+00:42:53,490 --> 00:42:57,720
+is the number of satisfying
+assignments of a phi.
+
+822
+00:42:57,720 --> 00:43:01,650
+Then in another way of
+writing this #SAT problem
+
+823
+00:43:01,650 --> 00:43:08,030
+is the pair's phi k where k
+is the number of satisfying
+
+824
+00:43:08,030 --> 00:43:09,470
+assignments of phi.
+
+825
+00:43:09,470 --> 00:43:12,800
+So we're going to be using
+this notation #phi a lot,
+
+826
+00:43:12,800 --> 00:43:15,050
+so just make sure you
+got that notation.
+
+827
+00:43:15,050 --> 00:43:18,605
+This is the number of satisfying
+assignments of that formula.
+
+828
+00:43:18,605 --> 00:43:22,140
+
+
+829
+00:43:22,140 --> 00:43:24,013
+OK?
+
+830
+00:43:24,013 --> 00:43:25,430
+And here's a
+definition I probably
+
+831
+00:43:25,430 --> 00:43:27,180
+should have given you
+earlier in the term,
+
+832
+00:43:27,180 --> 00:43:29,850
+but better late than never.
+
+833
+00:43:29,850 --> 00:43:34,780
+So the notion that a
+language is NP hard,
+
+834
+00:43:34,780 --> 00:43:39,370
+it's like NP complete except
+without being necess--
+
+835
+00:43:39,370 --> 00:43:42,830
+without necessarily being in NP.
+
+836
+00:43:42,830 --> 00:43:44,660
+So this is just
+the reduction part.
+
+837
+00:43:44,660 --> 00:43:48,260
+A language is NP hard or
+coNP hard or PSPACE hard
+
+838
+00:43:48,260 --> 00:43:50,300
+or any of those other
+classes that we've
+
+839
+00:43:50,300 --> 00:43:53,570
+looked at if every
+problem in the class
+
+840
+00:43:53,570 --> 00:43:56,720
+is reducible to that language.
+
+841
+00:43:56,720 --> 00:44:00,960
+But you don't know whether
+that language is in the class.
+
+842
+00:44:00,960 --> 00:44:05,200
+So we just call it NP hard
+instead of NP complete.
+
+843
+00:44:05,200 --> 00:44:09,010
+So you could say the language
+is NP complete if it's hard
+
+844
+00:44:09,010 --> 00:44:09,970
+and it's in NP.
+
+845
+00:44:09,970 --> 00:44:13,110
+
+
+846
+00:44:13,110 --> 00:44:17,100
+OK, and so we're going to
+show that this #SAT problem is
+
+847
+00:44:17,100 --> 00:44:19,180
+coNP hard.
+
+848
+00:44:19,180 --> 00:44:22,770
+So everything in coNP is
+polynomial time reducible
+
+849
+00:44:22,770 --> 00:44:23,770
+to #SAT.
+
+850
+00:44:23,770 --> 00:44:27,370
+That's easy because
+what we're going to do
+
+851
+00:44:27,370 --> 00:44:32,090
+is take a coNP
+complete problem, which
+
+852
+00:44:32,090 --> 00:44:36,260
+is the unsatisfiability
+problem, the complement
+
+853
+00:44:36,260 --> 00:44:40,850
+of satisfiability, and show that
+reduces to the #SAT problem.
+
+854
+00:44:40,850 --> 00:44:44,600
+And that's easy because a
+formula is unsatisfiable
+
+855
+00:44:44,600 --> 00:44:49,440
+exactly when it has zero
+satisfying assignments.
+
+856
+00:44:49,440 --> 00:44:52,370
+So if you can tell how
+many satisfying assignments
+
+857
+00:44:52,370 --> 00:44:57,190
+something has exactly, or
+you can answer the question,
+
+858
+00:44:57,190 --> 00:45:03,340
+does a formula have exactly
+1,000 satisfying assignments,
+
+859
+00:45:03,340 --> 00:45:07,600
+if you can do that in general,
+then you can solve coNP.
+
+860
+00:45:07,600 --> 00:45:09,730
+You can solve the
+unsatisfiability problem
+
+861
+00:45:09,730 --> 00:45:12,490
+by asking if it's zero
+satisfying assignments,
+
+862
+00:45:12,490 --> 00:45:16,170
+and that allows you to
+solve anything in coNP.
+
+863
+00:45:16,170 --> 00:45:17,130
+OK.
+
+864
+00:45:17,130 --> 00:45:18,840
+So we're going to just
+work with this one
+
+865
+00:45:18,840 --> 00:45:24,020
+problem, the #SAT problem, and
+show that that problem's in IP.
+
+866
+00:45:24,020 --> 00:45:25,538
+OK?
+
+867
+00:45:25,538 --> 00:45:26,580
+Let's take a quick break.
+
+868
+00:45:26,580 --> 00:45:33,110
+
+
+869
+00:45:33,110 --> 00:45:33,610
+OK.
+
+870
+00:45:33,610 --> 00:45:35,200
+Feel free to send
+me-- let me see
+
+871
+00:45:35,200 --> 00:45:37,242
+if I can catch up with
+some of the questions that
+
+872
+00:45:37,242 --> 00:45:38,870
+have been cropping up here.
+
+873
+00:45:38,870 --> 00:45:42,610
+So if the prover knows the
+random choices of the verifier,
+
+874
+00:45:42,610 --> 00:45:44,905
+can flip the answer to
+make the verifier reject?
+
+875
+00:45:44,905 --> 00:45:47,297
+
+
+876
+00:45:47,297 --> 00:45:49,880
+Not sure what that-- you mean
+in the context just of the graph
+
+877
+00:45:49,880 --> 00:45:53,420
+isomorphism problem or
+something in general?
+
+878
+00:45:53,420 --> 00:45:56,800
+I'm not sure I--
+
+879
+00:45:56,800 --> 00:45:58,240
+you'll have to explain.
+
+880
+00:45:58,240 --> 00:46:00,640
+So I will respond
+with a question mark.
+
+881
+00:46:00,640 --> 00:46:02,230
+What else can I
+answer for you guys?
+
+882
+00:46:02,230 --> 00:46:05,230
+So I've got a question.
+
+883
+00:46:05,230 --> 00:46:10,120
+If IP equals PSPACE, does that
+mean that ISO or non-ISO might
+
+884
+00:46:10,120 --> 00:46:13,960
+be N, might be PSPACE complete?
+
+885
+00:46:13,960 --> 00:46:15,880
+But no.
+
+886
+00:46:15,880 --> 00:46:17,840
+That's not known.
+
+887
+00:46:17,840 --> 00:46:19,025
+So we're about out of time.
+
+888
+00:46:19,025 --> 00:46:33,370
+
+
+889
+00:46:33,370 --> 00:46:34,810
+OK.
+
+890
+00:46:34,810 --> 00:46:35,950
+Let's continue here.
+
+891
+00:46:35,950 --> 00:46:41,020
+
+
+892
+00:46:41,020 --> 00:46:44,190
+OK, so this is
+where we're kind of
+
+893
+00:46:44,190 --> 00:46:46,150
+going to start to get
+into the meat of things.
+
+894
+00:46:46,150 --> 00:46:49,610
+
+
+895
+00:46:49,610 --> 00:46:51,610
+And if you didn't quite
+understand everything up
+
+896
+00:46:51,610 --> 00:46:54,610
+till now, maybe just try
+to keep your intuition
+
+897
+00:46:54,610 --> 00:47:01,000
+about how does a
+powerful party convince
+
+898
+00:47:01,000 --> 00:47:07,350
+a probabilistic polynomial
+time party of the number
+
+899
+00:47:07,350 --> 00:47:09,750
+of satisfying assignments?
+
+900
+00:47:09,750 --> 00:47:12,030
+An exact number.
+
+901
+00:47:12,030 --> 00:47:14,430
+Not at least, but you
+want to know exactly
+
+902
+00:47:14,430 --> 00:47:17,940
+the number of
+satisfying assignments.
+
+903
+00:47:17,940 --> 00:47:19,950
+So it could be
+zero, for example.
+
+904
+00:47:19,950 --> 00:47:21,120
+How do you convince a--
+
+905
+00:47:21,120 --> 00:47:26,100
+how do you convince someone that
+there were zero assignments?
+
+906
+00:47:26,100 --> 00:47:29,070
+And you can have an
+interaction which does that,
+
+907
+00:47:29,070 --> 00:47:32,820
+and that's not obvious at all
+how you're going to do that.
+
+908
+00:47:32,820 --> 00:47:37,200
+
+
+909
+00:47:37,200 --> 00:47:38,600
+All right.
+
+910
+00:47:38,600 --> 00:47:42,870
+So OK.
+
+911
+00:47:42,870 --> 00:47:46,035
+So we're going to have to
+introduce some notation, which
+
+912
+00:47:46,035 --> 00:47:50,810
+I hope that it doesn't
+cause heartburn here.
+
+913
+00:47:50,810 --> 00:47:57,490
+So let's say, again,
+here is the language
+
+914
+00:47:57,490 --> 00:47:59,380
+we're working with, #SAT.
+
+915
+00:47:59,380 --> 00:48:06,980
+And we have a phi that
+has m variables, x1 to xm.
+
+916
+00:48:06,980 --> 00:48:08,990
+Now, here's the notation.
+
+917
+00:48:08,990 --> 00:48:12,590
+I'm going to-- if I
+write phi with a--
+
+918
+00:48:12,590 --> 00:48:16,190
+phi of 0, that just
+means the formula
+
+919
+00:48:16,190 --> 00:48:21,080
+that I get by
+plugging in 0 for x1
+
+920
+00:48:21,080 --> 00:48:26,400
+and leaving all the rest
+of the variables alone.
+
+921
+00:48:26,400 --> 00:48:30,360
+OK, so I substitute 0 for x1
+where 0 means false and 1 means
+
+922
+00:48:30,360 --> 00:48:32,980
+true as usual.
+
+923
+00:48:32,980 --> 00:48:35,470
+And but it's still going
+to be some other formula
+
+924
+00:48:35,470 --> 00:48:38,480
+but just with that substitution.
+
+925
+00:48:38,480 --> 00:48:43,060
+If I write phi 01, that means
+I've preset the first two
+
+926
+00:48:43,060 --> 00:48:46,990
+variables to 0 and 1.
+
+927
+00:48:46,990 --> 00:48:52,070
+If I write phi with a
+bunch of preset values,
+
+928
+00:48:52,070 --> 00:48:55,660
+I'm just setting the first
+i variables, x1 to xi,
+
+929
+00:48:55,660 --> 00:49:03,340
+to some values and leaving
+the other variables as unset.
+
+930
+00:49:03,340 --> 00:49:05,710
+So I'm calling the
+ones that I'm nailing
+
+931
+00:49:05,710 --> 00:49:10,080
+in there, as I'm already
+saying, these are the presets.
+
+932
+00:49:10,080 --> 00:49:12,900
+So this is just
+converting some formulas
+
+933
+00:49:12,900 --> 00:49:17,160
+into other formulas that have
+somewhat fewer variables.
+
+934
+00:49:17,160 --> 00:49:18,630
+All right?
+
+935
+00:49:18,630 --> 00:49:22,740
+Now, let's recall that number
+notation and number sign
+
+936
+00:49:22,740 --> 00:49:26,460
+notation, #phi is the number
+of satisfying assignments.
+
+937
+00:49:26,460 --> 00:49:30,000
+Now, if I say #phi of
+0, that's the number
+
+938
+00:49:30,000 --> 00:49:33,920
+of satisfying assignments
+when I've preset x1 to 0.
+
+939
+00:49:33,920 --> 00:49:37,364
+
+
+940
+00:49:37,364 --> 00:49:43,370
+Similarly, if I preset the first
+i variables to some values and
+
+941
+00:49:43,370 --> 00:49:44,030
+then I take--
+
+942
+00:49:44,030 --> 00:49:47,150
+I want to take how
+many satisfying
+
+943
+00:49:47,150 --> 00:49:51,900
+assignments subject to those
+presets, I write it this way.
+
+944
+00:49:51,900 --> 00:49:54,008
+So I'm going to use
+this notation a lot.
+
+945
+00:49:54,008 --> 00:49:55,550
+You have to understand
+this notation.
+
+946
+00:49:55,550 --> 00:49:58,140
+Ask if you don't un--
+if you don't get it.
+
+947
+00:49:58,140 --> 00:49:59,390
+So another way of writing it--
+
+948
+00:49:59,390 --> 00:50:01,390
+I don't know if this is
+helpful, but another way
+
+949
+00:50:01,390 --> 00:50:05,360
+of writing #phi of a1
+to ai, remember, we
+
+950
+00:50:05,360 --> 00:50:09,410
+have m variables
+altogether, that means
+
+951
+00:50:09,410 --> 00:50:17,100
+I take the variables which
+I have not yet preset,
+
+952
+00:50:17,100 --> 00:50:20,340
+and I allow them to range
+of all possible 0s and 1s,
+
+953
+00:50:20,340 --> 00:50:26,500
+and I add up the formula's
+values for all of those.
+
+954
+00:50:26,500 --> 00:50:30,480
+So there's a 1 every time I
+satisfy and a 0 every time I
+
+955
+00:50:30,480 --> 00:50:31,560
+don't satisfy.
+
+956
+00:50:31,560 --> 00:50:34,800
+So I'm adding up all the
+satisfying assignments subject
+
+957
+00:50:34,800 --> 00:50:36,225
+to these i presets.
+
+958
+00:50:36,225 --> 00:50:39,810
+
+
+959
+00:50:39,810 --> 00:50:40,770
+OK?
+
+960
+00:50:40,770 --> 00:50:46,050
+So here are two critical
+facts about this number sign
+
+961
+00:50:46,050 --> 00:50:47,640
+notation.
+
+962
+00:50:47,640 --> 00:50:53,660
+First of all, if I preset the
+first i values to something,
+
+963
+00:50:53,660 --> 00:50:58,310
+now I can, in addition,
+set the next variable
+
+964
+00:50:58,310 --> 00:51:04,760
+either to 0 or to 1, and
+I get this relationship,
+
+965
+00:51:04,760 --> 00:51:07,370
+which is just simply a
+generalization of the fact
+
+966
+00:51:07,370 --> 00:51:10,670
+that the total number of
+satisfying assignments
+
+967
+00:51:10,670 --> 00:51:13,550
+of the formula is equal to
+the number of satisfying
+
+968
+00:51:13,550 --> 00:51:17,780
+assignments when x1 is 0
+plus the number of satisfying
+
+969
+00:51:17,780 --> 00:51:21,450
+assignments when x1 is 1.
+
+970
+00:51:21,450 --> 00:51:23,450
+They together have to add
+up to the total number
+
+971
+00:51:23,450 --> 00:51:26,680
+because x1 is going
+to be either 0 or 1.
+
+972
+00:51:26,680 --> 00:51:28,550
+So that's fact number one.
+
+973
+00:51:28,550 --> 00:51:33,152
+Fact number two is that
+if I preset everything,
+
+974
+00:51:33,152 --> 00:51:35,110
+all of the variables, so
+there are no variables
+
+975
+00:51:35,110 --> 00:51:39,160
+left, then the number of
+satisfying assignments
+
+976
+00:51:39,160 --> 00:51:42,430
+subject to that
+preset of everything
+
+977
+00:51:42,430 --> 00:51:44,530
+is just whether or
+not I've satisfied
+
+978
+00:51:44,530 --> 00:51:46,750
+the formula, which is
+the value of the formula
+
+979
+00:51:46,750 --> 00:51:49,310
+on those presets.
+
+980
+00:51:49,310 --> 00:51:50,570
+OK?
+
+981
+00:51:50,570 --> 00:51:52,520
+Both two simple
+facts, but it's going
+
+982
+00:51:52,520 --> 00:51:54,995
+to be critical in the protocol
+I'm about to describe.
+
+983
+00:51:54,995 --> 00:51:58,440
+
+
+984
+00:51:58,440 --> 00:52:01,420
+Questions on this?
+
+985
+00:52:01,420 --> 00:52:05,530
+I think I actually do
+have a question for you.
+
+986
+00:52:05,530 --> 00:52:06,280
+So let's just see.
+
+987
+00:52:06,280 --> 00:52:09,460
+
+
+988
+00:52:09,460 --> 00:52:12,000
+What do you think?
+
+989
+00:52:12,000 --> 00:52:15,480
+It's just to check
+your understanding.
+
+990
+00:52:15,480 --> 00:52:17,460
+OK.
+
+991
+00:52:17,460 --> 00:52:22,890
+Got about 80% getting this.
+
+992
+00:52:22,890 --> 00:52:24,040
+I'm not sure that's good.
+
+993
+00:52:24,040 --> 00:52:28,710
+But all right.
+
+994
+00:52:28,710 --> 00:52:29,280
+Almost done?
+
+995
+00:52:29,280 --> 00:52:31,645
+
+
+996
+00:52:31,645 --> 00:52:32,145
+Closing.
+
+997
+00:52:32,145 --> 00:52:35,205
+
+
+998
+00:52:35,205 --> 00:52:35,705
+OK.
+
+999
+00:52:35,705 --> 00:52:38,390
+
+
+1000
+00:52:38,390 --> 00:52:40,160
+OK, so yes.
+
+1001
+00:52:40,160 --> 00:52:42,455
+A is the correct answer.
+
+1002
+00:52:42,455 --> 00:52:45,890
+If there are 9 satisfying
+assignments all together
+
+1003
+00:52:45,890 --> 00:52:48,260
+and there are 6
+satisfying assignments
+
+1004
+00:52:48,260 --> 00:52:51,860
+with the first
+variable is set to 0,
+
+1005
+00:52:51,860 --> 00:52:53,660
+then there's only 3
+satisfying assignments
+
+1006
+00:52:53,660 --> 00:52:56,510
+with the first variable
+set to 1 because 9 has
+
+1007
+00:52:56,510 --> 00:52:58,550
+got to be equal to 6 plus 3.
+
+1008
+00:52:58,550 --> 00:53:02,310
+That's actually this
+fact number one.
+
+1009
+00:53:02,310 --> 00:53:04,960
+It's not going to be 15.
+
+1010
+00:53:04,960 --> 00:53:06,500
+This is not true either.
+
+1011
+00:53:06,500 --> 00:53:11,780
+So it's just A. Good.
+
+1012
+00:53:11,780 --> 00:53:13,290
+OK.
+
+1013
+00:53:13,290 --> 00:53:15,375
+OK, so let's try to--
+
+1014
+00:53:15,375 --> 00:53:17,610
+with that knowledge,
+let's try to see
+
+1015
+00:53:17,610 --> 00:53:20,680
+how we can put #SAT in IP.
+
+1016
+00:53:20,680 --> 00:53:22,950
+So this is not
+going to quite work,
+
+1017
+00:53:22,950 --> 00:53:25,050
+but it's really
+going to set us up
+
+1018
+00:53:25,050 --> 00:53:29,290
+to do this-- to
+finish this next time.
+
+1019
+00:53:29,290 --> 00:53:34,070
+So you might immediately see
+where this is going wrong,
+
+1020
+00:53:34,070 --> 00:53:40,640
+but you'll have to put up
+with it because the setup is
+
+1021
+00:53:40,640 --> 00:53:43,850
+what's important.
+
+1022
+00:53:43,850 --> 00:53:44,810
+OK.
+
+1023
+00:53:44,810 --> 00:53:48,060
+So understand, now,
+here's the setup.
+
+1024
+00:53:48,060 --> 00:53:55,660
+We have the input is
+a formula and a number
+
+1025
+00:53:55,660 --> 00:53:58,510
+where that number is supposed
+to be the number of satisfying
+
+1026
+00:53:58,510 --> 00:54:00,960
+assignments.
+
+1027
+00:54:00,960 --> 00:54:03,400
+It could be wrong,
+in which case,
+
+1028
+00:54:03,400 --> 00:54:06,500
+we're not in the language.
+
+1029
+00:54:06,500 --> 00:54:08,680
+But if it's right,
+you're in the language.
+
+1030
+00:54:08,680 --> 00:54:13,480
+So the prover is supposed to
+convince the verifier that it's
+
+1031
+00:54:13,480 --> 00:54:15,843
+correct if it is correct.
+
+1032
+00:54:15,843 --> 00:54:17,260
+And it's not going
+to-- it's going
+
+1033
+00:54:17,260 --> 00:54:21,685
+to fail no matter what it tries
+to do if it's not correct.
+
+1034
+00:54:21,685 --> 00:54:24,200
+
+
+1035
+00:54:24,200 --> 00:54:26,590
+So this says the prover is
+going to send, first of all--
+
+1036
+00:54:26,590 --> 00:54:30,210
+
+
+1037
+00:54:30,210 --> 00:54:34,520
+so the prover is going to
+send a claim about the number
+
+1038
+00:54:34,520 --> 00:54:37,200
+of satisfying assignments.
+
+1039
+00:54:37,200 --> 00:54:40,680
+Going to send-- when
+I say this value here,
+
+1040
+00:54:40,680 --> 00:54:43,260
+this is what the prover--
+
+1041
+00:54:43,260 --> 00:54:45,510
+if it's honest, it's going
+to send the right value.
+
+1042
+00:54:45,510 --> 00:54:50,620
+Of course, the verifier does not
+know if the prover is honest,
+
+1043
+00:54:50,620 --> 00:54:52,480
+but I'm describing how
+the honest prover is
+
+1044
+00:54:52,480 --> 00:54:53,110
+going to operate.
+
+1045
+00:54:53,110 --> 00:54:54,818
+And we'll have to
+understand what happens
+
+1046
+00:54:54,818 --> 00:54:57,822
+if the prover tries to cheat.
+
+1047
+00:54:57,822 --> 00:55:00,280
+So the prover is going to send--
+the honest prover is going
+
+1048
+00:55:00,280 --> 00:55:02,950
+to send the number of satisfying
+assignments altogether,
+
+1049
+00:55:02,950 --> 00:55:05,890
+and the verifier just makes
+sure that that matches up
+
+1050
+00:55:05,890 --> 00:55:07,377
+with the input.
+
+1051
+00:55:07,377 --> 00:55:08,960
+If it doesn't match
+up with the input,
+
+1052
+00:55:08,960 --> 00:55:11,726
+the verifier is just going to--
+
+1053
+00:55:11,726 --> 00:55:15,590
+the verifier is going to not
+be convinced that the input is
+
+1054
+00:55:15,590 --> 00:55:17,190
+in the language.
+
+1055
+00:55:17,190 --> 00:55:19,700
+So it's going to just
+reject at that point.
+
+1056
+00:55:19,700 --> 00:55:23,800
+
+
+1057
+00:55:23,800 --> 00:55:25,750
+OK.
+
+1058
+00:55:25,750 --> 00:55:27,340
+Then now the verifier says, OK.
+
+1059
+00:55:27,340 --> 00:55:29,110
+That was very good
+that you sent me this.
+
+1060
+00:55:29,110 --> 00:55:31,670
+How do I know that's right?
+
+1061
+00:55:31,670 --> 00:55:33,680
+So what the prover
+is going to do
+
+1062
+00:55:33,680 --> 00:55:36,350
+to try to convince the
+verifier that this value was
+
+1063
+00:55:36,350 --> 00:55:43,140
+correct is unravel that
+by one level by say,
+
+1064
+00:55:43,140 --> 00:55:48,380
+well, there were 9 satisfying
+assignments altogether.
+
+1065
+00:55:48,380 --> 00:55:54,020
+6 them were when x1 is 0, and
+3 of them were when x1 is 1.
+
+1066
+00:55:54,020 --> 00:55:56,710
+
+
+1067
+00:55:56,710 --> 00:55:58,690
+What does the verifier
+have to check?
+
+1068
+00:55:58,690 --> 00:56:02,380
+That these add up correctly.
+
+1069
+00:56:02,380 --> 00:56:05,980
+When I preset x1
+to 0 and to 1, it
+
+1070
+00:56:05,980 --> 00:56:08,140
+had better add up
+to the total number
+
+1071
+00:56:08,140 --> 00:56:10,340
+of satisfying assignments.
+
+1072
+00:56:10,340 --> 00:56:12,110
+If that works out,
+the verifier's happy.
+
+1073
+00:56:12,110 --> 00:56:15,560
+It's still being-- it's
+still consistent with being
+
+1074
+00:56:15,560 --> 00:56:18,095
+convinced that this k
+was the right value.
+
+1075
+00:56:18,095 --> 00:56:22,630
+
+
+1076
+00:56:22,630 --> 00:56:27,400
+So the next step is, well,
+the verifier says, well,
+
+1077
+00:56:27,400 --> 00:56:30,370
+how do I know those
+two values are correct?
+
+1078
+00:56:30,370 --> 00:56:31,600
+The prover says, OK.
+
+1079
+00:56:31,600 --> 00:56:38,550
+Well, I want to unravel them one
+level further then the number
+
+1080
+00:56:38,550 --> 00:56:41,250
+of satisfying assignments
+when the next variable is
+
+1081
+00:56:41,250 --> 00:56:43,470
+set to both
+possibilities for each
+
+1082
+00:56:43,470 --> 00:56:47,510
+of the possibilities
+of the first variable.
+
+1083
+00:56:47,510 --> 00:56:51,670
+Now, if you're understanding
+me about what the prover is
+
+1084
+00:56:51,670 --> 00:56:55,660
+sending, you should start to
+be getting a little nervous
+
+1085
+00:56:55,660 --> 00:56:58,300
+because something is--
+
+1086
+00:56:58,300 --> 00:57:00,382
+I mean, this is
+going to be correct,
+
+1087
+00:57:00,382 --> 00:57:02,590
+but it's going to start--
+it looks like it's starting
+
+1088
+00:57:02,590 --> 00:57:06,760
+to blow up in terms of the
+amount of work that's involved,
+
+1089
+00:57:06,760 --> 00:57:08,740
+and that's actually a problem.
+
+1090
+00:57:08,740 --> 00:57:10,630
+But let's bear with
+that for the moment.
+
+1091
+00:57:10,630 --> 00:57:13,150
+Let's just worry about
+correctness, not about
+
+1092
+00:57:13,150 --> 00:57:17,310
+complexity for the moment.
+
+1093
+00:57:17,310 --> 00:57:20,000
+So the prover's
+going to now send
+
+1094
+00:57:20,000 --> 00:57:22,430
+the number of satisfying
+assignments for each
+
+1095
+00:57:22,430 --> 00:57:25,070
+of those four possible ways
+of presetting the first two
+
+1096
+00:57:25,070 --> 00:57:27,830
+variables, and the
+verifier is going
+
+1097
+00:57:27,830 --> 00:57:30,290
+to check that that was
+consistent with the information
+
+1098
+00:57:30,290 --> 00:57:35,280
+the prover sent in
+the previous round
+
+1099
+00:57:35,280 --> 00:57:37,150
+by, again, checking
+this identity here.
+
+1100
+00:57:37,150 --> 00:57:39,060
+So then the prover's
+going to continue
+
+1101
+00:57:39,060 --> 00:57:44,250
+doing that until it's done
+that through m rounds, where
+
+1102
+00:57:44,250 --> 00:57:46,530
+m is the number of variables.
+
+1103
+00:57:46,530 --> 00:57:48,800
+So at this point,
+the prover's going
+
+1104
+00:57:48,800 --> 00:57:54,680
+to send all possible
+ways of presetting
+
+1105
+00:57:54,680 --> 00:57:56,070
+all of the variables.
+
+1106
+00:57:56,070 --> 00:58:00,250
+So now there's 2 to the
+m possibilities here.
+
+1107
+00:58:00,250 --> 00:58:06,270
+Again, this is hopelessly not
+allowed, but OK, ignoring that.
+
+1108
+00:58:06,270 --> 00:58:08,460
+The prover's got to use
+this at the nth round
+
+1109
+00:58:08,460 --> 00:58:11,250
+to check what happens
+at the previous round,
+
+1110
+00:58:11,250 --> 00:58:15,830
+so that's when they were
+m minus 1 values sent
+
+1111
+00:58:15,830 --> 00:58:20,010
+because each one has one more--
+
+1112
+00:58:20,010 --> 00:58:21,900
+you're extending
+the presets by 1.
+
+1113
+00:58:21,900 --> 00:58:26,010
+So we're using this to check
+that the previous round
+
+1114
+00:58:26,010 --> 00:58:27,430
+values were correct.
+
+1115
+00:58:27,430 --> 00:58:30,660
+So it's looking for--
+
+1116
+00:58:30,660 --> 00:58:37,170
+the m minus 1 presets
+have to add up correctly
+
+1117
+00:58:37,170 --> 00:58:41,700
+in terms of the
+presets of m values
+
+1118
+00:58:41,700 --> 00:58:46,260
+for each of those ways of
+doing those m minus 1 presets.
+
+1119
+00:58:46,260 --> 00:58:48,840
+And so now, the prover
+has sent all of those 2
+
+1120
+00:58:48,840 --> 00:58:53,670
+to the m counts,
+which are, by the way,
+
+1121
+00:58:53,670 --> 00:58:57,780
+1s and 0s because at this
+point, we have preset all
+
+1122
+00:58:57,780 --> 00:59:00,570
+of the values of the variables.
+
+1123
+00:59:00,570 --> 00:59:02,610
+And so there's only
+one possible assignment
+
+1124
+00:59:02,610 --> 00:59:05,220
+at most that there can be.
+
+1125
+00:59:05,220 --> 00:59:07,930
+
+
+1126
+00:59:07,930 --> 00:59:11,830
+And now the prover is done.
+
+1127
+00:59:11,830 --> 00:59:15,860
+The verifier is going
+to check by itself
+
+1128
+00:59:15,860 --> 00:59:21,120
+that these values make sense,
+that these values are correct.
+
+1129
+00:59:21,120 --> 00:59:24,930
+So it's going to do that by
+looking back at the formula.
+
+1130
+00:59:24,930 --> 00:59:26,870
+So far, up until this
+point, the verifier
+
+1131
+00:59:26,870 --> 00:59:28,910
+has not been looking
+at the formula.
+
+1132
+00:59:28,910 --> 00:59:31,550
+It's just been checking
+the internal consistency
+
+1133
+00:59:31,550 --> 00:59:34,110
+of the prover's messages
+with each other.
+
+1134
+00:59:34,110 --> 00:59:36,350
+But now at the end,
+the verifier is
+
+1135
+00:59:36,350 --> 00:59:40,100
+going to take these values
+that the prover sent
+
+1136
+00:59:40,100 --> 00:59:42,200
+for each of the 2
+to the m presets
+
+1137
+00:59:42,200 --> 00:59:46,020
+and see if it matches up with
+what the formula would do.
+
+1138
+00:59:46,020 --> 00:59:47,570
+Remember, that was the other--
+
+1139
+00:59:47,570 --> 00:59:51,500
+sort of the base case
+of the fact number
+
+1140
+00:59:51,500 --> 00:59:55,835
+two from the slide or two ago.
+
+1141
+00:59:55,835 --> 00:59:56,960
+Make sure that these agree.
+
+1142
+00:59:56,960 --> 00:59:59,940
+
+
+1143
+00:59:59,940 --> 01:00:03,030
+OK, and now the
+verifier says, well, OK.
+
+1144
+01:00:03,030 --> 01:00:06,400
+If everything has checked
+out and all of these
+
+1145
+01:00:06,400 --> 01:00:09,360
+are in agreement,
+then the verifier
+
+1146
+01:00:09,360 --> 01:00:16,410
+is going to be
+convinced that phi
+
+1147
+01:00:16,410 --> 01:00:19,750
+had k satisfying assignments.
+
+1148
+01:00:19,750 --> 01:00:23,400
+But if anywhere along the way
+one of these checks fails,
+
+1149
+01:00:23,400 --> 01:00:26,010
+the prover is not-- the verifier
+is not going to be convinced,
+
+1150
+01:00:26,010 --> 01:00:27,052
+and it's going to reject.
+
+1151
+01:00:27,052 --> 01:00:31,760
+
+
+1152
+01:00:31,760 --> 01:00:33,500
+So in a sense, this
+is kind of dopey.
+
+1153
+01:00:33,500 --> 01:00:38,780
+I mean, I'm just kind of giving
+you a complicated way of just
+
+1154
+01:00:38,780 --> 01:00:43,040
+counting up, one by one, each
+of the satisfying assignments
+
+1155
+01:00:43,040 --> 01:00:45,690
+of the formula and
+seeing if that matches k.
+
+1156
+01:00:45,690 --> 01:00:51,840
+
+
+1157
+01:00:51,840 --> 01:00:54,780
+But nevertheless, this
+way of looking at it
+
+1158
+01:00:54,780 --> 01:01:03,680
+is going to help us to
+understand the way to fix this.
+
+1159
+01:01:03,680 --> 01:01:06,530
+So bear with me for
+another minute on this one.
+
+1160
+01:01:06,530 --> 01:01:09,180
+So another way of
+looking at this,
+
+1161
+01:01:09,180 --> 01:01:12,140
+which I think is
+particularly useful,
+
+1162
+01:01:12,140 --> 01:01:16,040
+is to think of what happens--
+
+1163
+01:01:16,040 --> 01:01:18,600
+
+
+1164
+01:01:18,600 --> 01:01:19,660
+well, OK.
+
+1165
+01:01:19,660 --> 01:01:21,300
+We'll get there in a second.
+
+1166
+01:01:21,300 --> 01:01:23,670
+I want to look at what
+happens if k was wrong,
+
+1167
+01:01:23,670 --> 01:01:25,920
+but before I do that,
+let's look at the--
+
+1168
+01:01:25,920 --> 01:01:30,540
+I'm going to give a
+kind of a graphical view
+
+1169
+01:01:30,540 --> 01:01:35,970
+of the information that the
+prover sends and the verifier's
+
+1170
+01:01:35,970 --> 01:01:38,050
+actions in this protocol.
+
+1171
+01:01:38,050 --> 01:01:40,920
+So the values that
+the prover's sending
+
+1172
+01:01:40,920 --> 01:01:43,020
+are going to be in yellow.
+
+1173
+01:01:43,020 --> 01:01:47,070
+So and the information that
+the verifier has or checks
+
+1174
+01:01:47,070 --> 01:01:48,830
+is going to be in white.
+
+1175
+01:01:48,830 --> 01:01:54,300
+So the verifier has
+the k, the input value,
+
+1176
+01:01:54,300 --> 01:01:56,300
+which is supposed to be
+the number of satisfying
+
+1177
+01:01:56,300 --> 01:02:00,620
+assignments, and the
+prover sends some value,
+
+1178
+01:02:00,620 --> 01:02:04,868
+and the verifier checks
+that this value, which
+
+1179
+01:02:04,868 --> 01:02:07,160
+is supposed to be the number
+of satisfying assignments,
+
+1180
+01:02:07,160 --> 01:02:08,810
+corresponds with k.
+
+1181
+01:02:08,810 --> 01:02:11,010
+So that's one of
+the checks it does.
+
+1182
+01:02:11,010 --> 01:02:12,740
+Then the prover
+is going to send--
+
+1183
+01:02:12,740 --> 01:02:15,230
+going to take, to
+justify this value,
+
+1184
+01:02:15,230 --> 01:02:20,690
+it sends the number of
+satisfying assignments when you
+
+1185
+01:02:20,690 --> 01:02:24,830
+have x1 set to 0 or set to 1.
+
+1186
+01:02:24,830 --> 01:02:28,250
+The verifier adds
+those up to give you--
+
+1187
+01:02:28,250 --> 01:02:30,290
+and it's supposed to
+equal the total number
+
+1188
+01:02:30,290 --> 01:02:31,490
+of satisfying assignments.
+
+1189
+01:02:31,490 --> 01:02:33,950
+And so this is-- if you
+understood this protocol,
+
+1190
+01:02:33,950 --> 01:02:34,610
+this is just--
+
+1191
+01:02:34,610 --> 01:02:40,200
+I'm writing it out in a sort
+of a simplified way perhaps.
+
+1192
+01:02:40,200 --> 01:02:41,220
+OK.
+
+1193
+01:02:41,220 --> 01:02:45,000
+And so keeps checking
+that these things add up
+
+1194
+01:02:45,000 --> 01:02:50,910
+correctly until you get down to
+setting all m values in all 2
+
+1195
+01:02:50,910 --> 01:02:53,460
+to the m possible ways,
+and now the verifier
+
+1196
+01:02:53,460 --> 01:02:58,020
+is going to then check to
+make sure that that equals
+
+1197
+01:02:58,020 --> 01:02:59,520
+what the formula would say.
+
+1198
+01:02:59,520 --> 01:03:03,560
+
+
+1199
+01:03:03,560 --> 01:03:04,060
+OK.
+
+1200
+01:03:04,060 --> 01:03:11,365
+So now, what happens if
+k was the wrong value?
+
+1201
+01:03:11,365 --> 01:03:14,240
+
+
+1202
+01:03:14,240 --> 01:03:17,685
+It did not agree with the number
+of satisfying assignments.
+
+1203
+01:03:17,685 --> 01:03:21,960
+
+
+1204
+01:03:21,960 --> 01:03:25,905
+And what happens now?
+
+1205
+01:03:25,905 --> 01:03:30,840
+
+
+1206
+01:03:30,840 --> 01:03:34,560
+Could the prover-- what happens
+if the prover tries to make
+
+1207
+01:03:34,560 --> 01:03:35,985
+the verifier accept anyway?
+
+1208
+01:03:35,985 --> 01:03:40,830
+
+
+1209
+01:03:40,830 --> 01:03:44,340
+So the only thing the prover
+can do at the very first step
+
+1210
+01:03:44,340 --> 01:03:48,690
+would be to lie about--
+
+1211
+01:03:48,690 --> 01:03:51,540
+if the prover sends
+the-- if k is wrong
+
+1212
+01:03:51,540 --> 01:03:57,510
+and the prover sends the correct
+value for the total count,
+
+1213
+01:03:57,510 --> 01:03:58,840
+the verifier's going to reject.
+
+1214
+01:03:58,840 --> 01:04:03,050
+So I'm trying to
+see, could the prover
+
+1215
+01:04:03,050 --> 01:04:05,090
+try to make the verifier accept?
+
+1216
+01:04:05,090 --> 01:04:06,690
+What happens?
+
+1217
+01:04:06,690 --> 01:04:09,080
+So the prover has
+to lie here, and I'm
+
+1218
+01:04:09,080 --> 01:04:12,080
+going to indicate that
+by saying the prover is
+
+1219
+01:04:12,080 --> 01:04:21,160
+sending in the wrong
+value for the total count.
+
+1220
+01:04:21,160 --> 01:04:25,710
+Well, if the prover's
+going to lie here,
+
+1221
+01:04:25,710 --> 01:04:34,880
+then just like if you have
+a child who tells a lie,
+
+1222
+01:04:34,880 --> 01:04:36,380
+and then you start--
+as the parent,
+
+1223
+01:04:36,380 --> 01:04:37,880
+you start asking
+questions to try
+
+1224
+01:04:37,880 --> 01:04:40,610
+to see if the story
+is consistent,
+
+1225
+01:04:40,610 --> 01:04:44,460
+one lie is going to
+lead to another lie.
+
+1226
+01:04:44,460 --> 01:04:45,750
+And that's what happens here.
+
+1227
+01:04:45,750 --> 01:04:48,720
+
+
+1228
+01:04:48,720 --> 01:04:52,390
+In order to justify
+this lie, the prover
+
+1229
+01:04:52,390 --> 01:04:55,540
+is going to have to lie
+in one, or perhaps both,
+
+1230
+01:04:55,540 --> 01:04:57,670
+but at least one
+of these two values
+
+1231
+01:04:57,670 --> 01:05:00,820
+because you can't have the
+two correct values adding up
+
+1232
+01:05:00,820 --> 01:05:01,990
+to the incorrect value.
+
+1233
+01:05:01,990 --> 01:05:05,080
+
+
+1234
+01:05:05,080 --> 01:05:07,190
+So you have to think about
+what's going on here.
+
+1235
+01:05:07,190 --> 01:05:09,640
+So this is a lie
+that's going to force
+
+1236
+01:05:09,640 --> 01:05:13,550
+a lie at one side or the
+other one level down,
+
+1237
+01:05:13,550 --> 01:05:17,000
+which is then going to force
+a lie to propagate down.
+
+1238
+01:05:17,000 --> 01:05:20,260
+And so there's-- a lie at every
+stage is going to force a lie
+
+1239
+01:05:20,260 --> 01:05:24,460
+at least in one place or another
+to propagate all the way down
+
+1240
+01:05:24,460 --> 01:05:26,290
+to the bottom.
+
+1241
+01:05:26,290 --> 01:05:28,690
+And then at the
+bottom, the verifier
+
+1242
+01:05:28,690 --> 01:05:33,860
+will see that the
+check doesn't work
+
+1243
+01:05:33,860 --> 01:05:37,220
+as when it tries to connect
+it up with the formula itself,
+
+1244
+01:05:37,220 --> 01:05:39,185
+and the verifier will reject.
+
+1245
+01:05:39,185 --> 01:05:42,060
+
+
+1246
+01:05:42,060 --> 01:05:45,690
+So it's just a way
+of looking at this.
+
+1247
+01:05:45,690 --> 01:05:47,955
+If the for-- if the value--
+
+1248
+01:05:47,955 --> 01:05:49,665
+if the input was
+not in the language.
+
+1249
+01:05:49,665 --> 01:05:52,870
+
+
+1250
+01:05:52,870 --> 01:05:58,787
+So but the problem is that, as
+I said, this is exponential.
+
+1251
+01:05:58,787 --> 01:06:00,120
+So how are we going to fix that?
+
+1252
+01:06:00,120 --> 01:06:02,945
+So just looking ahead to what
+we're going to do on Tuesday--
+
+1253
+01:06:02,945 --> 01:06:05,670
+
+
+1254
+01:06:05,670 --> 01:06:08,690
+OK, let's see if there's any
+questions here first of all.
+
+1255
+01:06:08,690 --> 01:06:15,420
+
+
+1256
+01:06:15,420 --> 01:06:16,170
+OK.
+
+1257
+01:06:16,170 --> 01:06:16,950
+I got a question.
+
+1258
+01:06:16,950 --> 01:06:26,450
+Should this be--
+should this be a minus?
+
+1259
+01:06:26,450 --> 01:06:31,550
+I purposely made this bracket
+not include the very last 0.
+
+1260
+01:06:31,550 --> 01:06:33,800
+Yeah, there's a total
+of m 0s here altogether,
+
+1261
+01:06:33,800 --> 01:06:36,110
+but I left out the last 0.
+
+1262
+01:06:36,110 --> 01:06:37,610
+That's why I said m minus 1.
+
+1263
+01:06:37,610 --> 01:06:39,396
+Maybe it would have
+been better to say m.
+
+1264
+01:06:39,396 --> 01:06:46,840
+
+
+1265
+01:06:46,840 --> 01:06:49,010
+OK, so I've got another
+interesting question here.
+
+1266
+01:06:49,010 --> 01:06:51,850
+Why can't we reject
+right away if k is wrong?
+
+1267
+01:06:51,850 --> 01:06:56,130
+
+
+1268
+01:06:56,130 --> 01:06:59,600
+Well, the verifier is
+probabilistic polynomial time.
+
+1269
+01:06:59,600 --> 01:07:01,820
+How does the verifier
+know if k is wrong?
+
+1270
+01:07:01,820 --> 01:07:06,480
+
+
+1271
+01:07:06,480 --> 01:07:09,210
+So I mean-- or right.
+
+1272
+01:07:09,210 --> 01:07:13,470
+So what we're trying to
+do is something like NP
+
+1273
+01:07:13,470 --> 01:07:15,390
+where we have a
+certificate, but now we
+
+1274
+01:07:15,390 --> 01:07:17,190
+have this kind of
+interactive certificate
+
+1275
+01:07:17,190 --> 01:07:18,450
+in the form of this prover.
+
+1276
+01:07:18,450 --> 01:07:20,075
+Maybe that's another
+way to look at it.
+
+1277
+01:07:20,075 --> 01:07:22,770
+
+
+1278
+01:07:22,770 --> 01:07:24,420
+Where if you're in
+the language, there
+
+1279
+01:07:24,420 --> 01:07:27,863
+should be some way for the
+prover to make you accept.
+
+1280
+01:07:27,863 --> 01:07:29,280
+But if you're not
+in the language,
+
+1281
+01:07:29,280 --> 01:07:32,205
+there should be no way for
+the prover to make you accept.
+
+1282
+01:07:32,205 --> 01:07:36,720
+
+
+1283
+01:07:36,720 --> 01:07:38,998
+So the verifier just
+can't reject right away
+
+1284
+01:07:38,998 --> 01:07:40,290
+because there's no way to tell.
+
+1285
+01:07:40,290 --> 01:07:41,310
+How does the verifier know?
+
+1286
+01:07:41,310 --> 01:07:42,450
+It's going to start
+rejecting things
+
+1287
+01:07:42,450 --> 01:07:44,617
+when it shouldn't if it's
+just going to be rejecting
+
+1288
+01:07:44,617 --> 01:07:47,110
+willy-nilly here.
+
+1289
+01:07:47,110 --> 01:07:47,610
+OK.
+
+1290
+01:07:47,610 --> 01:07:49,560
+How does the verifier
+need to determine
+
+1291
+01:07:49,560 --> 01:07:52,463
+if the prover is internally
+consistent instead
+
+1292
+01:07:52,463 --> 01:07:53,130
+of just asking--
+
+1293
+01:07:53,130 --> 01:07:57,750
+
+
+1294
+01:07:57,750 --> 01:07:59,760
+so why does the verifier
+need to determine
+
+1295
+01:07:59,760 --> 01:08:01,770
+if the prover is
+internally consistent
+
+1296
+01:08:01,770 --> 01:08:04,710
+instead of just asking the
+questions in step n plus 1?
+
+1297
+01:08:04,710 --> 01:08:07,270
+
+
+1298
+01:08:07,270 --> 01:08:09,100
+Yeah, so maybe that's--
+
+1299
+01:08:09,100 --> 01:08:11,350
+because it looks
+like all of the work
+
+1300
+01:08:11,350 --> 01:08:14,380
+is happening at the very end.
+
+1301
+01:08:14,380 --> 01:08:17,350
+But I'm really
+presenting this to you
+
+1302
+01:08:17,350 --> 01:08:23,710
+as a preparation for what
+we're going to do on Tuesday.
+
+1303
+01:08:23,710 --> 01:08:27,430
+So it's important to think about
+the connection from each step
+
+1304
+01:08:27,430 --> 01:08:28,359
+to the next.
+
+1305
+01:08:28,359 --> 01:08:31,090
+Each step is going to
+be justified by what
+
+1306
+01:08:31,090 --> 01:08:35,330
+happens at the next step
+until we get to the very end.
+
+1307
+01:08:35,330 --> 01:08:38,300
+So you'd have to just
+understand it for what it is.
+
+1308
+01:08:38,300 --> 01:08:39,800
+Don't try to make
+it more efficient.
+
+1309
+01:08:39,800 --> 01:08:43,510
+I realize this is kind of dumb.
+
+1310
+01:08:43,510 --> 01:08:44,290
+Good point.
+
+1311
+01:08:44,290 --> 01:08:47,660
+We're not using the
+probablism here.
+
+1312
+01:08:47,660 --> 01:08:51,000
+And moreover, we're not really
+even using the interaction
+
+1313
+01:08:51,000 --> 01:08:51,500
+here.
+
+1314
+01:08:51,500 --> 01:08:53,060
+The prover is doing
+all the sending.
+
+1315
+01:08:53,060 --> 01:08:56,149
+The verifier is just
+accepting at the end.
+
+1316
+01:08:56,149 --> 01:08:57,518
+Yeah.
+
+1317
+01:08:57,518 --> 01:09:00,060
+We're not using the power, and
+we're getting a weaker result.
+
+1318
+01:09:00,060 --> 01:09:02,819
+So let's move on before
+we run out of time here.
+
+1319
+01:09:02,819 --> 01:09:05,680
+So how are we going to fix this?
+
+1320
+01:09:05,680 --> 01:09:08,439
+So the problem is
+this blowing up.
+
+1321
+01:09:08,439 --> 01:09:12,729
+To justify each
+stage, each value
+
+1322
+01:09:12,729 --> 01:09:18,550
+we're needing to present two
+values which add up to it.
+
+1323
+01:09:18,550 --> 01:09:21,370
+
+
+1324
+01:09:21,370 --> 01:09:25,810
+And that's leading to a blowup.
+
+1325
+01:09:25,810 --> 01:09:27,819
+Now, it would be nice
+if we can do something
+
+1326
+01:09:27,819 --> 01:09:33,310
+where each value was supported
+by just a single value
+
+1327
+01:09:33,310 --> 01:09:34,359
+at the next level.
+
+1328
+01:09:34,359 --> 01:09:37,210
+
+
+1329
+01:09:37,210 --> 01:09:39,090
+So here's an idea.
+
+1330
+01:09:39,090 --> 01:09:44,250
+In order to understand to
+see that this total count is
+
+1331
+01:09:44,250 --> 01:09:47,550
+correct, why don't we just
+pick at random either 0 or 1
+
+1332
+01:09:47,550 --> 01:09:50,540
+and only follow that one down?
+
+1333
+01:09:50,540 --> 01:09:52,250
+Well, the problem
+with doing that
+
+1334
+01:09:52,250 --> 01:09:59,180
+is because the sequence of lies
+could be just a single path
+
+1335
+01:09:59,180 --> 01:10:01,370
+through this tree.
+
+1336
+01:10:01,370 --> 01:10:04,310
+And the chances you're
+going to find that path down
+
+1337
+01:10:04,310 --> 01:10:06,613
+to a contradiction at
+the bottom is very low
+
+1338
+01:10:06,613 --> 01:10:08,030
+if you're just
+doing it at random.
+
+1339
+01:10:08,030 --> 01:10:12,000
+
+
+1340
+01:10:12,000 --> 01:10:15,150
+So just randomly
+picking 0s and 1s
+
+1341
+01:10:15,150 --> 01:10:17,510
+as the one you're
+going to justify,
+
+1342
+01:10:17,510 --> 01:10:19,550
+used to justify
+the previous value,
+
+1343
+01:10:19,550 --> 01:10:22,400
+is not going to be good enough.
+
+1344
+01:10:22,400 --> 01:10:24,360
+But this is what
+we're going to do.
+
+1345
+01:10:24,360 --> 01:10:26,900
+However, the values
+that we're going
+
+1346
+01:10:26,900 --> 01:10:33,080
+to pick for these
+random inputs are not
+
+1347
+01:10:33,080 --> 01:10:35,440
+going to be Boolean values.
+
+1348
+01:10:35,440 --> 01:10:40,810
+We're going to pick non-Boolean
+assignments to the variables.
+
+1349
+01:10:40,810 --> 01:10:44,320
+Which again, just as with
+the branching program case,
+
+1350
+01:10:44,320 --> 01:10:47,350
+didn't make any sense
+on the surface of it.
+
+1351
+01:10:47,350 --> 01:10:50,730
+We're going to have
+to make it make sense.
+
+1352
+01:10:50,730 --> 01:10:54,065
+And we'll have to see how to
+do that in Tuesday's lecture.
+
+1353
+01:10:54,065 --> 01:10:57,670
+
+
+1354
+01:10:57,670 --> 01:10:59,050
+So that's kind of the setup.
+
+1355
+01:10:59,050 --> 01:11:01,775
+
+
+1356
+01:11:01,775 --> 01:11:02,275
+OK.
+
+1357
+01:11:02,275 --> 01:11:09,080
+
+
+1358
+01:11:09,080 --> 01:11:10,400
+Yeah, so in a similar question.
+
+1359
+01:11:10,400 --> 01:11:14,440
+Why is this any different from
+just non-deterministically
+
+1360
+01:11:14,440 --> 01:11:15,580
+guessing the assignments?
+
+1361
+01:11:15,580 --> 01:11:16,690
+It's because of this.
+
+1362
+01:11:16,690 --> 01:11:19,820
+We're really setting the stage.
+
+1363
+01:11:19,820 --> 01:11:20,320
+OK.
+
+1364
+01:11:20,320 --> 01:11:24,070
+So what we did today was
+we introduced the model
+
+1365
+01:11:24,070 --> 01:11:26,800
+and defined the
+complexity class.
+
+1366
+01:11:26,800 --> 01:11:30,550
+We did show this one
+in its full glory.
+
+1367
+01:11:30,550 --> 01:11:33,490
+We showed that non-ISO is an IP.
+
+1368
+01:11:33,490 --> 01:11:38,680
+Really worth understanding
+this protocol here, making sure
+
+1369
+01:11:38,680 --> 01:11:44,350
+you're comfortable with that
+and also the model itself.
+
+1370
+01:11:44,350 --> 01:11:48,270
+And so for Tuesday's lecture,
+we're going to finish this up.
+
+1371
+01:11:48,270 --> 01:11:49,770
+Well, we started
+showing that #SAT
+
+1372
+01:11:49,770 --> 01:11:55,020
+is an IP which is what we need
+to do to prove coNP is an IP.
+
+1373
+01:11:55,020 --> 01:12:00,790
+And we'll finish that next time,
+which will be our last time.
+
+1374
+01:12:00,790 --> 01:12:01,290
+OK.
+
+1375
+01:12:01,290 --> 01:12:03,630
+So that's it for today.
+
+1376
+01:12:03,630 --> 01:12:06,670
+I'll stick around for questions.
+
+1377
+01:12:06,670 --> 01:12:08,310
+So a good question here.
+
+1378
+01:12:08,310 --> 01:12:14,820
+Why can't V just reject if some
+of the checks are incorrect?
+
+1379
+01:12:14,820 --> 01:12:15,810
+Yes.
+
+1380
+01:12:15,810 --> 01:12:18,580
+As soon as there's
+a check that fails,
+
+1381
+01:12:18,580 --> 01:12:21,150
+V can just reject at that stage.
+
+1382
+01:12:21,150 --> 01:12:24,480
+I'm just trying to argue that
+at some point along the way,
+
+1383
+01:12:24,480 --> 01:12:27,270
+if the input is not
+in the language,
+
+1384
+01:12:27,270 --> 01:12:30,188
+there's going to be
+a check that fails.
+
+1385
+01:12:30,188 --> 01:12:31,980
+I mean, I said reject
+at the end, but yeah.
+
+1386
+01:12:31,980 --> 01:12:36,810
+I mean, you could have rejected
+at any point along the way.
+
+1387
+01:12:36,810 --> 01:12:42,845
+
+
+1388
+01:12:42,845 --> 01:12:43,345
+OK.
+
+1389
+01:12:43,345 --> 01:12:50,100
+
+
+1390
+01:12:50,100 --> 01:12:53,220
+Someone's asking for
+what role did I play?
+
+1391
+01:12:53,220 --> 01:12:58,720
+So I did-- my own personal
+role in this was twofold.
+
+1392
+01:12:58,720 --> 01:13:02,758
+First of all, I came
+up with the idea of--
+
+1393
+01:13:02,758 --> 01:13:03,300
+not the idea.
+
+1394
+01:13:03,300 --> 01:13:06,990
+I came up with the
+name interactive proof.
+
+1395
+01:13:06,990 --> 01:13:09,660
+I remember when Silvio Micali
+was explaining this to me
+
+1396
+01:13:09,660 --> 01:13:12,420
+in my apartment
+many, many years ago.
+
+1397
+01:13:12,420 --> 01:13:18,033
+He had kind of a little
+bit complicated--
+
+1398
+01:13:18,033 --> 01:13:20,200
+and I don't even remember
+what the protocol was for.
+
+1399
+01:13:20,200 --> 01:13:21,533
+It was not for something simple.
+
+1400
+01:13:21,533 --> 01:13:23,980
+It was something
+involving prime numbers.
+
+1401
+01:13:23,980 --> 01:13:25,330
+And I said, oh.
+
+1402
+01:13:25,330 --> 01:13:27,740
+That's a kind of an
+interactive proof.
+
+1403
+01:13:27,740 --> 01:13:29,900
+And it stuck from that point on.
+
+1404
+01:13:29,900 --> 01:13:32,920
+So that was one thing.
+
+1405
+01:13:32,920 --> 01:13:36,370
+But the other thing, in
+terms of more mathematically,
+
+1406
+01:13:36,370 --> 01:13:39,880
+my role was-- so
+Shafi Goldwasser and I
+
+1407
+01:13:39,880 --> 01:13:43,360
+proved the equivalence of the
+two models, the public coin
+
+1408
+01:13:43,360 --> 01:13:46,330
+and the private coin version.
+
+1409
+01:13:46,330 --> 01:13:52,210
+So that was my role
+in this back when
+
+1410
+01:13:52,210 --> 01:13:55,670
+this was all first coming out.
+
+1411
+01:13:55,670 --> 01:13:59,540
+Proved it on an airplane on the
+way to a conference somewhere.
+
+1412
+01:13:59,540 --> 01:14:01,630
+Anyway, so I think
+we're going to--
+
+1413
+01:14:01,630 --> 01:14:03,760
+unless there's any
+other questions,
+
+1414
+01:14:03,760 --> 01:14:05,080
+I think we'll head out.
+
+1415
+01:14:05,080 --> 01:14:06,490
+Take care, everybody.
+
+1416
+01:14:06,490 --> 01:14:09,850
+See you on-- see you on Tuesday.
+
+1417
+01:14:09,850 --> 01:14:11,260
+Bye-bye.
+
+1418
+01:14:11,260 --> 01:14:30,000

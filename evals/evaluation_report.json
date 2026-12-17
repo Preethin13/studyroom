@@ -1,0 +1,254 @@
+{
+  "system": "BAAI/bge-small-en-v1.5, FAISS IndexFlatIP, cosine, top 4, gate 0.65",
+  "retrieval": {
+    "starter": {
+      "bm25_baseline": {
+        "recall@1": 0.958,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.973
+      },
+      "dense_bge": {
+        "recall@1": 0.854,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.915
+      }
+    },
+    "paraphrase": {
+      "bm25_baseline": {
+        "recall@1": 0.357,
+        "recall@5": 0.786,
+        "recall@10": 1.0,
+        "mrr": 0.534
+      },
+      "dense_bge": {
+        "recall@1": 0.5,
+        "recall@5": 0.857,
+        "recall@10": 0.929,
+        "mrr": 0.648
+      }
+    }
+  },
+  "retrieval_notes": {
+    "starter_n": 48,
+    "paraphrase_n": 14,
+    "hit": "expected lecture and expected phrase in the passage",
+    "dense_not_first": {
+      "starter": [
+        {
+          "id": "bisection",
+          "question": "What is bisection search?",
+          "lecture": 3,
+          "phrase": "bisection",
+          "first_hit_rank": 3
+        },
+        {
+          "id": "abstraction",
+          "question": "What is a black box?",
+          "lecture": 4,
+          "phrase": "abstraction",
+          "first_hit_rank": 4
+        },
+        {
+          "id": "docstring",
+          "question": "What is a docstring?",
+          "lecture": 4,
+          "phrase": "docstring",
+          "first_hit_rank": 2
+        },
+        {
+          "id": "override",
+          "question": "override a method in a subclass",
+          "lecture": 9,
+          "phrase": "override",
+          "first_hit_rank": 2
+        },
+        {
+          "id": "big-oh",
+          "question": "What is an upper bound in big oh?",
+          "lecture": 11,
+          "phrase": "upper",
+          "first_hit_rank": 2
+        },
+        {
+          "id": "quadratic",
+          "question": "What is quadratic complexity?",
+          "lecture": 10,
+          "phrase": "quadratic",
+          "first_hit_rank": 3
+        },
+        {
+          "id": "linear-search",
+          "question": "What is linear search?",
+          "lecture": 12,
+          "phrase": "linear",
+          "first_hit_rank": 2
+        }
+      ],
+      "paraphrase": [
+        {
+          "id": "para0",
+          "question": "Why should programs be easy for humans to understand?",
+          "lecture": 1,
+          "phrase": "readable",
+          "first_hit_rank": 27
+        },
+        {
+          "id": "para2",
+          "question": "How do I extract part of a piece of text by position?",
+          "lecture": 3,
+          "phrase": "string",
+          "first_hit_rank": 2
+        },
+        {
+          "id": "para3",
+          "question": "What is a reusable named block of code that takes inputs?",
+          "lecture": 4,
+          "phrase": "function",
+          "first_hit_rank": 6
+        },
+        {
+          "id": "para6",
+          "question": "How do I make a separate copy of a list so changes do not affect the original?",
+          "lecture": 5,
+          "phrase": "cloning",
+          "first_hit_rank": 2
+        },
+        {
+          "id": "para7",
+          "question": "What stops a recursive call from running forever?",
+          "lecture": 6,
+          "phrase": "base",
+          "first_hit_rank": 3
+        },
+        {
+          "id": "para8",
+          "question": "How do I find and fix errors in my program?",
+          "lecture": 7,
+          "phrase": "debugging",
+          "first_hit_rank": 3
+        },
+        {
+          "id": "para11",
+          "question": "What does it mean to bound the worst-case running time from above?",
+          "lecture": 11,
+          "phrase": "upper",
+          "first_hit_rank": 5
+        }
+      ]
+    }
+  },
+  "answer_gate": {
+    "gold": {
+      "speech": {
+        "correct": 3,
+        "total": 5
+      },
+      "slides": {
+        "correct": 4,
+        "total": 5
+      },
+      "all": {
+        "correct": 4,
+        "total": 5
+      }
+    },
+    "gold_failures": [
+      {
+        "id": "language",
+        "question": "What programming language does this course use?",
+        "scope": "speech",
+        "expect": "refuse",
+        "ok": false,
+        "supported": true,
+        "citation": {
+          "source_type": "speech",
+          "title": "Lecture 1 speech",
+          "lecture": 1,
+          "slide": null,
+          "start": "21:32",
+          "end": "22:08",
+          "page": null,
+          "path": "/Users/preet/Desktop/Independent Study/course/6.0001/processed/lec01.json"
+        }
+      },
+      {
+        "id": "language",
+        "question": "What programming language does this course use?",
+        "scope": "slides",
+        "expect": "refuse",
+        "ok": false,
+        "supported": true,
+        "citation": {
+          "source_type": "slide",
+          "title": "Lecture 1 slide 17",
+          "lecture": 1,
+          "slide": 17,
+          "start": null,
+          "end": null,
+          "page": null,
+          "path": "e921a690079369751bcce3e34da6c6ee_MIT6_0001F16_Lec1.pdf"
+        }
+      },
+      {
+        "id": "ps0",
+        "question": "When is problem set 0 due?",
+        "scope": "speech",
+        "expect": "refuse",
+        "ok": false,
+        "supported": true,
+        "citation": {
+          "source_type": "speech",
+          "title": "Lecture 7 speech",
+          "lecture": 7,
+          "slide": null,
+          "start": "36:58",
+          "end": "37:46",
+          "page": null,
+          "path": "/Users/preet/Desktop/Independent Study/course/6.0001/processed/lec07.json"
+        }
+      },
+      {
+        "id": "ps0",
+        "question": "When is problem set 0 due?",
+        "scope": "all",
+        "expect": "answer",
+        "ok": false,
+        "supported": true,
+        "citation": {
+          "source_type": "speech",
+          "title": "Lecture 7 speech",
+          "lecture": 7,
+          "slide": null,
+          "start": "36:58",
+          "end": "37:46",
+          "page": null,
+          "path": "/Users/preet/Desktop/Independent Study/course/6.0001/processed/lec07.json"
+        }
+      }
+    ],
+    "starter": {
+      "correct": 40,
+      "total": 48
+    },
+    "starter_failures": [
+      "bisection",
+      "abstraction",
+      "docstring",
+      "override",
+      "subclass",
+      "big-oh",
+      "quadratic",
+      "linear-search"
+    ]
+  },
+  "sciq": {
+    "evaluated": 884,
+    "recall_at_1": 526,
+    "recall_at_5": 765,
+    "passages": 12241,
+    "note": "Separate index. Not used to answer course questions. Retrieval only; three examples were written."
+  },
+  "not_measured": "Claude's NOT_SUPPORTED replies on the gold checks have not been scored."
+}

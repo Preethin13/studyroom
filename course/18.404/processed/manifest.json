@@ -1,0 +1,211 @@
+{
+  "course": "18.404 / 6.840 Theory of Computation, Fall 2020",
+  "lectures": [
+    {
+      "id": "lec01",
+      "duration_min": 60.4,
+      "cues": 1180,
+      "passages": 96,
+      "slides": 14,
+      "slides_with_text": 14
+    },
+    {
+      "id": "lec02",
+      "duration_min": 63.2,
+      "cues": 1154,
+      "passages": 96,
+      "slides": 12,
+      "slides_with_text": 12
+    },
+    {
+      "id": "lec03",
+      "duration_min": 69.8,
+      "cues": 1280,
+      "passages": 105,
+      "slides": 13,
+      "slides_with_text": 13
+    },
+    {
+      "id": "lec04",
+      "duration_min": 69.2,
+      "cues": 1318,
+      "passages": 111,
+      "slides": 13,
+      "slides_with_text": 13
+    },
+    {
+      "id": "lec05",
+      "duration_min": 73.8,
+      "cues": 1409,
+      "passages": 121,
+      "slides": 13,
+      "slides_with_text": 13
+    },
+    {
+      "id": "lec06",
+      "duration_min": 74.5,
+      "cues": 1414,
+      "passages": 117,
+      "slides": 12,
+      "slides_with_text": 12
+    },
+    {
+      "id": "lec07",
+      "duration_min": 76.7,
+      "cues": 1403,
+      "passages": 111,
+      "slides": 12,
+      "slides_with_text": 12
+    },
+    {
+      "id": "lec08",
+      "duration_min": 76.8,
+      "cues": 1445,
+      "passages": 120,
+      "slides": 12,
+      "slides_with_text": 12
+    },
+    {
+      "id": "lec09",
+      "duration_min": 76.4,
+      "cues": 1276,
+      "passages": 108,
+      "slides": 13,
+      "slides_with_text": 13
+    },
+    {
+      "id": "lec10",
+      "duration_min": 81.5,
+      "cues": 1457,
+      "passages": 117,
+      "slides": 15,
+      "slides_with_text": 15
+    },
+    {
+      "id": "lec11",
+      "duration_min": 77.3,
+      "cues": 1309,
+      "passages": 111,
+      "slides": 14,
+      "slides_with_text": 14
+    },
+    {
+      "id": "lec12",
+      "duration_min": 85.4,
+      "cues": 1529,
+      "passages": 128,
+      "slides": 13,
+      "slides_with_text": 13
+    },
+    {
+      "id": "lec14",
+      "duration_min": 79.2,
+      "cues": 1362,
+      "passages": 114,
+      "slides": 14,
+      "slides_with_text": 14
+    },
+    {
+      "id": "lec15",
+      "duration_min": 85.7,
+      "cues": 1507,
+      "passages": 123,
+      "slides": 11,
+      "slides_with_text": 11
+    },
+    {
+      "id": "lec16",
+      "duration_min": 78.2,
+      "cues": 1379,
+      "passages": 111,
+      "slides": 11,
+      "slides_with_text": 11
+    },
+    {
+      "id": "lec17",
+      "duration_min": 80.0,
+      "cues": 1387,
+      "passages": 115,
+      "slides": 11,
+      "slides_with_text": 11
+    },
+    {
+      "id": "lec18",
+      "duration_min": 77.4,
+      "cues": 1320,
+      "passages": 113,
+      "slides": 11,
+      "slides_with_text": 11
+    },
+    {
+      "id": "lec19",
+      "duration_min": 79.4,
+      "cues": 1352,
+      "passages": 114,
+      "slides": 10,
+      "slides_with_text": 10
+    },
+    {
+      "id": "lec20",
+      "duration_min": 79.9,
+      "cues": 1468,
+      "passages": 118,
+      "slides": 14,
+      "slides_with_text": 14
+    },
+    {
+      "id": "lec21",
+      "duration_min": 81.7,
+      "cues": 1485,
+      "passages": 123,
+      "slides": 14,
+      "slides_with_text": 14
+    },
+    {
+      "id": "lec22",
+      "duration_min": 82.6,
+      "cues": 1450,
+      "passages": 122,
+      "slides": 12,
+      "slides_with_text": 12
+    },
+    {
+      "id": "lec23",
+      "duration_min": 83.5,
+      "cues": 1467,
+      "passages": 119,
+      "slides": 12,
+      "slides_with_text": 12
+    },
+    {
+      "id": "lec24",
+      "duration_min": 83.0,
+      "cues": 1457,
+      "passages": 120,
+      "slides": 12,
+      "slides_with_text": 12
+    },
+    {
+      "id": "lec25",
+      "duration_min": 74.2,
+      "cues": 1316,
+      "passages": 105,
+      "slides": 13,
+      "slides_with_text": 13
+    },
+    {
+      "id": "lec26",
+      "duration_min": 83.2,
+      "cues": 1457,
+      "passages": 120,
+      "slides": 12,
+      "slides_with_text": 12
+    }
+  ],
+  "totals": {
+    "lectures": 25,
+    "cues": 34581,
+    "passages": 2858,
+    "slides": 313
+  }
+}

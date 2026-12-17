@@ -1,0 +1,1 @@
+{"fingerprint": "926ecde69deadc2f451b7eac2c25182ace9842e3f2b114067acb3370299dadb3", "count": 3171, "model": "BAAI/bge-small-en-v1.5", "dimension": 384, "metric": "cosine", "algorithm": "faiss-index-flat-ip"}

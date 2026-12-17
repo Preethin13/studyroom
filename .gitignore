@@ -1,0 +1,57 @@
+# OS / editor
+.DS_Store
+~$*
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pydeps/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Lecture video files and the mirrored course website are large and can be
+# downloaded again from MIT OpenCourseWare. The text, slides, assignments,
+# and search indexes are part of this repository.
+course/*/videos/
+course/*/materials/
+course/18.404/*.zip
+data/processed/progress.sqlite
+__MACOSX/
+data/raw/papers/
+training/course-flan/
+*.safetensors
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Generated slide decks and report exports
+*.pptx
+*.potx
+!Final_Independent_Study_16_December.pptx
+/slides/
+
+# Report build tools, page previews, and the downloaded IEEE template bundle
+report/tools/
+report/preview/
+report/ieee-template/
+report/ieee-bst/
+
+# Shipping labels, not part of the project
+/EJ1481042.pdf
+/e182754f-d33f-45bb-8696-e578b3542f81.pdf
+
+# Secrets
+.env
+
+# GitHub rejects a workflow file unless the login has the workflow scope.
+.github/workflows/
+
+# Release archives
+/release/
+
+# Unzipped copy of the release archive
+/course-assistant/

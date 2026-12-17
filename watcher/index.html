@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Canvas materials reader</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --ink: #1c1914;
+      --muted: #5c564c;
+      --rust: #8f2d21;
+      --card: #fffdf8;
+      --line: #e4ddd2;
+      --blush: #f2e3df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    header, main { padding: 28px 32px; }
+    header { padding-bottom: 0; }
+    .kicker {
+      font-family: Calibri, "Segoe UI", sans-serif;
+      letter-spacing: 0.08em;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--rust);
+      margin: 0 0 8px;
+    }
+    h1 { font-size: 34px; margin: 0 0 8px; }
+    .lede { margin: 0; color: var(--muted); font-size: 18px; max-width: 46rem; }
+    main {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .slide-no {
+      font-family: Calibri, "Segoe UI", sans-serif;
+      font-weight: 700;
+      color: var(--rust);
+      letter-spacing: 0.06em;
+      margin: 0 0 8px;
+    }
+    h2 { font-size: 28px; margin: 0 0 12px; }
+    .body { font-size: 18px; line-height: 1.45; margin: 0; min-height: 4.5rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    button {
+      font-family: Calibri, "Segoe UI", sans-serif;
+      font-size: 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: white;
+      padding: 8px 14px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    button.primary, button.on { background: var(--rust); color: white; border-color: var(--rust); }
+    .time { font-variant-numeric: tabular-nums; font-size: 22px; margin: 0 0 8px; }
+    .time span { color: var(--muted); font-size: 16px; }
+    button.ghost { background: transparent; }
+    button:disabled { opacity: 0.45; cursor: default; }
+    .offer {
+      margin-top: 16px;
+      background: var(--blush);
+      border: 1.5px solid var(--rust);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .offer p { margin: 0 0 10px; }
+    .hidden { display: none; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    li button.link {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      font-family: Georgia, serif;
+      font-size: 16px;
+      text-align: left;
+    }
+    li.active button.link { color: var(--rust); }
+    .count { font-family: Calibri, "Segoe UI", sans-serif; font-weight: 700; color: var(--rust); }
+    .side-title { font-size: 18px; margin: 0 0 8px; }
+    .log { margin-top: 16px; color: var(--muted); font-size: 15px; }
+    .log div { padding: 3px 0; }
+    .source { font-family: Calibri, "Segoe UI", sans-serif; font-size: 14px; color: var(--muted); margin: 10px 0 0; max-width: 46rem; }
+    .slide-img { width: 100%; max-height: 340px; object-fit: contain; background: white; border-radius: 8px; margin: 0 0 12px; }
+    .said-label {
+      font-family: Calibri, "Segoe UI", sans-serif;
+      letter-spacing: 0.06em;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--rust);
+      margin: 4px 0 6px;
+    }
+    .said { font-size: 17px; line-height: 1.45; margin: 0 0 4px; }
+    #slides, #counts { max-height: 280px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="kicker">SPOKEN LINES · IN PERSON BY DEFAULT</p>
+    <h1>Same help, in class or online</h1>
+    <p class="lede">Each slide keeps the words the lecturer said while it was up. Two looks back still counts as stuck, and the offer reads those words from the earlier slide.</p>
+    <p class="source">MIT 18.404 / 6.840 Lecture 2, Fall 2020, from the public MaViLS set. The sentences were already matched to a slide in that set. The sample is a script, not a real student. Two “earlier slide” links were read off the slides by hand.</p>
+    <div class="row">
+      <button class="on" id="mode-class" type="button">In person</button>
+      <button id="mode-online" type="button">Online class</button>
+    </div>
+  </header>
+  <main>
+    <section class="card">
+      <p class="time hidden" id="clock">0:00 <span>/ 6:00</span></p>
+      <p class="slide-no" id="slide-no">SLIDE 1 OF 12</p>
+      <h2 id="slide-title"></h2>
+      <img class="slide-img hidden" id="slide-image" alt="" />
+      <p class="said-label hidden" id="said-label"></p>
+      <p class="said hidden" id="said"></p>
+      <p class="body hidden" id="hint"></p>
+      <p class="body" id="slide-body"></p>
+      <div class="row">
+        <button id="prev" type="button">Previous slide</button>
+        <button class="primary" id="next" type="button">Next slide</button>
+        <button class="hidden" id="back" type="button">Back 15s</button>
+        <button class="hidden" id="forward" type="button">Forward 15s</button>
+        <button class="ghost" id="sample" type="button">Run sample</button>
+        <button class="ghost" id="reset" type="button">Reset</button>
+      </div>
+      <div class="offer hidden" id="offer">
+        <p id="offer-text"></p>
+        <p id="offer-said"></p>
+        <div class="row">
+          <button class="primary" id="go-earlier" type="button">Open the earlier slide</button>
+          <button id="bring-back" class="hidden" type="button">Bring me back</button>
+        </div>
+      </div>
+      <div class="log" id="log"></div>
+    </section>
+    <section class="card">
+      <h2 class="side-title">Slides in this file</h2>
+      <ul id="slides"></ul>
+      <h2 class="side-title" id="count-title" style="margin-top: 18px">Returns this reading</h2>
+      <ul id="counts"></ul>
+    </section>
+  </main>
+  <script type="module">
+    import { deck, sampleOnline, sampleSession } from "./materials.js";
+    import { indexOf, slideAtTime, spokenExcerpt, summarize, summarizeRecording } from "./watch.js";
+
+    const slideNo = document.querySelector("#slide-no");
+    const slideTitle = document.querySelector("#slide-title");
+    const slideBody = document.querySelector("#slide-body");
+    const slideImage = document.querySelector("#slide-image");
+    const slides = document.querySelector("#slides");
+    const counts = document.querySelector("#counts");
+    const log = document.querySelector("#log");
+    const offer = document.querySelector("#offer");
+    const offerText = document.querySelector("#offer-text");
+    const offerSaid = document.querySelector("#offer-said");
+    const bringBack = document.querySelector("#bring-back");
+    const prev = document.querySelector("#prev");
+    const next = document.querySelector("#next");
+
+    let mode = "class";
+    let index = 0;
+    let position = 0;
+    let events = [];
+    let returnTo = null;
+
+    function fmt(seconds) {
+      const s = Math.max(0, Math.floor(seconds));
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function nameOf(id) {
+      return deck.slides.find((slide) => slide.id === id).title;
+    }
+
+    function firstTime() {
+      const slide = deck.slides.find((item) => item.start != null);
+      return slide ? slide.start : 0;
+    }
+
+    function render() {
+      const online = mode === "online";
+      let slide = deck.slides[index];
+      if (online) {
+        slide = slideAtTime(deck, position);
+        index = slide ? deck.slides.indexOf(slide) : -1;
+      }
+      document.querySelector("#clock").classList.toggle("hidden", !online);
+      document.querySelector("#back").classList.toggle("hidden", !online);
+      document.querySelector("#forward").classList.toggle("hidden", !online);
+      document.querySelector("#clock").innerHTML = `${fmt(position)} <span>/ ${fmt(deck.duration)}</span>`;
+      document.querySelector("#count-title").textContent = online ? "Rewinds this viewing" : "Returns this reading";
+      document.querySelector("#mode-class").classList.toggle("on", !online);
+      document.querySelector("#mode-online").classList.toggle("on", online);
+      slideNo.textContent = slide
+        ? online
+          ? `SLIDE ${index + 1} OF ${deck.slides.length} · ONLINE RECORDING`
+          : `SLIDE ${index + 1} OF ${deck.slides.length} · ${deck.source}`
+        : `NO SLIDE ON SCREEN · ONLINE RECORDING`;
+      slideTitle.textContent = slide ? slide.title : "No slide is on screen";
+      slideBody.textContent = slide ? "" : "The labeled recording has a gap here.";
+      slideBody.classList.toggle("hidden", Boolean(slide));
+      const saidLabel = document.querySelector("#said-label");
+      const said = document.querySelector("#said");
+      if (!slide) {
+        saidLabel.classList.add("hidden");
+        said.classList.add("hidden");
+        said.textContent = "";
+      } else {
+        const speech = spokenExcerpt(slide.lines);
+        saidLabel.classList.remove("hidden");
+        said.classList.remove("hidden");
+        if (speech.text) {
+          saidLabel.textContent = speech.total > speech.shown
+            ? `SAID WHILE THIS SLIDE WAS UP · ${speech.total} LINES`
+            : "SAID WHILE THIS SLIDE WAS UP";
+          said.textContent = speech.text;
+        } else {
+          saidLabel.textContent = "NO LABELED SPEECH";
+          said.textContent = "This page is in the file. The labels do not attach any spoken lines to it.";
+        }
+      }
+      const hint = document.querySelector("#hint");
+      hint.textContent = "";
+      hint.classList.add("hidden");
+      if (slide && slide.image) {
+        slideImage.classList.remove("hidden");
+        slideImage.src = slide.image;
+        slideImage.alt = slide.title;
+      } else {
+        slideImage.classList.add("hidden");
+        slideImage.removeAttribute("src");
+      }
+      prev.disabled = index <= 0;
+      next.disabled = index < 0 || index === deck.slides.length - 1;
+      const report = online ? summarizeRecording(deck, events) : summarize(deck, events);
+
+      slides.innerHTML = deck.slides.map((item, i) => {
+        const mark = i === index ? "active" : "";
+        return `<li class="${mark}"><button class="link" type="button" data-jump="${i}">${i + 1}. ${item.title}</button></li>`;
+      }).join("");
+      slides.querySelectorAll("[data-jump]").forEach((button) => {
+        button.onclick = () => go(Number(button.dataset.jump));
+      });
+
+      counts.innerHTML = deck.slides.map((item) => {
+        const n = report.counts[item.id] || 0;
+        return `<li><span>${item.title}</span><span class="count">${n}</span></li>`;
+      }).join("");
+
+      log.innerHTML = events.length
+        ? events.map((event) => {
+            if (event.type === "stay") return `<div>Stayed on “${nameOf(event.slide)}”</div>`;
+            if (event.type === "pause") return `<div>Paused at ${fmt(event.at)}</div>`;
+            if (event.type === "seek") return `<div>${event.to < event.from ? "Rewind" : "Jump"} ${fmt(event.from)} → ${fmt(event.to)}</div>`;
+            return `<div>From “${nameOf(event.from)}” to “${nameOf(event.to)}”</div>`;
+          }).join("")
+        : `<div>No moves yet.</div>`;
+
+      const stuck = report.stuck[0];
+      const times = online ? stuck && stuck.rewinds : stuck && stuck.returns;
+      if (stuck && stuck.earlierIndex !== null && times) {
+        const earlier = deck.slides[stuck.earlierIndex];
+        const speech = spokenExcerpt(earlier.lines);
+        offer.classList.remove("hidden");
+        offerText.textContent = online
+          ? `You rewound “${stuck.title}” ${stuck.rewinds} times. The earlier slide is “${stuck.earlierTitle}.”`
+          : `You returned to “${stuck.title}” ${stuck.returns} times. The earlier slide is “${stuck.earlierTitle}.”`;
+        offerSaid.textContent = speech.text
+          ? `On that slide: “${speech.text}”`
+          : "That slide has no labeled speech.";
+        document.querySelector("#go-earlier").onclick = () => {
+          returnTo = online ? position : index;
+          bringBack.classList.remove("hidden");
+          if (online) position = stuck.earlierStart;
+          else index = stuck.earlierIndex;
+          render();
+        };
+      } else if (returnTo === null) {
+        offer.classList.add("hidden");
+        offerText.textContent = "";
+        offerSaid.textContent = "";
+      }
+    }
+
+    function go(nextIndex) {
+      if (nextIndex === index || nextIndex < 0 || nextIndex >= deck.slides.length) return;
+      if (mode === "online") {
+        const start = deck.slides[nextIndex].start;
+        if (start == null) {
+          const hint = document.querySelector("#hint");
+          hint.textContent = "This page is in the PDF. The labeled recording never shows it.";
+          hint.classList.remove("hidden");
+          return;
+        }
+        seek(start);
+        return;
+      }
+      events.push({
+        type: "go",
+        from: deck.slides[index].id,
+        to: deck.slides[nextIndex].id,
+      });
+      index = nextIndex;
+      render();
+    }
+
+    function seek(nextTime) {
+      const from = position;
+      const to = Math.min(deck.duration - 0.01, Math.max(0, nextTime));
+      if (Math.abs(to - from) >= 1) events.push({ type: "seek", from, to });
+      position = to;
+      render();
+    }
+
+    function clearOffer() {
+      returnTo = null;
+      bringBack.classList.add("hidden");
+      offer.classList.add("hidden");
+      offerText.textContent = "";
+      offerSaid.textContent = "";
+    }
+
+    prev.onclick = () => go(index - 1);
+    next.onclick = () => go(index + 1);
+    document.querySelector("#back").onclick = () => seek(position - 15);
+    document.querySelector("#forward").onclick = () => seek(position + 15);
+    document.querySelector("#mode-class").onclick = () => {
+      mode = "class";
+      events = [];
+      index = 0;
+      position = 0;
+      clearOffer();
+      render();
+    };
+    document.querySelector("#mode-online").onclick = () => {
+      mode = "online";
+      events = [];
+      index = 0;
+      position = firstTime();
+      clearOffer();
+      render();
+    };
+    document.querySelector("#sample").onclick = () => {
+      clearOffer();
+      if (mode === "online") {
+        events = sampleOnline.map((event) => ({ ...event }));
+        position = 2200;
+      } else {
+        events = sampleSession.map((event) => ({ ...event }));
+        index = indexOf(deck, "s7");
+      }
+      render();
+    };
+    document.querySelector("#reset").onclick = () => {
+      events = [];
+      index = 0;
+      position = mode === "online" ? firstTime() : 0;
+      clearOffer();
+      render();
+    };
+    bringBack.onclick = () => {
+      if (returnTo === null) return;
+      if (mode === "online") position = returnTo;
+      else index = returnTo;
+      returnTo = null;
+      bringBack.classList.add("hidden");
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "dataset": "SciQ",
+  "source": "Allen Institute for AI, SciQ (Welbl, Liu, and Gardner, 2017)",
+  "url": "http://data.allenai.org/sciq/",
+  "method": "dense passage retrieval (bi-encoder)",
+  "model": "BAAI/bge-small-en-v1.5",
+  "algorithm": "cosine similarity, FAISS IndexFlatIP",
+  "passages": 12241,
+  "dimension": 384,
+  "evaluated": 884,
+  "recall_at_1": 526,
+  "recall_at_5": 765,
+  "examples": [
+    {
+      "question": "Vertebrata are characterized by the presence of what?",
+      "answer": "backbone",
+      "passage": "Figure 29.7 Vertebrata are characterized by the presence of a backbone, such as the one that runs through the middle of this fish. All vertebrates are in the Craniata clade and have a cranium. (credit: Ernest V. More; taken at Smithsonian Museum of Natural History, Washington, D.",
+      "rank": 1,
+      "written": "Vertebrata are characterized by the presence of a **backbone**, like the one that runs through the middle of a fish. All vertebrates also belong to the Craniata clade and have a cranium."
+    },
+    {
+      "question": "What is the height above or below sea level called?",
+      "answer": "elevation",
+      "passage": "As you know, the surface of Earth is not flat. Some places are high, and some places are low. For example, mountain ranges like the Sierra Nevada in California or the Andes in South America are high above the surrounding areas. An accurate location must take into account the third dimension. Elevation is the height above or below sea level. Sea level refers to the height of the ocean\u2019s surface. This is the midpoint between high and low tide. Sea level can vary from place to place, but scientists",
+      "rank": 1,
+      "written": "The height above or below sea level is called **elevation**. Sea level is the height of the ocean's surface, which is the midpoint between high and low tide."
+    },
+    {
+      "question": "Ice cores, varves and what else indicate the environmental conditions at the time of their creation?",
+      "answer": "tree rings",
+      "passage": "Tree rings, ice cores, and varves indicate the environmental conditions at the time they were made.",
+      "rank": 1,
+      "written": "Tree rings, along with ice cores and varves, indicate the environmental conditions at the time they were formed."
+    }
+  ]
+}

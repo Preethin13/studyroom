@@ -1,0 +1,343 @@
+[
+  {
+    "id": "lec1-q1",
+    "lecture": 1,
+    "prompt": "Shell vs. Editor You run the code below from the editor. type(5) print(3.0-1) What\u2019s printed?",
+    "choices": [
+      "int",
+      "2.0",
+      "int then 2.0",
+      "nothing"
+    ],
+    "answer": "2.0"
+  },
+  {
+    "id": "lec1-q2",
+    "lecture": 1,
+    "prompt": "Python vs. Math Which is allowed in Python?",
+    "choices": [
+      "x + y = 2",
+      "x*x = 2",
+      "2 = x",
+      "xy = 2",
+      "None of the Above"
+    ],
+    "answer": "xy = 2"
+  },
+  {
+    "id": "lec1-q3",
+    "lecture": 1,
+    "prompt": "Bindings You run the code below from the file editor. usa_gold = 46 uk_gold = 27 romania_gold = 1 total_gold = usa_gold + uk_gold + romania_gold print(total_gold) romania_gold += 1 print(total_gold) What\u2019s printed?",
+    "choices": [
+      "74 then 74",
+      "74 then 75",
+      "74",
+      "75"
+    ],
+    "answer": "74 then 74"
+  },
+  {
+    "id": "lec2-q1",
+    "lecture": 2,
+    "prompt": "Strings What is the value of variable `u` from the code below? once = \"umbr\" repeat = \"ella\" u = once + (repeat+\" \")*4",
+    "choices": [
+      "umbrella ella ella ella",
+      "umbrellaellaellaella",
+      "umbrella",
+      "umbrella4"
+    ],
+    "answer": "umbrella ella ella ella"
+  },
+  {
+    "id": "lec2-q2",
+    "lecture": 2,
+    "prompt": "Check Comparisons What does the code below print? pset_time = 15 sleep_time = 8 print(sleep_time > pset_time) derive = True drink = False both = drink and derive print(both)",
+    "choices": [
+      "False then False",
+      "False then True",
+      "True then False",
+      "True then True"
+    ],
+    "answer": "False then False"
+  },
+  {
+    "id": "lec2-q3",
+    "lecture": 2,
+    "prompt": "Branching What\u2019s printed when x = 0 and y = 5? x = float(input(\"Enter a number for x: \")) y = float(input(\"Enter a number for y: \")) if x == y: if y != 0: print(\"x / y is\", x/y) elif x < y: print(\"x is smaller\") else: print(\"y is smaller\")",
+    "choices": [
+      "x is smaller",
+      "y is smaller",
+      "x / y is 0.0"
+    ],
+    "answer": "x is smaller"
+  },
+  {
+    "id": "lec2-q4",
+    "lecture": 2,
+    "prompt": "While Loops In the code below from Lecture 2, what is printed when you type \u201cRight\u201d? n = input(\"You're in the Lost Forest. Go left or right? \") while n == \"right\": n = input(\"You're in the Lost Forest. Go left or right? \") print(\"You got out of the Lost Forest!\")",
+    "choices": [
+      "You\u2019re in the Lost Forest. Go left or right?",
+      "You got out of the Lost Forest!"
+    ],
+    "answer": "You got out of the Lost Forest!"
+  },
+  {
+    "id": "lec2-q5",
+    "lecture": 2,
+    "prompt": "For Loops What is printed when the below code is run? mysum = 0 for i in range(5, 11, 2): mysum += i if mysum == 5: break mysum += 1 print(mysum)",
+    "choices": [
+      "5",
+      "6",
+      "21",
+      "24"
+    ],
+    "answer": "5"
+  },
+  {
+    "id": "lec3-q1",
+    "lecture": 3,
+    "prompt": "String Manipulations What does the code below print? s = \"6.00 is 6.0001 and 6.0002\" new_str = \"\" new_str += s[-1] new_str += s[0] new_str += s[4::30] new_str += s[13:10:-1] print(new_str)",
+    "choices": [
+      "260000",
+      "26100",
+      "26 100",
+      "nothing, it will give an error",
+      "6.00 is 6.0001 and 6.0002"
+    ],
+    "answer": "26 100"
+  },
+  {
+    "id": "lec3-q2",
+    "lecture": 3,
+    "prompt": "For Loops with Strings How many times will the code below print \u201ccommon letter\u201d? s1 = \"mit u rock\" s2 = \"i rule mit\" if len(s1) == len(s2): for char1 in s1: for char2 in s2: if char1 == char2: print(\"common letter\") break",
+    "choices": [
+      "0",
+      "2",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "10"
+    ],
+    "answer": "7"
+  },
+  {
+    "id": "lec4-q1",
+    "lecture": 4,
+    "prompt": "Function Calls How many total lines of output will show up if you run the code below? def add(x, y): return x+y def mult(x, y): print(x*y) add(1,2) print(add(2,3)) mult(3,4) print(mult(4,5))",
+    "choices": [
+      "0",
+      "2",
+      "4",
+      "5"
+    ],
+    "answer": "4"
+  },
+  {
+    "id": "lec4-q2",
+    "lecture": 4,
+    "prompt": "Functions as Arguments What does the code below print? def sq(func, x): y = x**2 return func(y) def f(x): return x**2 calc = sq(f, 2) print(calc)",
+    "choices": [
+      "4",
+      "8",
+      "16",
+      "nothing, it will show an error"
+    ],
+    "answer": "16"
+  },
+  {
+    "id": "lec5-q1",
+    "lecture": 5,
+    "prompt": "Tuples Examine the code below. What does always_sunny(('cloudy'), ('cold',)) evaluate to? def always_sunny(t1, t2): \"\"\" t1, t2 are non empty \"\"\" sun = (\"sunny\",\"sun\") first = t1[0] + t2[0] return (sun[0], first)",
+    "choices": [
+      "(\u2018sunny\u2019, \u2018cc\u2019)",
+      "(\u2018sunny\u2019, \u2018ccold\u2019)",
+      "(\u2018sunny\u2019, \u2018cloudycold\u2019)"
+    ],
+    "answer": "(\u2018sunny\u2019, \u2018ccold\u2019)"
+  },
+  {
+    "id": "lec5-q2",
+    "lecture": 5,
+    "prompt": "Simple Lists What is the value of L after you run the code below? L = [\"life\", \"answer\", 42, 0] for thing in L: if thing == 0: L[thing] = \"universe\" elif thing == 42: L[1] = \"everything\"",
+    "choices": [
+      "[\u201clife\u201d, \u201canswer\u201d, 42, 0]",
+      "[\u201cuniverse\u201d, \u201canswer\u201d, 42, 0]",
+      "[\u201cuniverse\u201d, \u201ceverything\u201d, 42, 0]",
+      "[\u201clife\u201d, \u201ceverything\u201d, 42, 0]"
+    ],
+    "answer": "[\u201cuniverse\u201d, \u201ceverything\u201d, 42, 0]"
+  },
+  {
+    "id": "lec5-q3",
+    "lecture": 5,
+    "prompt": "List Operations What is the value of L3 after you execute all the operations in the code below? L1 = ['re'] L2 = ['mi'] L3 = ['do'] L4 = L1 + L2 L3.extend(L4) L3.sort() del(L3[0]) L3.append(['fa','la'])",
+    "choices": [
+      "[\u2018mi\u2019, \u2019re\u2019, [\u2018fa\u2019, \u2019la\u2019]]",
+      "[\u2018mi\u2019, \u2019re\u2019, \u2018fa\u2019, \u2019la\u2019]",
+      "[\u2019re\u2019, \u2018mi\u2019, [\u2018fa\u2019, \u2019la\u2019]]",
+      "[\u2018do\u2019, \u2018mi\u2019, [\u2018fa\u2019, \u2019la\u2019]]"
+    ],
+    "answer": "[\u2018mi\u2019, \u2019re\u2019, [\u2018fa\u2019, \u2019la\u2019]]"
+  },
+  {
+    "id": "lec5-q4",
+    "lecture": 5,
+    "prompt": "List Aliasing/Mutation What is the value of brunch after you execute all the operations in the code below? L1 = [\"bacon\", \"eggs\"] L2 = [\"toast\", \"jam\"] brunch = L1 L1.append(\"juice\") brunch.extend(L2)",
+    "choices": [
+      "[\u2018bacon\u2019, \u2019eggs\u2019, \u2019toast\u2019, \u2018jam\u2019]",
+      "[\u2018bacon\u2019, \u2019eggs\u2019, \u2018juice\u2019, \u2019toast\u2019, \u2018jam\u2019]",
+      "[\u2018bacon\u2019, \u2019eggs\u2019, \u2018juice\u2019, [\u2019toast\u2019, \u2018jam\u2019]]",
+      "[\u2018bacon\u2019, \u2019eggs\u2019, [\u2019toast\u2019, \u2018jam\u2019]]"
+    ],
+    "answer": "[\u2018bacon\u2019, \u2019eggs\u2019, \u2018juice\u2019, \u2019toast\u2019, \u2018jam\u2019]"
+  },
+  {
+    "id": "lec7-q1",
+    "lecture": 7,
+    "prompt": "ox and Glass Box Testing With the below implementation, is the test set \u201cn = 4 | n = -4 | n = 5\u201d path complete? def is_even(n): \"\"\" Returns True if a number is even and False if not \"\"\" if n > 0 and n % 2 == 0: return True elif n < 0 and n % 2 == 0: return True else: return False",
+    "choices": [
+      "Yes",
+      "No"
+    ],
+    "answer": "Yes"
+  },
+  {
+    "id": "lec7-q2",
+    "lecture": 7,
+    "prompt": "Check With the above implementation, which value for n is incorrectly labeled by is_even?",
+    "choices": [
+      "n is very large (and positive)",
+      "n is very small (and negative)",
+      "n is 0"
+    ],
+    "answer": "n is 0"
+  },
+  {
+    "id": "lec7-q3",
+    "lecture": 7,
+    "prompt": "Errors Below is a piece of code and an error shown when running it. What is the problem? L = 3 for i in range(len(L)): print(i) ERROR MESSAGE: File \"C:/Users/Ana/.spyder2-py3/temp.py\", line 2, in for i in range(len(L)): TypeError: object of type 'int' has no len()",
+    "choices": [
+      "You are not allowed to name an integer with the variable name L",
+      "range is not allowed to have an expression inside its parentheses",
+      "You are not allowed to call len on an integer",
+      "You are not allowed to print the loop variable i"
+    ],
+    "answer": "You are not allowed to call len on an integer"
+  },
+  {
+    "id": "lec7-q4",
+    "lecture": 7,
+    "prompt": "? try: n = int(input(\"How old are you? \")) percent = round(n*100/80, 1) print(\"You've gone through\", percent, \"% of your life!\") except ValueError: print(\"Oops, must enter a number.\") except ZeroDivisionError: print(\"Division by zero.\") except: print(\"Something went very wrong.\")",
+    "choices": [
+      "prints \u201cYou\u2019ve gone through 25.0 % of your life!\"",
+      "prints \u201cOops, must enter a number.\""
+    ],
+    "answer": "prints \u201cOops, must enter a number.\""
+  },
+  {
+    "id": "lec7-q5",
+    "lecture": 7,
+    "prompt": "Check If the user enters \u201c0\u201d in the code above what does the program do?",
+    "choices": [
+      "prints \u201cYou\u2019ve gone through 0.0 % of your life!\"",
+      "prints \u201cDivision by zero.\""
+    ],
+    "answer": "prints \u201cYou\u2019ve gone through 0.0 % of your life!\""
+  },
+  {
+    "id": "lec8-q1",
+    "lecture": 8,
+    "prompt": "Class Definition Which of the following is a good and valid definition for a class representing a car?",
+    "choices": [
+      "def class Car(object):",
+      "class Car(object):",
+      "def Car(object):",
+      "class A(object)"
+    ],
+    "answer": "class Car(object):"
+  },
+  {
+    "id": "lec8-q2",
+    "lecture": 8,
+    "prompt": "Class Instance Using the class definition below, which line creates a new Car object with 4 wheels and 2 doors? class Car(object): def __init__(self, w, d): self.wheels = w self.doors = d self.color = \"\"",
+    "choices": [
+      "Car(mycar, 4, 2)",
+      "mycar = Car(4, 2, \u201cwhite\u201d)",
+      "mycar = Car(4, 2)",
+      "mycar = Car(2, 4)"
+    ],
+    "answer": "mycar = Car(4, 2)"
+  },
+  {
+    "id": "lec8-q3",
+    "lecture": 8,
+    "prompt": "Methods Which of the following methods changes the color of the car, based on the definition below? class Car(object): def __init__(self, w, d): self.wheels = w self.doors = d self.color = \"\"",
+    "choices": [
+      "def paint(c): color = c",
+      "def paint(self, c): color = c",
+      "def paint(c): self.c = c",
+      "def paint(self, c): self.color = c"
+    ],
+    "answer": "def paint(self, c): self.color = c"
+  },
+  {
+    "id": "lec8-q4",
+    "lecture": 8,
+    "prompt": "Method Call You create a car with mycar = Car(4, 2) . Which is a line of code to change the color of mycar to \u201cred\u201d? class Car(object): def __init__(self, w, d): self.wheels = w self.doors = d self.color = \"\" def paint(self, c): self.color = c",
+    "choices": [
+      "Car.paint(\u201cred\u201d)",
+      "mycar.paint(red)",
+      "mycar.paint(\u201cred\u201d)",
+      "mycar.paint(Car, \u201cred\u201d)"
+    ],
+    "answer": "mycar.paint(\u201cred\u201d)"
+  },
+  {
+    "id": "lec8-q5",
+    "lecture": 8,
+    "prompt": "lf.color = \"\" def paint(self, c): self.color = c def __eq__(self, other): if self.wheels == other.wheels and \\ self.color == other.color and \\ self.doors == other.doors: return True else: return False mycar = Car(4, 2) mycar.paint(\"red\") yourcar = Car(4,2) print(mycar == yourcar)",
+    "choices": [
+      "True",
+      "False",
+      "An error"
+    ],
+    "answer": "False"
+  },
+  {
+    "id": "lec9-q1",
+    "lecture": 9,
+    "prompt": "r(object): def __init__(self, w, d): self.wheels = w self.doors = d self.color = \"\" ---------------------------------- (A) def get_wheels(): return wheels (B) def get_wheels(): return self.wheels (C) def get_wheels(self): return wheels (D) def get_wheels(self): return self.wheels",
+    "choices": [
+      "def get_wheels(): return wheels",
+      "def get_wheels(): return self.wheels",
+      "def get_wheels(self): return wheels",
+      "def get_wheels(self): return self.wheels"
+    ],
+    "answer": "def get_wheels(self): return self.wheels"
+  },
+  {
+    "id": "lec9-q2",
+    "lecture": 9,
+    "prompt": "Subclass What line could replace ____blank____ to create a class that inherits from Animal in the code below? ____blank____ def speak(self): print(\"ruff ruff\") (line1) d = Dog(7) (line2) d.set_name(\"Ruffles\") (line3) d.speak()",
+    "choices": [
+      "class Dog(Animal):",
+      "class Animal(Dog):",
+      "class Dog(object)"
+    ],
+    "answer": "class Dog(Animal):"
+  },
+  {
+    "id": "lec9-q3",
+    "lecture": 9,
+    "prompt": "Check With this definition of Dog, you run a program with line1, line2, and line3 above. What happens? Refer to the lecture slides for the code making up the \u201cAnimal\u201d class.",
+    "choices": [
+      "Error on (line1) because Dog does not have an __init__",
+      "Uses the __init__ from Animal, but then an error (line2) because Dog does not have a set_name method.",
+      "Uses the __init__ and set_name from Animal, but then an error (line3) because all methods must return something.",
+      "Runs, creates a Dog object with age=7 and name=\u201cRuffles\u201d, and prints \u201cruff ruff\u201d"
+    ],
+    "answer": "Runs, creates a Dog object with age=7 and name=\u201cRuffles\u201d, and prints \u201cruff ruff\u201d"
+  }
+]

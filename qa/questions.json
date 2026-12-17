@@ -1,0 +1,205 @@
+{
+  "calibration": [
+    "How do you bake a chocolate cake?",
+    "Who painted the Mona Lisa?",
+    "What is the airfare from Denver to Tokyo?"
+  ],
+  "items": [
+    {
+      "id": "def-nondeterminism",
+      "type": "definition",
+      "question": "What is nondeterminism in this lecture?",
+      "slides": [4, 5],
+      "any_of": ["many ways", "multiple paths", "nondeterminism"]
+    },
+    {
+      "id": "def-accept",
+      "type": "definition",
+      "question": "When does a nondeterministic machine accept its input?",
+      "slides": [4],
+      "any_of": ["some path", "overrules", "accept"]
+    },
+    {
+      "id": "def-three-views",
+      "type": "definition",
+      "question": "What are the computational, mathematical, and magical views of nondeterminism?",
+      "slides": [5],
+      "any_of": ["parallel", "guess", "branch"]
+    },
+    {
+      "id": "def-power-set",
+      "type": "definition",
+      "question": "What does the NFA transition function return instead of a single state?",
+      "slides": [5],
+      "any_of": ["power set", "subset", "set of"]
+    },
+    {
+      "id": "def-subset-size",
+      "type": "definition",
+      "question": "If an NFA has n states, how many states does the equivalent DFA have?",
+      "slides": [6],
+      "any_of": ["2 to the n", "2^n", "exponential"]
+    },
+    {
+      "id": "def-last-time",
+      "type": "definition",
+      "question": "What closure result was already shown last time?",
+      "slides": [1],
+      "any_of": ["union"]
+    },
+    {
+      "id": "def-union-proof",
+      "type": "definition",
+      "question": "How does the new proof show closure under union?",
+      "slides": [7],
+      "any_of": ["epsilon", "union", "branch"]
+    },
+    {
+      "id": "def-concat-jump",
+      "type": "definition",
+      "question": "Once M1 accepts, how can the concatenation machine move into M2?",
+      "slides": [8],
+      "any_of": ["epsilon", "jump", "option"]
+    },
+    {
+      "id": "def-star-empty",
+      "type": "definition",
+      "question": "Why does the star construction add a new start state?",
+      "slides": [9],
+      "any_of": ["empty"]
+    },
+    {
+      "id": "def-regex",
+      "type": "definition",
+      "question": "How are regular expressions converted into NFAs?",
+      "slides": [10],
+      "any_of": ["atomic", "closure", "regular expression"]
+    },
+    {
+      "id": "fig-n1",
+      "type": "diagram",
+      "question": "On the N1 diagram, what can happen in q1 when the input symbol is a?",
+      "slides": [4],
+      "any_of": ["q1", "q2", "two"]
+    },
+    {
+      "id": "fig-split",
+      "type": "diagram",
+      "question": "Why does the picture that wires M1 straight into M2 fail for concatenation?",
+      "slides": [3],
+      "any_of": ["split", "doesn't work", "Doesn't work"]
+    },
+    {
+      "id": "fig-union",
+      "type": "diagram",
+      "question": "In the union drawing, what leaves the new start state?",
+      "slides": [7],
+      "any_of": ["epsilon", "M1", "M2"]
+    },
+    {
+      "id": "fig-star",
+      "type": "diagram",
+      "question": "In the star drawing, what points back toward the start of M?",
+      "slides": [9],
+      "any_of": ["epsilon", "accept"]
+    },
+    {
+      "id": "fig-regex",
+      "type": "diagram",
+      "question": "What does the regular-expression example build up to for a union ab star?",
+      "slides": [10],
+      "any_of": ["star", "union", "ab"]
+    },
+    {
+      "id": "fig-subset",
+      "type": "diagram",
+      "question": "Which pair of NFA states is written inside the DFA state in the subset-construction picture?",
+      "slides": [6],
+      "any_of": ["q3", "q7"]
+    },
+    {
+      "id": "box-21",
+      "type": "table",
+      "question": "What choices does check-in 2.1 give for what N1 does on input aab?",
+      "slides": [4],
+      "any_of": ["Both Accept", "Reject"]
+    },
+    {
+      "id": "box-22",
+      "type": "table",
+      "question": "What are options a, b, and c in check-in 2.2 about the number of states?",
+      "slides": [6],
+      "any_of": ["n^2", "2^n"]
+    },
+    {
+      "id": "box-23",
+      "type": "table",
+      "question": "What are options a, b, and c in check-in 2.3?",
+      "slides": [9],
+      "any_of": ["n + 1", "2n"]
+    },
+    {
+      "id": "box-24",
+      "type": "table",
+      "question": "Which recitation times does check-in 2.4 list?",
+      "slides": [11],
+      "any_of": ["10:00", "piazza"]
+    },
+    {
+      "id": "box-grade",
+      "type": "table",
+      "question": "What percent of the grade are problem sets, and what is the late penalty?",
+      "slides": [2],
+      "any_of": ["35%", "1 point", "gradescope"]
+    },
+    {
+      "id": "box-due",
+      "type": "table",
+      "question": "When is problem set 1 due, and what is the on-time gradescope deadline?",
+      "slides": [2],
+      "any_of": ["one week", "2:30"]
+    },
+    {
+      "id": "box-optional",
+      "type": "table",
+      "question": "Do optional problems count toward the grade?",
+      "slides": [2],
+      "any_of": ["A+", "optional"]
+    },
+    {
+      "id": "box-piazza",
+      "type": "table",
+      "question": "Where should you post if you want a recitation time that is not listed?",
+      "slides": [11],
+      "any_of": ["piazza"]
+    },
+    {
+      "id": "neg-france",
+      "type": "unanswerable",
+      "question": "What is the capital of France?",
+      "slides": [],
+      "any_of": []
+    },
+    {
+      "id": "neg-sort",
+      "type": "unanswerable",
+      "question": "How does quicksort choose a pivot?",
+      "slides": [],
+      "any_of": []
+    },
+    {
+      "id": "neg-sine",
+      "type": "unanswerable",
+      "question": "What is the derivative of sine of x?",
+      "slides": [],
+      "any_of": []
+    },
+    {
+      "id": "neg-exam",
+      "type": "unanswerable",
+      "question": "When is the 6.006 exam?",
+      "slides": [],
+      "any_of": []
+    }
+  ]
+}

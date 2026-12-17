@@ -1,0 +1,9 @@
+.venv
+.git
+node_modules
+data
+course
+training/course-flan
+*.pptx
+.env
+__pycache__

@@ -1,0 +1,86 @@
+[
+ {
+  "id": "para0",
+  "lecture": 1,
+  "phrase": "readable",
+  "question": "Why should programs be easy for humans to understand?"
+ },
+ {
+  "id": "para1",
+  "lecture": 2,
+  "phrase": "boolean",
+  "question": "Which operators combine true and false values?"
+ },
+ {
+  "id": "para2",
+  "lecture": 3,
+  "phrase": "string",
+  "question": "How do I extract part of a piece of text by position?"
+ },
+ {
+  "id": "para3",
+  "lecture": 4,
+  "phrase": "function",
+  "question": "What is a reusable named block of code that takes inputs?"
+ },
+ {
+  "id": "para4",
+  "lecture": 4,
+  "phrase": "global",
+  "question": "A name defined outside any function that every function can see?"
+ },
+ {
+  "id": "para5",
+  "lecture": 5,
+  "phrase": "tuple",
+  "question": "Which ordered sequence cannot be changed after creation?"
+ },
+ {
+  "id": "para6",
+  "lecture": 5,
+  "phrase": "cloning",
+  "question": "How do I make a separate copy of a list so changes do not affect the original?"
+ },
+ {
+  "id": "para7",
+  "lecture": 6,
+  "phrase": "base",
+  "question": "What stops a recursive call from running forever?"
+ },
+ {
+  "id": "para8",
+  "lecture": 7,
+  "phrase": "debugging",
+  "question": "How do I find and fix errors in my program?"
+ },
+ {
+  "id": "para9",
+  "lecture": 8,
+  "phrase": "attribute",
+  "question": "What data belongs to an object?"
+ },
+ {
+  "id": "para10",
+  "lecture": 9,
+  "phrase": "override",
+  "question": "How can a child class replace behaviour from its parent?"
+ },
+ {
+  "id": "para11",
+  "lecture": 11,
+  "phrase": "upper",
+  "question": "What does it mean to bound the worst-case running time from above?"
+ },
+ {
+  "id": "para12",
+  "lecture": 10,
+  "phrase": "growth",
+  "question": "How does running time scale as input gets larger?"
+ },
+ {
+  "id": "para13",
+  "lecture": 12,
+  "phrase": "merge",
+  "question": "Which sorting method splits the list in half and combines sorted halves?"
+ }
+]

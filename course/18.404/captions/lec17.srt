@@ -1,0 +1,7003 @@
+1
+00:00:00,000 --> 00:00:01,988
+[SQUEAKING]
+
+2
+00:00:01,988 --> 00:00:02,982
+
+
+3
+00:00:02,982 --> 00:00:04,473
+[RUSTLING]
+
+4
+00:00:04,473 --> 00:00:05,467
+[CLICKING]
+
+5
+00:00:05,467 --> 00:00:24,890
+
+
+6
+00:00:24,890 --> 00:00:31,820
+PROFESSOR: So we've been
+talking about P and NP and time
+
+7
+00:00:31,820 --> 00:00:33,350
+complexity classes.
+
+8
+00:00:33,350 --> 00:00:35,630
+And today we're
+going to shift gear.
+
+9
+00:00:35,630 --> 00:00:38,930
+We're going to talk about
+space complexity or memory
+
+10
+00:00:38,930 --> 00:00:44,090
+complexity, as space complexity
+is what complexity theorists
+
+11
+00:00:44,090 --> 00:00:48,260
+usually refer to it as.
+
+12
+00:00:48,260 --> 00:00:53,810
+And time and space are the
+two basic most basic measures
+
+13
+00:00:53,810 --> 00:00:57,600
+of complexity that we consider.
+
+14
+00:00:57,600 --> 00:01:03,470
+And so today we're going to
+look at the second of those two,
+
+15
+00:01:03,470 --> 00:01:04,550
+the space complexity.
+
+16
+00:01:04,550 --> 00:01:08,480
+
+
+17
+00:01:08,480 --> 00:01:13,040
+A lot of this is going to
+be by analogy with what
+
+18
+00:01:13,040 --> 00:01:14,420
+we did for time complexity.
+
+19
+00:01:14,420 --> 00:01:16,580
+We're going to define
+complexity classes.
+
+20
+00:01:16,580 --> 00:01:18,740
+We'll talk about
+polynomial space
+
+21
+00:01:18,740 --> 00:01:21,500
+and nondeterministic
+polynomial space,
+
+22
+00:01:21,500 --> 00:01:25,550
+see how those classes connect
+up with the time complexity
+
+23
+00:01:25,550 --> 00:01:27,590
+classes that we've
+already defined.
+
+24
+00:01:27,590 --> 00:01:30,380
+And we'll do some examples
+that will be setting us up
+
+25
+00:01:30,380 --> 00:01:35,540
+for our further discussion about
+space complexity next week.
+
+26
+00:01:35,540 --> 00:01:37,990
+So we're going to
+talk about, first
+
+27
+00:01:37,990 --> 00:01:42,370
+of all, what it means
+for a Turing machine
+
+28
+00:01:42,370 --> 00:01:46,310
+to run in a certain
+amount of space.
+
+29
+00:01:46,310 --> 00:01:51,460
+And that's simply going to be
+counting the number of cells
+
+30
+00:01:51,460 --> 00:01:56,080
+that the Turing machine
+scans over on its tape
+
+31
+00:01:56,080 --> 00:01:58,000
+during the course
+of its computation.
+
+32
+00:01:58,000 --> 00:01:59,800
+It might be reading that cell.
+
+33
+00:01:59,800 --> 00:02:01,630
+It might be writing
+on that cell.
+
+34
+00:02:01,630 --> 00:02:08,020
+But the total number of cells
+that it actually visits--
+
+35
+00:02:08,020 --> 00:02:10,810
+of course, visiting the
+same cell multiple times
+
+36
+00:02:10,810 --> 00:02:15,670
+only counts once because
+space can be reused.
+
+37
+00:02:15,670 --> 00:02:18,130
+But we're going to count
+the number of cells
+
+38
+00:02:18,130 --> 00:02:20,530
+that the Turing machine
+visits during the course
+
+39
+00:02:20,530 --> 00:02:24,520
+of its computation, and
+then define the space
+
+40
+00:02:24,520 --> 00:02:27,830
+utilization by analogy
+with what we did for time.
+
+41
+00:02:27,830 --> 00:02:30,070
+So we'll say a
+Turing machine runs
+
+42
+00:02:30,070 --> 00:02:31,450
+in a certain amount of space--
+
+43
+00:02:31,450 --> 00:02:33,672
+f of n, we'll say.
+
+44
+00:02:33,672 --> 00:02:36,130
+First of all, it has to always
+hold, so all of the machines
+
+45
+00:02:36,130 --> 00:02:37,600
+are deciders.
+
+46
+00:02:37,600 --> 00:02:42,685
+And it uses at most
+that much tape--
+
+47
+00:02:42,685 --> 00:02:45,440
+
+
+48
+00:02:45,440 --> 00:02:47,950
+it visits that number of cells--
+
+49
+00:02:47,950 --> 00:02:50,980
+on all inputs of length n.
+
+50
+00:02:50,980 --> 00:02:53,710
+So just like we said
+for time complexity,
+
+51
+00:02:53,710 --> 00:02:57,760
+the machine has to
+run within t of n time
+
+52
+00:02:57,760 --> 00:03:00,790
+on all inputs of
+length n, here it's
+
+53
+00:03:00,790 --> 00:03:04,860
+going to have to use
+at most f of n cells
+
+54
+00:03:04,860 --> 00:03:07,380
+on all inputs of length
+n in order for it
+
+55
+00:03:07,380 --> 00:03:09,480
+to be running in space f of n.
+
+56
+00:03:09,480 --> 00:03:13,070
+
+
+57
+00:03:13,070 --> 00:03:16,760
+A tape cell is simply a
+little square of the tape
+
+58
+00:03:16,760 --> 00:03:20,233
+where you can write a symbol--
+
+59
+00:03:20,233 --> 00:03:21,900
+answering a question,
+that good question
+
+60
+00:03:21,900 --> 00:03:23,370
+that came in from the chat.
+
+61
+00:03:23,370 --> 00:03:31,430
+So I'm not sure we I have
+the diagram for that.
+
+62
+00:03:31,430 --> 00:03:33,180
+And each of the little
+squares on the tape
+
+63
+00:03:33,180 --> 00:03:35,807
+are going to be the tape cells.
+
+64
+00:03:35,807 --> 00:03:38,140
+Generally, we're going to be
+sticking to one-tape Turing
+
+65
+00:03:38,140 --> 00:03:38,830
+machines.
+
+66
+00:03:38,830 --> 00:03:41,080
+But I'll make a brief remark
+about multi-tape Turing
+
+67
+00:03:41,080 --> 00:03:43,530
+machines shortly.
+
+68
+00:03:43,530 --> 00:03:44,040
+Better?
+
+69
+00:03:44,040 --> 00:03:48,360
+Tape cells, sorry, on
+all inputs of length n.
+
+70
+00:03:48,360 --> 00:03:51,060
+
+
+71
+00:03:51,060 --> 00:03:54,720
+So that's for deterministic
+Turing machines.
+
+72
+00:03:54,720 --> 00:03:56,880
+For nondeterministic
+Turing machines,
+
+73
+00:03:56,880 --> 00:04:05,590
+we will say that it also runs
+in a certain amount of space.
+
+74
+00:04:05,590 --> 00:04:09,140
+So for a
+nondeterministic machine,
+
+75
+00:04:09,140 --> 00:04:20,200
+it has to use at most that
+many tape cells on each branch
+
+76
+00:04:20,200 --> 00:04:22,850
+of its computation separately.
+
+77
+00:04:22,850 --> 00:04:24,820
+You don't add up
+the total number
+
+78
+00:04:24,820 --> 00:04:27,910
+of cells used across
+all of the branches,
+
+79
+00:04:27,910 --> 00:04:30,280
+just like we don't add up
+the total amount of time
+
+80
+00:04:30,280 --> 00:04:33,160
+the machine uses across
+all of its branches.
+
+81
+00:04:33,160 --> 00:04:37,990
+For the machine to be running
+in, say, space n squared,
+
+82
+00:04:37,990 --> 00:04:42,280
+it has to be using at most
+n squared cells or order n
+
+83
+00:04:42,280 --> 00:04:46,450
+squared cells on each one of
+its nondeterministic branches
+
+84
+00:04:46,450 --> 00:04:48,830
+separately.
+
+85
+00:04:48,830 --> 00:04:52,140
+There might be exponentially
+many branches, but that's OK.
+
+86
+00:04:52,140 --> 00:04:56,090
+But on each branch, it's going
+to be using at most n squared
+
+87
+00:04:56,090 --> 00:04:58,760
+or order n squared cells.
+
+88
+00:04:58,760 --> 00:05:01,730
+Importantly, though,
+that still the machine
+
+89
+00:05:01,730 --> 00:05:03,260
+has to be a decider.
+
+90
+00:05:03,260 --> 00:05:07,010
+It's not enough to be
+looping forever and using
+
+91
+00:05:07,010 --> 00:05:09,590
+a small amount of space.
+
+92
+00:05:09,590 --> 00:05:11,480
+It could do that,
+but that's not going
+
+93
+00:05:11,480 --> 00:05:16,010
+to count toward the machine
+contributing to its space
+
+94
+00:05:16,010 --> 00:05:17,730
+complexity of that language.
+
+95
+00:05:17,730 --> 00:05:21,350
+So for the machine to be running
+in a certain amount of space,
+
+96
+00:05:21,350 --> 00:05:25,610
+we say that the machine
+holds on all of its branches.
+
+97
+00:05:25,610 --> 00:05:30,590
+And each one of its branches
+uses at most that much space.
+
+98
+00:05:30,590 --> 00:05:36,520
+
+
+99
+00:05:36,520 --> 00:05:38,760
+I can see lots of typos here.
+
+100
+00:05:38,760 --> 00:05:40,394
+Thank you.
+
+101
+00:05:40,394 --> 00:05:44,430
+Why did I mess
+this all up today?
+
+102
+00:05:44,430 --> 00:05:54,110
+So nondeterministic--
+good, thank you.
+
+103
+00:05:54,110 --> 00:05:59,370
+
+
+104
+00:05:59,370 --> 00:06:03,660
+All right, so we're going to
+define the space complexity
+
+105
+00:06:03,660 --> 00:06:06,430
+classes analogous to this
+time complexity classes.
+
+106
+00:06:06,430 --> 00:06:13,100
+So these are languages that
+you can do with machines that
+
+107
+00:06:13,100 --> 00:06:15,850
+run within that space bound.
+
+108
+00:06:15,850 --> 00:06:21,060
+So space f of n-- you can
+think of space n squared--
+
+109
+00:06:21,060 --> 00:06:26,830
+is all of the languages that a
+deterministic one-tape Turing
+
+110
+00:06:26,830 --> 00:06:30,700
+machine can do within--
+
+111
+00:06:30,700 --> 00:06:35,260
+can decide within-- by using
+at most n squared tape cells,
+
+112
+00:06:35,260 --> 00:06:36,790
+order n squared tape cells.
+
+113
+00:06:36,790 --> 00:06:40,990
+Similarly, the nondeterministic
+space complexity class
+
+114
+00:06:40,990 --> 00:06:45,850
+are all of the languages that
+a nondeterministic one-tape
+
+115
+00:06:45,850 --> 00:06:48,190
+Turing machine can
+decide, running
+
+116
+00:06:48,190 --> 00:06:49,375
+within that amount of space.
+
+117
+00:06:49,375 --> 00:06:53,440
+
+
+118
+00:06:53,440 --> 00:06:58,030
+And lastly, we have
+polynomial space.
+
+119
+00:06:58,030 --> 00:07:01,120
+So that's the union over
+all polynomial space bounds
+
+120
+00:07:01,120 --> 00:07:04,480
+of the space complexity class,
+and nondeterministic polynomial
+
+121
+00:07:04,480 --> 00:07:05,590
+space--
+
+122
+00:07:05,590 --> 00:07:09,310
+the same for all of the
+nondeterministic polynomial
+
+123
+00:07:09,310 --> 00:07:12,260
+space classes.
+
+124
+00:07:12,260 --> 00:07:18,970
+So I think I do have
+a check-in on this
+
+125
+00:07:18,970 --> 00:07:22,495
+which talks about
+multi-tape Turing machines.
+
+126
+00:07:22,495 --> 00:07:25,190
+
+
+127
+00:07:25,190 --> 00:07:27,850
+So we can define
+space complexity
+
+128
+00:07:27,850 --> 00:07:30,520
+for multi-tape
+Turing machines, just
+
+129
+00:07:30,520 --> 00:07:32,860
+as we did for one-tape
+Turing machines,
+
+130
+00:07:32,860 --> 00:07:36,580
+and then define the associated
+space complexity classes,
+
+131
+00:07:36,580 --> 00:07:40,580
+and then define
+the class P space.
+
+132
+00:07:40,580 --> 00:07:44,530
+But that would be for
+multi-tape Turing machines.
+
+133
+00:07:44,530 --> 00:07:49,690
+Now for time, remember
+that the class
+
+134
+00:07:49,690 --> 00:07:52,600
+P that you would get for
+multi-tape Turing machines is
+
+135
+00:07:52,600 --> 00:07:56,230
+exactly the same as the class P
+that we got for one-tape Turing
+
+136
+00:07:56,230 --> 00:07:57,670
+machines.
+
+137
+00:07:57,670 --> 00:08:02,565
+That was part of the
+nice quality of the class
+
+138
+00:08:02,565 --> 00:08:04,530
+P. It's robust in that
+sense, and natural.
+
+139
+00:08:04,530 --> 00:08:06,420
+So how about for PSPACE?
+
+140
+00:08:06,420 --> 00:08:07,170
+What do you think?
+
+141
+00:08:07,170 --> 00:08:10,030
+Do we get the same class?
+
+142
+00:08:10,030 --> 00:08:10,530
+No?
+
+143
+00:08:10,530 --> 00:08:11,430
+Maybe?
+
+144
+00:08:11,430 --> 00:08:15,960
+Or yes, because we can convert
+a multi-tape Turing machine
+
+145
+00:08:15,960 --> 00:08:18,090
+to a single-tape
+Turing machine, by only
+
+146
+00:08:18,090 --> 00:08:21,240
+squaring the amount of space?
+
+147
+00:08:21,240 --> 00:08:23,790
+That was what happened
+with time, as you remember.
+
+148
+00:08:23,790 --> 00:08:25,350
+Or maybe we can do even better.
+
+149
+00:08:25,350 --> 00:08:28,050
+Converting a multi-tape Turing
+machine to single-tape only
+
+150
+00:08:28,050 --> 00:08:31,590
+increases it by less-- by,
+say, a constant factor.
+
+151
+00:08:31,590 --> 00:08:33,630
+Here, remember,
+this is how we're
+
+152
+00:08:33,630 --> 00:08:36,390
+defining space complexity for
+multi-tape Turing machines.
+
+153
+00:08:36,390 --> 00:08:40,199
+We're taking the sum of all the
+cells used on all of the tapes.
+
+154
+00:08:40,199 --> 00:08:43,730
+
+
+155
+00:08:43,730 --> 00:08:50,420
+All right, so let's launch that
+poll and see what you think.
+
+156
+00:08:50,420 --> 00:08:52,735
+Hopefully, this is not too hard.
+
+157
+00:08:52,735 --> 00:08:55,870
+
+
+158
+00:08:55,870 --> 00:08:58,090
+Yeah, I think most of you
+have got the idea, though.
+
+159
+00:08:58,090 --> 00:08:59,290
+Some of you are--
+
+160
+00:08:59,290 --> 00:09:03,310
+I worry sometimes about some
+of the answers that I get.
+
+161
+00:09:03,310 --> 00:09:06,790
+I don't know if you're
+serious, or you're really
+
+162
+00:09:06,790 --> 00:09:10,090
+badly confused.
+
+163
+00:09:10,090 --> 00:09:13,640
+But anyway, let's wrap this up--
+
+164
+00:09:13,640 --> 00:09:17,820
+another 10 seconds or so.
+
+165
+00:09:17,820 --> 00:09:21,695
+
+
+166
+00:09:21,695 --> 00:09:22,195
+Last call.
+
+167
+00:09:22,195 --> 00:09:25,267
+
+
+168
+00:09:25,267 --> 00:09:26,100
+I'm going to end it.
+
+169
+00:09:26,100 --> 00:09:30,330
+
+
+170
+00:09:30,330 --> 00:09:37,680
+Yeah, I mean, I think answer
+B is a reasonable answer.
+
+171
+00:09:37,680 --> 00:09:41,790
+In fact, answer C is
+the correct answer.
+
+172
+00:09:41,790 --> 00:09:46,080
+If you just look at the same
+simulation from multi-tape
+
+173
+00:09:46,080 --> 00:09:51,660
+to single-tape and how much
+space overhead that simulation
+
+174
+00:09:51,660 --> 00:09:54,660
+introduces, it's only linear.
+
+175
+00:09:54,660 --> 00:09:56,670
+You're basically just
+taking all of the tapes
+
+176
+00:09:56,670 --> 00:09:58,740
+of the multi-tape
+machine and writing them
+
+177
+00:09:58,740 --> 00:10:02,340
+down next to one another,
+obviously ignoring
+
+178
+00:10:02,340 --> 00:10:04,380
+all the infinitely many blanks.
+
+179
+00:10:04,380 --> 00:10:06,608
+We're just taking the
+active portion of the tapes,
+
+180
+00:10:06,608 --> 00:10:08,150
+writing them down
+next to each other.
+
+181
+00:10:08,150 --> 00:10:10,410
+So the total amount
+used is just going
+
+182
+00:10:10,410 --> 00:10:13,440
+to be the sum on the
+single-tape of what
+
+183
+00:10:13,440 --> 00:10:18,180
+was used on each of the
+individual multi-tapes
+
+184
+00:10:18,180 --> 00:10:19,890
+in the original machine.
+
+185
+00:10:19,890 --> 00:10:24,240
+So there is just a
+linear cost overhead
+
+186
+00:10:24,240 --> 00:10:26,190
+by converting from
+multi-tape to single-tape
+
+187
+00:10:26,190 --> 00:10:28,890
+when you're looking at space,
+the amount of memory that's
+
+188
+00:10:28,890 --> 00:10:30,880
+used.
+
+189
+00:10:30,880 --> 00:10:33,640
+For time, remember there
+was some additional overhead
+
+190
+00:10:33,640 --> 00:10:38,980
+because we had to be updating
+where the virtual heads were.
+
+191
+00:10:38,980 --> 00:10:44,200
+And that cost extra time to
+move our single head around
+
+192
+00:10:44,200 --> 00:10:45,140
+to do that.
+
+193
+00:10:45,140 --> 00:10:48,400
+But for space, the amount
+of time that's introduced
+
+194
+00:10:48,400 --> 00:10:49,518
+is irrelevant.
+
+195
+00:10:49,518 --> 00:10:51,310
+We're only looking at
+the amount of memory.
+
+196
+00:10:51,310 --> 00:10:52,495
+And so that's a--
+
+197
+00:10:52,495 --> 00:10:56,041
+
+
+198
+00:10:56,041 --> 00:10:59,500
+the overhead on
+that is very low.
+
+199
+00:10:59,500 --> 00:11:03,420
+I do worry about the folks who
+are answering A, for example,
+
+200
+00:11:03,420 --> 00:11:04,420
+for this question.
+
+201
+00:11:04,420 --> 00:11:08,860
+You should be rethinking
+what's really going on here.
+
+202
+00:11:08,860 --> 00:11:14,570
+
+
+203
+00:11:14,570 --> 00:11:23,030
+Now let us move on here
+from that to our next slide
+
+204
+00:11:23,030 --> 00:11:29,795
+and compare the time and
+space complexity classes.
+
+205
+00:11:29,795 --> 00:11:34,200
+Time and space complexity-- how
+do they relate to one another?
+
+206
+00:11:34,200 --> 00:11:37,370
+And so first of all,
+we're going to point out--
+
+207
+00:11:37,370 --> 00:11:40,190
+
+
+208
+00:11:40,190 --> 00:11:44,960
+let's start out--
+here, t of n is
+
+209
+00:11:44,960 --> 00:11:46,490
+going to be
+representing some bound,
+
+210
+00:11:46,490 --> 00:11:48,830
+either on the time or
+the amount of space.
+
+211
+00:11:48,830 --> 00:11:52,130
+And generally, at least
+up until this point,
+
+212
+00:11:52,130 --> 00:11:54,680
+and mostly going
+forward, though there's
+
+213
+00:11:54,680 --> 00:11:58,080
+going to be one variation
+on that a little later,
+
+214
+00:11:58,080 --> 00:12:02,030
+but we're going to be
+focusing on bounds which
+
+215
+00:12:02,030 --> 00:12:05,570
+are at least big enough
+to either read the input
+
+216
+00:12:05,570 --> 00:12:07,230
+or at least hold the input.
+
+217
+00:12:07,230 --> 00:12:13,530
+So that's why we refer to
+t of n being at least n.
+
+218
+00:12:13,530 --> 00:12:19,080
+So now if we look at the time
+complexity class t of n--
+
+219
+00:12:19,080 --> 00:12:21,660
+think of-- t of n
+typically would be, say,
+
+220
+00:12:21,660 --> 00:12:24,650
+n squared, maybe.
+
+221
+00:12:24,650 --> 00:12:27,110
+And the things that
+you can do in n
+
+222
+00:12:27,110 --> 00:12:32,420
+squared time I claim you can
+also do in n squared space.
+
+223
+00:12:32,420 --> 00:12:35,240
+
+
+224
+00:12:35,240 --> 00:12:40,010
+And basically, it's just
+using the very same machine.
+
+225
+00:12:40,010 --> 00:12:43,130
+Suppose you have a machine
+that runs in n squared time.
+
+226
+00:12:43,130 --> 00:12:45,740
+How could it possibly
+use, say, n squared--
+
+227
+00:12:45,740 --> 00:12:49,610
+n cubed-- space, if it's
+running only in n squared time?
+
+228
+00:12:49,610 --> 00:12:53,490
+Even if it tries to use as
+much tape as it possibly could,
+
+229
+00:12:53,490 --> 00:12:56,300
+as many tape cells
+as it possibly could,
+
+230
+00:12:56,300 --> 00:13:00,290
+and sending its
+head cruising out
+
+231
+00:13:00,290 --> 00:13:03,680
+into the blank portion of the
+tape, chewing up as much--
+
+232
+00:13:03,680 --> 00:13:06,140
+as many tape cells
+as it possibly can--
+
+233
+00:13:06,140 --> 00:13:08,300
+in n squared time,
+it's only going
+
+234
+00:13:08,300 --> 00:13:10,910
+to be able to use
+n squared space.
+
+235
+00:13:10,910 --> 00:13:14,780
+So the very same machine
+that runs in t of n time
+
+236
+00:13:14,780 --> 00:13:17,610
+is also going to
+run in t of n space.
+
+237
+00:13:17,610 --> 00:13:23,420
+So this containment
+here follows really
+
+238
+00:13:23,420 --> 00:13:27,840
+without doing any work at all.
+
+239
+00:13:27,840 --> 00:13:33,380
+So just restating that here, a
+Turing machine that runs in t
+
+240
+00:13:33,380 --> 00:13:37,670
+of n steps cannot use more
+than t of n tape cells.
+
+241
+00:13:37,670 --> 00:13:39,270
+So right now,
+we're focusing on--
+
+242
+00:13:39,270 --> 00:13:41,630
+we could prove some
+analogous statements
+
+243
+00:13:41,630 --> 00:13:45,170
+about nondeterministic
+complexity,
+
+244
+00:13:45,170 --> 00:13:49,310
+but let's focus here on the
+deterministic complexity.
+
+245
+00:13:49,310 --> 00:13:51,560
+Now let's look at going
+the other direction.
+
+246
+00:13:51,560 --> 00:13:58,400
+Suppose we have a Turing machine
+that uses t of n space now.
+
+247
+00:13:58,400 --> 00:14:03,150
+Does that immediately imply
+it's using only t of n time?
+
+248
+00:14:03,150 --> 00:14:07,680
+And that's not so clear and,
+in fact, probably not true,
+
+249
+00:14:07,680 --> 00:14:12,870
+because space appears to be
+much more powerful than time.
+
+250
+00:14:12,870 --> 00:14:14,490
+And within a certain
+amount of space,
+
+251
+00:14:14,490 --> 00:14:18,700
+you can run for much longer
+than that same amount of time.
+
+252
+00:14:18,700 --> 00:14:22,400
+So how long could you run?
+
+253
+00:14:22,400 --> 00:14:28,510
+So what you can show is that if
+you're running within a certain
+
+254
+00:14:28,510 --> 00:14:30,760
+amount of space-- t of
+n space, let's say--
+
+255
+00:14:30,760 --> 00:14:33,680
+n squared space, for example.
+
+256
+00:14:33,680 --> 00:14:35,980
+The amount of time
+you could use is
+
+257
+00:14:35,980 --> 00:14:40,025
+going to be exponential in n
+squared, a 2 to the order n
+
+258
+00:14:40,025 --> 00:14:40,525
+squared.
+
+259
+00:14:40,525 --> 00:14:43,060
+
+
+260
+00:14:43,060 --> 00:14:48,880
+Sometimes we also write that
+as the union of c to the n
+
+261
+00:14:48,880 --> 00:14:53,050
+squared by pulling down
+that constant here.
+
+262
+00:14:53,050 --> 00:14:55,240
+Well, it's also
+just to understand
+
+263
+00:14:55,240 --> 00:14:58,030
+what we mean by order t
+of n up in the exponent.
+
+264
+00:14:58,030 --> 00:15:02,432
+It means the union over c
+to the t of n for all c.
+
+265
+00:15:02,432 --> 00:15:04,390
+Either of these are just
+completely equivalent,
+
+266
+00:15:04,390 --> 00:15:06,790
+so whichever one you're
+more comfortable with.
+
+267
+00:15:06,790 --> 00:15:08,750
+But why is this
+going to be true?
+
+268
+00:15:08,750 --> 00:15:17,410
+Why does a Turing machine that
+runs in, say, n squared space,
+
+269
+00:15:17,410 --> 00:15:26,540
+use at most 2 to the
+order n squared time?
+
+270
+00:15:26,540 --> 00:15:28,790
+And that's because
+if you look at how
+
+271
+00:15:28,790 --> 00:15:33,020
+many possible configurations
+the machine can have,
+
+272
+00:15:33,020 --> 00:15:37,220
+remember that a
+configuration is essentially
+
+273
+00:15:37,220 --> 00:15:38,840
+the contents of the tape.
+
+274
+00:15:38,840 --> 00:15:41,180
+There's also the head
+position and the state.
+
+275
+00:15:41,180 --> 00:15:47,390
+But the dominant aspect of
+a configuration is the tape.
+
+276
+00:15:47,390 --> 00:15:51,820
+And so how many different
+tape contents can you have?
+
+277
+00:15:51,820 --> 00:15:54,910
+Well, it's going to be
+exponential in the length
+
+278
+00:15:54,910 --> 00:15:59,110
+of that tape because each
+cell can have some fixed
+
+279
+00:15:59,110 --> 00:16:02,150
+number of symbols in it.
+
+280
+00:16:02,150 --> 00:16:05,480
+If a machine repeats
+a configuration,
+
+281
+00:16:05,480 --> 00:16:07,130
+it's going to go
+forever, which we're
+
+282
+00:16:07,130 --> 00:16:12,410
+forbidding in these
+machines, because they're all
+
+283
+00:16:12,410 --> 00:16:13,730
+going to be deciders.
+
+284
+00:16:13,730 --> 00:16:19,290
+So they can only run
+for an amount of time
+
+285
+00:16:19,290 --> 00:16:21,680
+which is bounded by the
+number of configurations
+
+286
+00:16:21,680 --> 00:16:23,340
+that the machine can have.
+
+287
+00:16:23,340 --> 00:16:24,635
+And so the machine can have--
+
+288
+00:16:24,635 --> 00:16:27,590
+
+
+289
+00:16:27,590 --> 00:16:32,180
+if it's running in t of
+n space, then the amount
+
+290
+00:16:32,180 --> 00:16:34,640
+of time that it
+could be running is
+
+291
+00:16:34,640 --> 00:16:38,180
+going to be at most some
+constant to the t of n or 2
+
+292
+00:16:38,180 --> 00:16:42,210
+to the order of t of n,
+saying the same thing,
+
+293
+00:16:42,210 --> 00:16:44,148
+unless it's going to
+repeat a configuration
+
+294
+00:16:44,148 --> 00:16:44,940
+and end up looping.
+
+295
+00:16:44,940 --> 00:16:47,780
+
+
+296
+00:16:47,780 --> 00:16:51,050
+So these are the two
+fundamental connections
+
+297
+00:16:51,050 --> 00:16:52,550
+between time and space.
+
+298
+00:16:52,550 --> 00:16:55,520
+Time is contained within
+the same amount of space.
+
+299
+00:16:55,520 --> 00:16:59,240
+Space is contained within that
+amount of time exponentiated.
+
+300
+00:16:59,240 --> 00:17:04,310
+
+
+301
+00:17:04,310 --> 00:17:08,060
+So one corollary of
+that is that the class P
+
+302
+00:17:08,060 --> 00:17:09,270
+is contained within PSPACE.
+
+303
+00:17:09,270 --> 00:17:13,069
+
+
+304
+00:17:13,069 --> 00:17:16,089
+Similarly, NP is going to
+be contained within NPSPACE
+
+305
+00:17:16,089 --> 00:17:17,230
+for the very same reason.
+
+306
+00:17:17,230 --> 00:17:22,700
+
+
+307
+00:17:22,700 --> 00:17:28,089
+Is this understandable?
+
+308
+00:17:28,089 --> 00:17:31,180
+This is a good place or
+a moment to add one more
+
+309
+00:17:31,180 --> 00:17:34,450
+line to tell you about.
+
+310
+00:17:34,450 --> 00:17:39,410
+But leading into the next slide,
+we're-- so if you understand
+
+311
+00:17:39,410 --> 00:17:45,731
+the definitions of what
+we've done so far, all of--
+
+312
+00:17:45,731 --> 00:17:48,290
+this is a fairly
+straightforward theorem,
+
+313
+00:17:48,290 --> 00:17:51,670
+and the corollary is immediate.
+
+314
+00:17:51,670 --> 00:17:55,590
+So anything that you
+can do in n squared time
+
+315
+00:17:55,590 --> 00:17:56,980
+you can do in n
+squared in space.
+
+316
+00:17:56,980 --> 00:17:59,370
+And so anything you can
+do in polynomial time
+
+317
+00:17:59,370 --> 00:18:02,110
+you can also do in
+polynomial space.
+
+318
+00:18:02,110 --> 00:18:04,930
+Yeah, c-- somebody's
+asking me, what is the c?
+
+319
+00:18:04,930 --> 00:18:10,628
+c is essentially going to be
+the size of the tape alphabet
+
+320
+00:18:10,628 --> 00:18:12,670
+because that's going to
+govern how many different
+
+321
+00:18:12,670 --> 00:18:13,670
+configurations you have.
+
+322
+00:18:13,670 --> 00:18:19,810
+There's a slight extra
+factor for the tape--
+
+323
+00:18:19,810 --> 00:18:23,740
+the head location
+and also the state.
+
+324
+00:18:23,740 --> 00:18:28,520
+But the main thing is going to
+be the number of tape symbols
+
+325
+00:18:28,520 --> 00:18:29,810
+and the length of the tape.
+
+326
+00:18:29,810 --> 00:18:32,360
+
+
+327
+00:18:32,360 --> 00:18:34,460
+But what's going to
+come next is we're
+
+328
+00:18:34,460 --> 00:18:38,960
+going to prove something more
+powerful than this corollary
+
+329
+00:18:38,960 --> 00:18:41,930
+that P is contained in
+PSPACE, because not only is P
+
+330
+00:18:41,930 --> 00:18:45,187
+contained in PSPACE, but NP
+is also contained in PSPACE.
+
+331
+00:18:45,187 --> 00:18:47,270
+And for that, we're going
+to have to do more work.
+
+332
+00:18:47,270 --> 00:18:54,730
+
+
+333
+00:18:54,730 --> 00:18:57,060
+So somebody's asking me
+about the number of states.
+
+334
+00:18:57,060 --> 00:19:00,360
+The number of states
+is going to be--
+
+335
+00:19:00,360 --> 00:19:04,740
+is fixed depending
+on the machine only.
+
+336
+00:19:04,740 --> 00:19:10,920
+So it doesn't depend upon n.
+
+337
+00:19:10,920 --> 00:19:17,430
+So it could at most affect
+the number of configurations
+
+338
+00:19:17,430 --> 00:19:19,050
+by a constant factor.
+
+339
+00:19:19,050 --> 00:19:20,550
+And those constant
+factors are going
+
+340
+00:19:20,550 --> 00:19:25,750
+to be absorbed within the
+definitions of these complexity
+
+341
+00:19:25,750 --> 00:19:34,085
+classes because that's how
+we define them to be ignoring
+
+342
+00:19:34,085 --> 00:19:34,960
+the constant factors.
+
+343
+00:19:34,960 --> 00:19:40,930
+
+
+344
+00:19:40,930 --> 00:19:43,450
+Why don't we just take a--
+
+345
+00:19:43,450 --> 00:19:46,150
+this may be a good place
+to pause for a second
+
+346
+00:19:46,150 --> 00:19:53,090
+and see if there's any
+questions, because I
+
+347
+00:19:53,090 --> 00:19:56,030
+think for some of you, this
+may be straightforward.
+
+348
+00:19:56,030 --> 00:19:59,630
+But I think it's less
+common to be measuring--
+
+349
+00:19:59,630 --> 00:20:04,740
+thinking about the amount of
+memory as a complexity measure.
+
+350
+00:20:04,740 --> 00:20:06,560
+So this is perhaps a
+little less familiar.
+
+351
+00:20:06,560 --> 00:20:10,610
+Some of you have seen measuring
+time in other classes,
+
+352
+00:20:10,610 --> 00:20:13,280
+but measuring the
+amount of space
+
+353
+00:20:13,280 --> 00:20:16,220
+that the algorithm uses probably
+is a little less familiar.
+
+354
+00:20:16,220 --> 00:20:19,550
+And maybe it's worth spending
+a moment or two answering
+
+355
+00:20:19,550 --> 00:20:20,480
+questions about that.
+
+356
+00:20:20,480 --> 00:20:28,310
+
+
+357
+00:20:28,310 --> 00:20:30,810
+So I'm not sure I understand
+the question that just came in,
+
+358
+00:20:30,810 --> 00:20:32,800
+but I'll read it out there.
+
+359
+00:20:32,800 --> 00:20:35,310
+Is it possible that a Turing
+machine can loop forever?
+
+360
+00:20:35,310 --> 00:20:36,270
+Absolutely.
+
+361
+00:20:36,270 --> 00:20:38,280
+But a Turing machine
+that loops forever
+
+362
+00:20:38,280 --> 00:20:41,910
+does not count as one that
+runs within the space bound.
+
+363
+00:20:41,910 --> 00:20:44,400
+To run within the space
+bound, the machine
+
+364
+00:20:44,400 --> 00:20:45,630
+must halt on every input.
+
+365
+00:20:45,630 --> 00:20:46,620
+It has to be a decider.
+
+366
+00:20:46,620 --> 00:20:49,080
+We're only considering
+deciders here.
+
+367
+00:20:49,080 --> 00:20:51,330
+So is it possible a Turing
+machine could loop forever?
+
+368
+00:20:51,330 --> 00:20:51,900
+Yes.
+
+369
+00:20:51,900 --> 00:20:53,483
+Isn't the Turing
+machine we're talking
+
+370
+00:20:53,483 --> 00:20:55,725
+about a member of space,
+and thus a decider?
+
+371
+00:20:55,725 --> 00:20:59,860
+
+
+372
+00:20:59,860 --> 00:21:01,960
+Not totally sure I
+understand the question.
+
+373
+00:21:01,960 --> 00:21:11,710
+But if a Turing machine is
+not halting on all inputs,
+
+374
+00:21:11,710 --> 00:21:12,820
+it's not a decider.
+
+375
+00:21:12,820 --> 00:21:14,724
+That's our definition.
+
+376
+00:21:14,724 --> 00:21:18,182
+
+
+377
+00:21:18,182 --> 00:21:18,788
+Are we good?
+
+378
+00:21:18,788 --> 00:21:20,580
+We're not getting very
+many questions here.
+
+379
+00:21:20,580 --> 00:21:22,310
+So I'm assuming
+you're all with me
+
+380
+00:21:22,310 --> 00:21:28,040
+or so lost you don't even know
+what to ask, which is not good.
+
+381
+00:21:28,040 --> 00:21:29,450
+So be bold.
+
+382
+00:21:29,450 --> 00:21:32,420
+If you're confused, throw
+a question out there,
+
+383
+00:21:32,420 --> 00:21:34,970
+because I don't want to
+race through this lecture,
+
+384
+00:21:34,970 --> 00:21:38,810
+since it's maybe a little
+less familiar to some of you.
+
+385
+00:21:38,810 --> 00:21:41,360
+So let's move on.
+
+386
+00:21:41,360 --> 00:21:45,980
+As promised, I'm going to show
+you now that NP, not only P,
+
+387
+00:21:45,980 --> 00:21:50,270
+as happens immediately,
+but NP is contained
+
+388
+00:21:50,270 --> 00:21:51,950
+as a subset of a PSPACE.
+
+389
+00:21:51,950 --> 00:21:54,540
+
+
+390
+00:21:54,540 --> 00:21:56,760
+So that is--
+
+391
+00:21:56,760 --> 00:21:58,200
+I did get a question.
+
+392
+00:21:58,200 --> 00:22:01,020
+I moved on before I
+answered this question.
+
+393
+00:22:01,020 --> 00:22:03,030
+Can I explain part two
+of the proof again?
+
+394
+00:22:03,030 --> 00:22:03,900
+Part two?
+
+395
+00:22:03,900 --> 00:22:05,010
+OK, let's just do it.
+
+396
+00:22:05,010 --> 00:22:08,410
+
+
+397
+00:22:08,410 --> 00:22:10,840
+If something runs in a
+certain amount of space,
+
+398
+00:22:10,840 --> 00:22:13,630
+you have to just think about how
+many different configurations
+
+399
+00:22:13,630 --> 00:22:16,030
+the machine can have within
+that amount of space.
+
+400
+00:22:16,030 --> 00:22:21,010
+Remember the configurations that
+we defined way back at LBAs?
+
+401
+00:22:21,010 --> 00:22:22,930
+So the number of
+configurations of the machine
+
+402
+00:22:22,930 --> 00:22:27,070
+can have depends on how
+much space it's allocated.
+
+403
+00:22:27,070 --> 00:22:30,430
+Like the LBAs-- they had a
+fixed number of configurations,
+
+404
+00:22:30,430 --> 00:22:33,610
+and we gave a
+calculation for that,
+
+405
+00:22:33,610 --> 00:22:35,650
+which is basically
+an exponential
+
+406
+00:22:35,650 --> 00:22:36,850
+in the amount of space.
+
+407
+00:22:36,850 --> 00:22:39,830
+That's how many configurations
+the machine can have.
+
+408
+00:22:39,830 --> 00:22:44,860
+So if the machine is not
+looping, if it's a decider,
+
+409
+00:22:44,860 --> 00:22:46,810
+it can never repeat
+a configuration.
+
+410
+00:22:46,810 --> 00:22:49,820
+And that's going to tell us how
+long the machine can possibly
+
+411
+00:22:49,820 --> 00:22:50,320
+run for.
+
+412
+00:22:50,320 --> 00:22:54,264
+
+
+413
+00:22:54,264 --> 00:22:55,860
+It's important to understand.
+
+414
+00:22:55,860 --> 00:22:57,480
+I'm not sure if
+I knew how to say
+
+415
+00:22:57,480 --> 00:23:02,640
+that in any way that different
+from what I said before.
+
+416
+00:23:02,640 --> 00:23:07,420
+OK, getting back now to proving
+that NP is a subset of PSPACE.
+
+417
+00:23:07,420 --> 00:23:09,960
+So now we're going to have
+to do something that's
+
+418
+00:23:09,960 --> 00:23:13,740
+in a way different from what
+we did on the previous slide,
+
+419
+00:23:13,740 --> 00:23:17,970
+because now it's not
+going to be enough to work
+
+420
+00:23:17,970 --> 00:23:19,320
+with the same machine.
+
+421
+00:23:19,320 --> 00:23:21,360
+Before when we were
+converting, we're
+
+422
+00:23:21,360 --> 00:23:24,270
+showing that a certain
+amount of time, time class,
+
+423
+00:23:24,270 --> 00:23:25,890
+is contained within
+a space class
+
+424
+00:23:25,890 --> 00:23:27,750
+by virtue of the
+very same machine--
+
+425
+00:23:27,750 --> 00:23:30,330
+by just showing
+that if it's running
+
+426
+00:23:30,330 --> 00:23:32,010
+within a certain
+amount of time, then it
+
+427
+00:23:32,010 --> 00:23:37,110
+has to be running within
+that same amount of space.
+
+428
+00:23:37,110 --> 00:23:38,982
+Or in terms of the
+space, it was in the--
+
+429
+00:23:38,982 --> 00:23:40,440
+given a certain
+amount of space, it
+
+430
+00:23:40,440 --> 00:23:42,898
+has to be running that same
+machine within a certain amount
+
+431
+00:23:42,898 --> 00:23:45,230
+of time.
+
+432
+00:23:45,230 --> 00:23:47,750
+Here we're going to--
+mixing non-determinism
+
+433
+00:23:47,750 --> 00:23:48,570
+and determinism.
+
+434
+00:23:48,570 --> 00:23:52,160
+So we're going to have to take
+a machine that's an NP type
+
+435
+00:23:52,160 --> 00:23:55,400
+machine, a nondeterministic
+polynomial time machine,
+
+436
+00:23:55,400 --> 00:23:57,860
+and convert it into a
+deterministic machine that
+
+437
+00:23:57,860 --> 00:24:00,700
+doesn't use a
+whole lot of space.
+
+438
+00:24:00,700 --> 00:24:06,190
+So there's a difference in
+the character of this theorem
+
+439
+00:24:06,190 --> 00:24:10,370
+because we have to
+introduce a new machine.
+
+440
+00:24:10,370 --> 00:24:14,865
+And the way we're going
+to prove that, I'm
+
+441
+00:24:14,865 --> 00:24:16,740
+going to take advantage
+of some of the things
+
+442
+00:24:16,740 --> 00:24:20,370
+we've already shown
+to prove this.
+
+443
+00:24:20,370 --> 00:24:23,130
+One could also prove it a
+little bit more directly.
+
+444
+00:24:23,130 --> 00:24:26,650
+And maybe it's worth making
+sure you understand both proofs.
+
+445
+00:24:26,650 --> 00:24:30,180
+So the first thing
+I'm going to observe
+
+446
+00:24:30,180 --> 00:24:35,070
+is that SAT, our
+NP-complete language,
+
+447
+00:24:35,070 --> 00:24:39,210
+the satisfiability language,
+itself is a member of PSPACE.
+
+448
+00:24:39,210 --> 00:24:42,470
+
+
+449
+00:24:42,470 --> 00:24:48,650
+And the reason for that is
+when you're given a formula,
+
+450
+00:24:48,650 --> 00:24:56,170
+and now you want to test if
+that formula is satisfiable,
+
+451
+00:24:56,170 --> 00:24:59,710
+one way to do it, the
+most obvious way to do it,
+
+452
+00:24:59,710 --> 00:25:06,280
+is try all assignments one
+by one and see if any of them
+
+453
+00:25:06,280 --> 00:25:07,375
+satisfy the formula.
+
+454
+00:25:07,375 --> 00:25:09,880
+
+
+455
+00:25:09,880 --> 00:25:12,100
+Now that's going to
+take a lot of time.
+
+456
+00:25:12,100 --> 00:25:14,770
+But how much space does it use?
+
+457
+00:25:14,770 --> 00:25:18,910
+I have in mind reusing
+the space every time
+
+458
+00:25:18,910 --> 00:25:21,490
+we try the next assignment.
+
+459
+00:25:21,490 --> 00:25:24,070
+Think of going through all
+of the assignments the way
+
+460
+00:25:24,070 --> 00:25:26,230
+an odometer would work--
+
+461
+00:25:26,230 --> 00:25:29,050
+just trying every
+possible assignment,
+
+462
+00:25:29,050 --> 00:25:30,880
+but reusing the
+space where you're
+
+463
+00:25:30,880 --> 00:25:35,220
+going to write that
+assignment down,
+
+464
+00:25:35,220 --> 00:25:41,040
+incrementing it like a number
+written in binary, if you wish.
+
+465
+00:25:41,040 --> 00:25:43,290
+Going through all the possible
+assignments, every time
+
+466
+00:25:43,290 --> 00:25:46,380
+you get in the next assignment,
+you plug it into the formula
+
+467
+00:25:46,380 --> 00:25:48,080
+and see if the
+formula's satisfied.
+
+468
+00:25:48,080 --> 00:25:49,830
+If it is, then you can
+accept immediately.
+
+469
+00:25:49,830 --> 00:25:51,990
+If not, you go on to
+the next assignment.
+
+470
+00:25:51,990 --> 00:25:54,450
+And only when you've gone
+through all the assignments
+
+471
+00:25:54,450 --> 00:25:58,270
+in that way, and none of them
+have satisfied the formula,
+
+472
+00:25:58,270 --> 00:25:59,200
+then you can reject.
+
+473
+00:25:59,200 --> 00:26:01,218
+So how much space does that use?
+
+474
+00:26:01,218 --> 00:26:02,760
+That doesn't use a
+whole lot of space
+
+475
+00:26:02,760 --> 00:26:06,780
+because you're reusing
+the space to write down
+
+476
+00:26:06,780 --> 00:26:10,470
+one assignment after the next.
+
+477
+00:26:10,470 --> 00:26:13,380
+It's only going to be using
+an amount of space which
+
+478
+00:26:13,380 --> 00:26:15,930
+is big enough to hold an
+assignment, which is basically
+
+479
+00:26:15,930 --> 00:26:18,570
+linear, because it's the size
+of the number of variables
+
+480
+00:26:18,570 --> 00:26:19,450
+of the formula.
+
+481
+00:26:19,450 --> 00:26:24,150
+So that's going to be a linear
+amount of space to solve
+
+482
+00:26:24,150 --> 00:26:25,750
+the satisfiability problem.
+
+483
+00:26:25,750 --> 00:26:27,240
+And so the
+satisfiability problem
+
+484
+00:26:27,240 --> 00:26:31,680
+is certainly in PSPACE--
+
+485
+00:26:31,680 --> 00:26:34,310
+step one.
+
+486
+00:26:34,310 --> 00:26:38,230
+Step two is we're going
+to take advantage of what
+
+487
+00:26:38,230 --> 00:26:40,870
+we know about reducibility.
+
+488
+00:26:40,870 --> 00:26:45,610
+So if A is polynomial
+time reducible to B,
+
+489
+00:26:45,610 --> 00:26:47,930
+we've already commented--
+we didn't say this exactly
+
+490
+00:26:47,930 --> 00:26:48,430
+in this way.
+
+491
+00:26:48,430 --> 00:26:51,670
+But it's still going to
+follow that anything you
+
+492
+00:26:51,670 --> 00:26:53,380
+can do in a certain
+amount of time,
+
+493
+00:26:53,380 --> 00:26:55,420
+you can also do in
+that amount of space,
+
+494
+00:26:55,420 --> 00:26:59,275
+because it's the
+very same machine--
+
+495
+00:26:59,275 --> 00:27:01,610
+can't use any more space
+than the amount of time
+
+496
+00:27:01,610 --> 00:27:04,530
+it was allocated.
+
+497
+00:27:04,530 --> 00:27:07,410
+So if A is polynomial
+time reducible to B,
+
+498
+00:27:07,410 --> 00:27:10,230
+it's also going to be
+reducible in polynomial space.
+
+499
+00:27:10,230 --> 00:27:16,030
+A polynomial space machine
+could do the reduction.
+
+500
+00:27:16,030 --> 00:27:19,860
+So that means if A is
+polynomial time reducible to B,
+
+501
+00:27:19,860 --> 00:27:21,750
+and B is in
+polynomial space, then
+
+502
+00:27:21,750 --> 00:27:25,680
+A is also in polynomial space.
+
+503
+00:27:25,680 --> 00:27:29,760
+But we know, because
+satisfiability is NP-complete,
+
+504
+00:27:29,760 --> 00:27:34,070
+that every language of
+NP is reducible to SAT.
+
+505
+00:27:34,070 --> 00:27:37,200
+So put SAT in place
+of B. Every NP
+
+506
+00:27:37,200 --> 00:27:40,500
+language is polynomial
+time-reducible to SAT.
+
+507
+00:27:40,500 --> 00:27:43,380
+And we now know that
+SAT is in PSPACE.
+
+508
+00:27:43,380 --> 00:27:46,140
+So therefore, every
+language in NP
+
+509
+00:27:46,140 --> 00:27:48,480
+is in PSPACE because
+they're all polynomial time
+
+510
+00:27:48,480 --> 00:27:49,350
+reducible to SAT.
+
+511
+00:27:49,350 --> 00:27:52,640
+
+
+512
+00:27:52,640 --> 00:27:55,850
+So just by using some
+of the technology
+
+513
+00:27:55,850 --> 00:27:59,600
+we've developed, namely
+the notion of completeness
+
+514
+00:27:59,600 --> 00:28:04,160
+shows some of its power, that if
+you want to conclude something
+
+515
+00:28:04,160 --> 00:28:08,030
+about an entire class, an
+entire complexity class,
+
+516
+00:28:08,030 --> 00:28:10,580
+if you have a complete problem
+for that complexity class,
+
+517
+00:28:10,580 --> 00:28:13,730
+often it's enough just to work
+with the complete problem.
+
+518
+00:28:13,730 --> 00:28:16,940
+And then everything else by
+virtue of the reducibility,
+
+519
+00:28:16,940 --> 00:28:19,700
+is going to inherit
+the same property.
+
+520
+00:28:19,700 --> 00:28:21,980
+Doesn't work in all cases,
+but in many of the cases,
+
+521
+00:28:21,980 --> 00:28:26,060
+as long as the reducibility
+can be computed
+
+522
+00:28:26,060 --> 00:28:31,950
+by the type of procedure
+you're working with,
+
+523
+00:28:31,950 --> 00:28:35,340
+then you can-- then it follows.
+
+524
+00:28:35,340 --> 00:28:37,200
+You could also prove
+this more directly.
+
+525
+00:28:37,200 --> 00:28:38,910
+I think it's in some
+ways a little clumsy
+
+526
+00:28:38,910 --> 00:28:41,970
+or a little bit less elegant.
+
+527
+00:28:41,970 --> 00:28:46,740
+But you can say, well,
+let me just take my--
+
+528
+00:28:46,740 --> 00:28:48,840
+take a language that's in NP.
+
+529
+00:28:48,840 --> 00:28:52,500
+It has a nondeterministic
+polynomial time algorithm.
+
+530
+00:28:52,500 --> 00:28:56,940
+And then give a deterministic
+polynomial space algorithm--
+
+531
+00:28:56,940 --> 00:29:00,750
+simulates that NP algorithm
+just by going through all
+
+532
+00:29:00,750 --> 00:29:02,880
+the different branches,
+but making sure
+
+533
+00:29:02,880 --> 00:29:05,100
+that going through all
+those different branches,
+
+534
+00:29:05,100 --> 00:29:07,753
+you're reusing the space and
+not using new space every time
+
+535
+00:29:07,753 --> 00:29:09,420
+you're going through
+a different branch.
+
+536
+00:29:09,420 --> 00:29:12,240
+And you can arrange things
+if you're just a little bit
+
+537
+00:29:12,240 --> 00:29:13,710
+careful to do it that way.
+
+538
+00:29:13,710 --> 00:29:15,870
+So you could give
+a direct simulation
+
+539
+00:29:15,870 --> 00:29:19,810
+in polynomial space of
+any NP Turing machine.
+
+540
+00:29:19,810 --> 00:29:22,040
+So I mean, that's also
+completely satisfactory.
+
+541
+00:29:22,040 --> 00:29:23,790
+But I think this is a
+little more elegant.
+
+542
+00:29:23,790 --> 00:29:26,960
+
+
+543
+00:29:26,960 --> 00:29:29,630
+This furthermore
+is going to allow
+
+544
+00:29:29,630 --> 00:29:35,700
+us to conclude some additional
+languages are in PSPACE.
+
+545
+00:29:35,700 --> 00:29:38,820
+Let's define a class we have not
+yet seen, though maybe you've
+
+546
+00:29:38,820 --> 00:29:39,690
+seen this--
+
+547
+00:29:39,690 --> 00:29:45,810
+I think we've talked about
+this notion of co before.
+
+548
+00:29:45,810 --> 00:29:50,110
+I think we talked about
+co-Turing-recognizable.
+
+549
+00:29:50,110 --> 00:29:55,110
+
+
+550
+00:29:55,110 --> 00:29:57,930
+Those are the class of
+languages whose complements
+
+551
+00:29:57,930 --> 00:30:01,290
+are Turing-recognizable,
+and the same for co and P.
+
+552
+00:30:01,290 --> 00:30:04,890
+This is the class of languages
+whose complements are in NP.
+
+553
+00:30:04,890 --> 00:30:08,280
+
+
+554
+00:30:08,280 --> 00:30:10,920
+If you take the complement of
+every language that's in NP,
+
+555
+00:30:10,920 --> 00:30:12,420
+and now you got
+all the languages
+
+556
+00:30:12,420 --> 00:30:14,580
+that are in this class coNP.
+
+557
+00:30:14,580 --> 00:30:16,065
+It's complement of NP.
+
+558
+00:30:16,065 --> 00:30:18,990
+
+
+559
+00:30:18,990 --> 00:30:22,450
+So for example, the complement
+of the HAMPATH problem.
+
+560
+00:30:22,450 --> 00:30:27,600
+So all the graphs which don't
+have Hamiltonian paths from
+
+561
+00:30:27,600 --> 00:30:33,630
+SAT, so the
+non-Hamiltonian graph--
+
+562
+00:30:33,630 --> 00:30:36,300
+the non-Hamiltonian
+path problem--
+
+563
+00:30:36,300 --> 00:30:39,450
+that's a coNP problem.
+
+564
+00:30:39,450 --> 00:30:41,190
+Or here's a language
+we haven't--
+
+565
+00:30:41,190 --> 00:30:45,480
+I'm not going to define as
+in terms of its complement--
+
+566
+00:30:45,480 --> 00:30:46,920
+the tautology problem.
+
+567
+00:30:46,920 --> 00:30:52,920
+
+
+568
+00:30:52,920 --> 00:30:55,920
+These are the formulas
+where all assignments
+
+569
+00:30:55,920 --> 00:30:57,450
+satisfy the formula.
+
+570
+00:30:57,450 --> 00:31:01,750
+All assignments make
+the formula true.
+
+571
+00:31:01,750 --> 00:31:08,260
+So a tautology is a
+statement that's always true,
+
+572
+00:31:08,260 --> 00:31:09,940
+no matter how you
+plug in the variables.
+
+573
+00:31:09,940 --> 00:31:12,510
+
+
+574
+00:31:12,510 --> 00:31:17,930
+So the tautology
+language is in coNP
+
+575
+00:31:17,930 --> 00:31:20,990
+because its complement, which
+is the non-tautologies-- those
+
+576
+00:31:20,990 --> 00:31:25,820
+are the formulas for which
+there's some assignment which
+
+577
+00:31:25,820 --> 00:31:26,960
+makes it false.
+
+578
+00:31:26,960 --> 00:31:29,270
+So that's going to be
+clearly an NP language.
+
+579
+00:31:29,270 --> 00:31:32,720
+So tautology is a coNP language.
+
+580
+00:31:32,720 --> 00:31:37,810
+
+
+581
+00:31:37,810 --> 00:31:40,450
+Now one thing that
+we get immediately
+
+582
+00:31:40,450 --> 00:31:42,640
+from the theorem
+as a corollary--
+
+583
+00:31:42,640 --> 00:31:44,350
+really should write
+this as a corollary--
+
+584
+00:31:44,350 --> 00:31:51,100
+is that coNP is also a subset of
+PSPACE And the reason for that
+
+585
+00:31:51,100 --> 00:31:51,730
+is--
+
+586
+00:31:51,730 --> 00:31:54,160
+and this is something that--
+
+587
+00:31:54,160 --> 00:31:58,150
+it's, again, easy,
+but make sure you
+
+588
+00:31:58,150 --> 00:32:02,110
+understand it-- is
+that PSPACE itself
+
+589
+00:32:02,110 --> 00:32:07,310
+is closed under complement
+because it is defined in terms
+
+590
+00:32:07,310 --> 00:32:08,990
+of deterministic machines.
+
+591
+00:32:08,990 --> 00:32:12,910
+And deterministic machines--
+you can always flip the answer
+
+592
+00:32:12,910 --> 00:32:20,260
+and get a machine of the
+same type which will decide
+
+593
+00:32:20,260 --> 00:32:23,420
+the complementary language.
+
+594
+00:32:23,420 --> 00:32:25,930
+So for deterministic machines--
+
+595
+00:32:25,930 --> 00:32:28,990
+deterministic deciders,
+I should say--
+
+596
+00:32:28,990 --> 00:32:32,500
+you can always flip the answer.
+
+597
+00:32:32,500 --> 00:32:39,020
+Now, so here, we have
+anything that's in PSPACE.
+
+598
+00:32:39,020 --> 00:32:42,380
+It has a deterministic
+polynomial time--
+
+599
+00:32:42,380 --> 00:32:44,600
+polynomial space-- machine.
+
+600
+00:32:44,600 --> 00:32:46,280
+And so its
+complementary language
+
+601
+00:32:46,280 --> 00:32:47,540
+is also going to be in PSPACE.
+
+602
+00:32:47,540 --> 00:32:51,000
+So PSPACE and
+coPSPACE are equal.
+
+603
+00:32:51,000 --> 00:32:56,530
+And so that's why coNP is
+going to be in PSPACE--
+
+604
+00:32:56,530 --> 00:32:59,820
+going to be a subset of PSPACE.
+
+605
+00:32:59,820 --> 00:33:03,430
+I hope that's not
+getting mixed up
+
+606
+00:33:03,430 --> 00:33:06,700
+by all of the different
+alphabet soup here.
+
+607
+00:33:06,700 --> 00:33:10,360
+But here is maybe
+a picture maybe
+
+608
+00:33:10,360 --> 00:33:13,690
+that'll be helpful of
+how the world looks
+
+609
+00:33:13,690 --> 00:33:19,930
+for the time and space
+complexity classes so far.
+
+610
+00:33:19,930 --> 00:33:23,830
+So we have P is a subset of NP.
+
+611
+00:33:23,830 --> 00:33:29,700
+It's also a subset of coNP,
+again, for the same reason
+
+612
+00:33:29,700 --> 00:33:31,740
+that P and coP are equal.
+
+613
+00:33:31,740 --> 00:33:38,970
+We never even really talk about
+coP because it's the same as P.
+
+614
+00:33:38,970 --> 00:33:40,740
+But NP and coNP--
+
+615
+00:33:40,740 --> 00:33:42,240
+those are two classes
+where we don't
+
+616
+00:33:42,240 --> 00:33:49,230
+know whether they're equal or
+not, because an NP machine--
+
+617
+00:33:49,230 --> 00:33:54,120
+you can't necessarily complement
+the behavior of an NP machine
+
+618
+00:33:54,120 --> 00:33:56,160
+and end up with an NP machine.
+
+619
+00:33:56,160 --> 00:33:58,470
+So a question here--
+how do we know
+
+620
+00:33:58,470 --> 00:34:01,680
+that coNP is a complete
+class of problems?
+
+621
+00:34:01,680 --> 00:34:04,200
+I didn't say that there's
+anything about completeness.
+
+622
+00:34:04,200 --> 00:34:06,900
+And coNP is just a
+collection of languages.
+
+623
+00:34:06,900 --> 00:34:08,590
+I'm not saying it's any--
+
+624
+00:34:08,590 --> 00:34:10,750
+any particular feature about it.
+
+625
+00:34:10,750 --> 00:34:12,989
+In fact, it does have
+a complete problem,
+
+626
+00:34:12,989 --> 00:34:16,199
+just like NP has a
+complete problem.
+
+627
+00:34:16,199 --> 00:34:18,480
+The complements--
+and I'm not going
+
+628
+00:34:18,480 --> 00:34:21,480
+to prove this right here, though
+it's pretty straightforward.
+
+629
+00:34:21,480 --> 00:34:23,639
+Complements of all the
+NP-complete languages
+
+630
+00:34:23,639 --> 00:34:25,710
+are going to be
+coNP-complete languages.
+
+631
+00:34:25,710 --> 00:34:36,471
+
+
+632
+00:34:36,471 --> 00:34:37,929
+I will answer some
+of the questions
+
+633
+00:34:37,929 --> 00:34:42,190
+about possible alternate worlds.
+
+634
+00:34:42,190 --> 00:34:44,350
+This is how we believe
+the world looks like,
+
+635
+00:34:44,350 --> 00:34:47,500
+with each one of these regions
+being separated from one
+
+636
+00:34:47,500 --> 00:34:50,920
+another, including this little
+corner of the world here,
+
+637
+00:34:50,920 --> 00:34:55,053
+NP, and intersect
+coNP, which is not--
+
+638
+00:34:55,053 --> 00:34:57,220
+there might be languages
+in here which are not in P.
+
+639
+00:34:57,220 --> 00:34:59,380
+And we actually believe
+there are such languages.
+
+640
+00:34:59,380 --> 00:35:02,560
+But again, all of
+this is conjectural.
+
+641
+00:35:02,560 --> 00:35:06,070
+And even whether P and PSPACE
+are the same or different
+
+642
+00:35:06,070 --> 00:35:08,217
+is an open question.
+
+643
+00:35:08,217 --> 00:35:09,800
+We don't even know
+the answer to that,
+
+644
+00:35:09,800 --> 00:35:12,370
+which is perhaps even
+more shocking that we
+
+645
+00:35:12,370 --> 00:35:15,060
+don't know how to solve P and--
+
+646
+00:35:15,060 --> 00:35:17,140
+prove P different
+from NP, that we
+
+647
+00:35:17,140 --> 00:35:19,480
+don't know how to prove P
+different from PSPACE, which
+
+648
+00:35:19,480 --> 00:35:21,700
+seems to be a much bigger class.
+
+649
+00:35:21,700 --> 00:35:23,200
+It would be incredible
+that anything
+
+650
+00:35:23,200 --> 00:35:26,260
+you can do with a
+polynomial amount of space
+
+651
+00:35:26,260 --> 00:35:29,020
+you can also do with a
+polynomial amount of time.
+
+652
+00:35:29,020 --> 00:35:31,900
+But don't know
+how to prove that.
+
+653
+00:35:31,900 --> 00:35:32,680
+They're different.
+
+654
+00:35:32,680 --> 00:35:35,770
+And in fact, so this is
+how the world could look.
+
+655
+00:35:35,770 --> 00:35:39,150
+
+
+656
+00:35:39,150 --> 00:35:40,540
+Everything could collapse down.
+
+657
+00:35:40,540 --> 00:35:42,270
+P could equal PSPACE.
+
+658
+00:35:42,270 --> 00:35:46,095
+And then all of these
+classes would be the same.
+
+659
+00:35:46,095 --> 00:35:47,220
+And I should also mention--
+
+660
+00:35:47,220 --> 00:35:49,080
+I don't have this
+as another diagram
+
+661
+00:35:49,080 --> 00:35:52,530
+here, but just to answer--
+
+662
+00:35:52,530 --> 00:35:53,730
+there's other possibilities.
+
+663
+00:35:53,730 --> 00:36:00,623
+For example, P could equal NP
+without being equal to PSPACE.
+
+664
+00:36:00,623 --> 00:36:02,790
+And then you'd have a
+different-looking Venn diagram
+
+665
+00:36:02,790 --> 00:36:04,920
+here, where there'd
+be just two classes.
+
+666
+00:36:04,920 --> 00:36:08,010
+P, NP and coNP would
+all be the same.
+
+667
+00:36:08,010 --> 00:36:09,360
+PSPACE would be different.
+
+668
+00:36:09,360 --> 00:36:11,168
+That's possible.
+
+669
+00:36:11,168 --> 00:36:12,210
+At least we have no idea.
+
+670
+00:36:12,210 --> 00:36:14,820
+
+
+671
+00:36:14,820 --> 00:36:20,340
+A lot of these things can
+collapse in various ways.
+
+672
+00:36:20,340 --> 00:36:22,980
+And you just have
+to make sure that--
+
+673
+00:36:22,980 --> 00:36:26,040
+there are some collapses
+that obviously could not
+
+674
+00:36:26,040 --> 00:36:27,630
+occur, like P--
+
+675
+00:36:27,630 --> 00:36:31,770
+if P equals NP, it's
+also going to equal coNP.
+
+676
+00:36:31,770 --> 00:36:32,730
+So you can't get--
+
+677
+00:36:32,730 --> 00:36:34,960
+there are obviously
+some crazy collapses
+
+678
+00:36:34,960 --> 00:36:36,990
+which could not happen--
+
+679
+00:36:36,990 --> 00:36:39,300
+that P collapsing-- P
+and NP being the same,
+
+680
+00:36:39,300 --> 00:36:40,410
+but different from coNP.
+
+681
+00:36:40,410 --> 00:36:41,700
+That can't happen.
+
+682
+00:36:41,700 --> 00:36:49,070
+But avoiding some obvious
+contradictory situations,
+
+683
+00:36:49,070 --> 00:36:51,420
+everything else is possible.
+
+684
+00:36:51,420 --> 00:36:53,570
+So somebody said--
+so here's a question.
+
+685
+00:36:53,570 --> 00:36:55,310
+Let me just answer
+a few of these.
+
+686
+00:36:55,310 --> 00:36:57,890
+Did we use the
+completeness of coNP
+
+687
+00:36:57,890 --> 00:37:02,960
+to show that coNP is
+a subset of coPSPACE?
+
+688
+00:37:02,960 --> 00:37:06,540
+No, we didn't do it that way.
+
+689
+00:37:06,540 --> 00:37:08,780
+We showed that coNP--
+
+690
+00:37:08,780 --> 00:37:15,573
+
+
+691
+00:37:15,573 --> 00:37:16,240
+well, let's see.
+
+692
+00:37:16,240 --> 00:37:16,810
+Did we?
+
+693
+00:37:16,810 --> 00:37:17,650
+Is that fair?
+
+694
+00:37:17,650 --> 00:37:21,540
+
+
+695
+00:37:21,540 --> 00:37:24,000
+Well, I suppose.
+
+696
+00:37:24,000 --> 00:37:27,000
+NP of subset of
+PSPACE immediately
+
+697
+00:37:27,000 --> 00:37:29,370
+implies, because you're
+complementing both sides,
+
+698
+00:37:29,370 --> 00:37:33,090
+that coNP is a
+subset of coPSPACE.
+
+699
+00:37:33,090 --> 00:37:36,090
+So you don't have to deal
+with the complete problems
+
+700
+00:37:36,090 --> 00:37:37,410
+on the other side.
+
+701
+00:37:37,410 --> 00:37:39,870
+That's too complicated
+to get into here.
+
+702
+00:37:39,870 --> 00:37:44,010
+You don't need to talk about
+coNP-complete problems.
+
+703
+00:37:44,010 --> 00:37:46,680
+Though, again, those
+are very simple to get
+
+704
+00:37:46,680 --> 00:37:49,740
+from NP-complete problems.
+
+705
+00:37:49,740 --> 00:37:53,100
+Let's see what else is here.
+
+706
+00:37:53,100 --> 00:37:57,340
+Are there NP-complete
+problems that are in coNP?
+
+707
+00:37:57,340 --> 00:38:00,880
+So the answer to that is, no,
+not as far as-- well, I mean,
+
+708
+00:38:00,880 --> 00:38:04,900
+there would be-- if there was
+an NP-complete problem in coNP,
+
+709
+00:38:04,900 --> 00:38:09,330
+then all of NP would be in
+coNP, and they would be equal.
+
+710
+00:38:09,330 --> 00:38:12,565
+So we suspect the NP-complete
+problems are not in coNP,
+
+711
+00:38:12,565 --> 00:38:13,940
+but don't know
+how to prove that.
+
+712
+00:38:13,940 --> 00:38:17,030
+
+
+713
+00:38:17,030 --> 00:38:20,780
+So why is tautology in coNP?
+
+714
+00:38:20,780 --> 00:38:23,420
+So here is-- tautology
+sits in this class, here.
+
+715
+00:38:23,420 --> 00:38:25,610
+The reason is that its
+complementary language
+
+716
+00:38:25,610 --> 00:38:26,360
+is in NP.
+
+717
+00:38:26,360 --> 00:38:30,200
+The complement of
+tautology are the languages
+
+718
+00:38:30,200 --> 00:38:35,750
+where there is some assignment
+which makes the formula false.
+
+719
+00:38:35,750 --> 00:38:39,230
+So with an NP machine, you
+can just guess that assignment
+
+720
+00:38:39,230 --> 00:38:41,960
+and check that it makes
+the formula false.
+
+721
+00:38:41,960 --> 00:38:45,770
+So the complement of
+tautology is an NP language.
+
+722
+00:38:45,770 --> 00:38:47,840
+And so tautology
+is a coNP language.
+
+723
+00:38:47,840 --> 00:38:54,920
+
+
+724
+00:38:54,920 --> 00:38:57,830
+So somebody's asking
+about PSPACE and NPSPACE.
+
+725
+00:38:57,830 --> 00:38:59,550
+And how do those
+relate to one another?
+
+726
+00:38:59,550 --> 00:39:02,570
+So that's looking
+ahead to what we're
+
+727
+00:39:02,570 --> 00:39:05,750
+going to be doing next week,
+but I'll give you a preview.
+
+728
+00:39:05,750 --> 00:39:09,150
+
+
+729
+00:39:09,150 --> 00:39:11,400
+An old, but at the
+time surprising,
+
+730
+00:39:11,400 --> 00:39:17,440
+theorem was that PSPACE and
+NPSPACE actually are equal.
+
+731
+00:39:17,440 --> 00:39:19,950
+So they had this analogy
+where time breaks down.
+
+732
+00:39:19,950 --> 00:39:22,800
+So polynomial space and
+non-deterministic polynomial
+
+733
+00:39:22,800 --> 00:39:26,040
+space do turn out to be equal.
+
+734
+00:39:26,040 --> 00:39:28,260
+The most obvious
+way of proving--
+
+735
+00:39:28,260 --> 00:39:32,460
+of trying to simulate
+an an NPSPACE machine
+
+736
+00:39:32,460 --> 00:39:36,790
+would be give you an exponential
+deterministic space algorithm.
+
+737
+00:39:36,790 --> 00:39:38,130
+So we'll go through that.
+
+738
+00:39:38,130 --> 00:39:41,670
+But there is an
+algorithm which collapses
+
+739
+00:39:41,670 --> 00:39:43,500
+non-deterministic
+polynomial space down
+
+740
+00:39:43,500 --> 00:39:45,990
+to deterministic polynomial
+space, which, again,
+
+741
+00:39:45,990 --> 00:39:47,760
+at the time was
+kind of surprising.
+
+742
+00:39:47,760 --> 00:39:51,960
+
+
+743
+00:39:51,960 --> 00:39:53,100
+Last question I'll take--
+
+744
+00:39:53,100 --> 00:39:55,140
+is there some equivalent
+concept to the idea
+
+745
+00:39:55,140 --> 00:39:57,870
+of a certificate for coNP?
+
+746
+00:39:57,870 --> 00:39:59,910
+Yes, there is a notion
+of a certificate.
+
+747
+00:39:59,910 --> 00:40:02,760
+But now it's going to be a
+certificate that you're not
+
+748
+00:40:02,760 --> 00:40:05,040
+in the language instead
+of a certificate
+
+749
+00:40:05,040 --> 00:40:08,110
+that you're in the
+language, and then, again,
+
+750
+00:40:08,110 --> 00:40:10,630
+work for the very same reason
+that we have certificates
+
+751
+00:40:10,630 --> 00:40:13,930
+for NP languages, where you
+had certificate for membership.
+
+752
+00:40:13,930 --> 00:40:16,900
+For coNP, you have certificate
+for non-membership.
+
+753
+00:40:16,900 --> 00:40:21,070
+There's no other certificate
+for membership in coNP.
+
+754
+00:40:21,070 --> 00:40:21,940
+So let's move on.
+
+755
+00:40:21,940 --> 00:40:25,895
+
+
+756
+00:40:25,895 --> 00:40:27,270
+So now we're going
+to introduce--
+
+757
+00:40:27,270 --> 00:40:29,320
+we're going to look at
+some important examples.
+
+758
+00:40:29,320 --> 00:40:31,580
+These are examples
+that we're going to--
+
+759
+00:40:31,580 --> 00:40:33,330
+I'm going to give you
+two examples, first,
+
+760
+00:40:33,330 --> 00:40:34,860
+one called TQBF.
+
+761
+00:40:34,860 --> 00:40:37,530
+And then we're going to
+have a second example.
+
+762
+00:40:37,530 --> 00:40:40,320
+Both of those we're going to--
+
+763
+00:40:40,320 --> 00:40:43,857
+one of them is going to be an
+example of a problem in PSPACE.
+
+764
+00:40:43,857 --> 00:40:45,690
+Then the other one is
+going to be an example
+
+765
+00:40:45,690 --> 00:40:48,030
+of a problem in NPSPACE.
+
+766
+00:40:48,030 --> 00:40:51,010
+And these are going to be
+important languages for us.
+
+767
+00:40:51,010 --> 00:40:54,150
+So they're not just going to
+serve as examples for today,
+
+768
+00:40:54,150 --> 00:40:59,140
+but they're going to be useful
+languages for us later on.
+
+769
+00:40:59,140 --> 00:41:04,170
+So just keep that in mind
+as we're going through it.
+
+770
+00:41:04,170 --> 00:41:08,870
+So to understand TQBF,
+you have to understand
+
+771
+00:41:08,870 --> 00:41:13,175
+what are called quantified
+Boolean formulas or QBFs.
+
+772
+00:41:13,175 --> 00:41:15,850
+
+
+773
+00:41:15,850 --> 00:41:18,350
+So those are Boolean formulas,
+just like the ones we've been
+
+774
+00:41:18,350 --> 00:41:20,030
+seeing-- we've been
+talking about--
+
+775
+00:41:20,030 --> 00:41:25,460
+with Boolean variables and the
+ands/ors and negated variables.
+
+776
+00:41:25,460 --> 00:41:28,025
+But now you're going
+to add qualifiers,
+
+777
+00:41:28,025 --> 00:41:32,550
+the "exists" quantifiers
+and "for all" quantifiers.
+
+778
+00:41:32,550 --> 00:41:34,710
+If you haven't seen
+quantifiers, you
+
+779
+00:41:34,710 --> 00:41:38,340
+need to go back
+and review those.
+
+780
+00:41:38,340 --> 00:41:40,980
+I think that we already
+introduced-- talked about them
+
+781
+00:41:40,980 --> 00:41:43,350
+briefly earlier in the term.
+
+782
+00:41:43,350 --> 00:41:47,070
+But this is part of the basic
+math that you need to know.
+
+783
+00:41:47,070 --> 00:41:49,590
+
+
+784
+00:41:49,590 --> 00:41:51,870
+Maybe you'll-- not
+comfortable with them,
+
+785
+00:41:51,870 --> 00:41:55,380
+you'll pick it up
+somewhat during the course
+
+786
+00:41:55,380 --> 00:41:59,460
+of today's and the next
+few lectures, but anyway.
+
+787
+00:41:59,460 --> 00:42:02,513
+So if you have a
+Boolean formula--
+
+788
+00:42:02,513 --> 00:42:03,930
+I'll give you some
+examples-- that
+
+789
+00:42:03,930 --> 00:42:06,570
+has "exists" and "for
+all" quantifiers,
+
+790
+00:42:06,570 --> 00:42:08,970
+the requirement
+for it to be a QBF
+
+791
+00:42:08,970 --> 00:42:10,530
+is that all of
+the variables have
+
+792
+00:42:10,530 --> 00:42:14,100
+to be within the scope of
+one of the quantifiers.
+
+793
+00:42:14,100 --> 00:42:17,370
+So all of the variables
+of the formula
+
+794
+00:42:17,370 --> 00:42:20,070
+have to be quantified by
+one of the quantifiers.
+
+795
+00:42:20,070 --> 00:42:23,310
+And we're going to assume the
+quantifiers are in front--
+
+796
+00:42:23,310 --> 00:42:29,490
+are leading quantifiers in front
+of the rest of the expression.
+
+797
+00:42:29,490 --> 00:42:32,510
+
+
+798
+00:42:32,510 --> 00:42:37,510
+So because all of the
+variables have been quantified,
+
+799
+00:42:37,510 --> 00:42:39,610
+then a quantified
+Boolean formula
+
+800
+00:42:39,610 --> 00:42:42,970
+is going to be either
+true or false following
+
+801
+00:42:42,970 --> 00:42:46,830
+the meaning of the quantifiers.
+
+802
+00:42:46,830 --> 00:42:48,580
+And again, some of
+this may become clearer
+
+803
+00:42:48,580 --> 00:42:49,585
+as we do some examples.
+
+804
+00:42:49,585 --> 00:42:53,950
+
+
+805
+00:42:53,950 --> 00:42:56,210
+So here are some
+examples coming.
+
+806
+00:42:56,210 --> 00:42:57,820
+So here is one--
+
+807
+00:42:57,820 --> 00:42:59,380
+here is a QBF.
+
+808
+00:42:59,380 --> 00:43:02,320
+So all of the variables,
+which are just x and y--
+
+809
+00:43:02,320 --> 00:43:05,530
+they both appear in front of--
+
+810
+00:43:05,530 --> 00:43:06,610
+next to some quantifier.
+
+811
+00:43:06,610 --> 00:43:14,030
+So that's going to be-- that's
+a requirement if we have a QBF.
+
+812
+00:43:14,030 --> 00:43:18,560
+And so this says, for
+all x, there exists a y.
+
+813
+00:43:18,560 --> 00:43:23,120
+This expression holds.
+
+814
+00:43:23,120 --> 00:43:26,500
+So we need to unpack that
+and understand what it means.
+
+815
+00:43:26,500 --> 00:43:28,540
+It says, for every x--
+
+816
+00:43:28,540 --> 00:43:32,950
+for every way of
+assigning a Boolean value
+
+817
+00:43:32,950 --> 00:43:36,460
+to x, so x is going to
+be either true or false,
+
+818
+00:43:36,460 --> 00:43:39,970
+there exists a way of
+assigning a Boolean value for y
+
+819
+00:43:39,970 --> 00:43:41,810
+to make this true--
+
+820
+00:43:41,810 --> 00:43:47,270
+to make the rest of the
+expression hold true.
+
+821
+00:43:47,270 --> 00:43:48,980
+And we'll go through that.
+
+822
+00:43:48,980 --> 00:43:54,650
+But let's contrast that with
+the second example, where
+
+823
+00:43:54,650 --> 00:43:57,680
+I invert the order
+of the quantifiers,
+
+824
+00:43:57,680 --> 00:44:01,740
+because that's going to be
+important for the meaning
+
+825
+00:44:01,740 --> 00:44:04,580
+of the formula.
+
+826
+00:44:04,580 --> 00:44:06,220
+So if I say for
+every x, there is
+
+827
+00:44:06,220 --> 00:44:11,090
+a y, which makes the rest
+of it true, that says,
+
+828
+00:44:11,090 --> 00:44:13,540
+well, no matter how
+I set x, there's
+
+829
+00:44:13,540 --> 00:44:15,950
+going to be way to set
+y to make this true.
+
+830
+00:44:15,950 --> 00:44:19,190
+So that says, well, if I
+set x to true, [AUDIO OUT]
+
+831
+00:44:19,190 --> 00:44:23,900
+got to be some way to set y to
+make the remaining expression
+
+832
+00:44:23,900 --> 00:44:25,410
+hold.
+
+833
+00:44:25,410 --> 00:44:30,420
+So if I set x to true,
+what should I set y to be?
+
+834
+00:44:30,420 --> 00:44:36,990
+Well, if I set x to be true,
+maybe I could set y to be true.
+
+835
+00:44:36,990 --> 00:44:40,430
+Well, then this
+clause is satisfied,
+
+836
+00:44:40,430 --> 00:44:42,330
+but this clause
+won't be satisfied.
+
+837
+00:44:42,330 --> 00:44:45,560
+So setting y to be true
+is not-- it won't work.
+
+838
+00:44:45,560 --> 00:44:49,800
+But for every x, I only need
+to show there exists some y.
+
+839
+00:44:49,800 --> 00:44:55,260
+So if I take x to be true,
+I can set y to be false.
+
+840
+00:44:55,260 --> 00:44:57,330
+And now this one
+is-- this one holds,
+
+841
+00:44:57,330 --> 00:44:59,412
+and this one holds,
+and the formula holds.
+
+842
+00:44:59,412 --> 00:45:00,870
+But I have to make
+sure that that's
+
+843
+00:45:00,870 --> 00:45:03,630
+going to be the case
+for both settings of x
+
+844
+00:45:03,630 --> 00:45:05,700
+because I'm saying for all x.
+
+845
+00:45:05,700 --> 00:45:08,372
+So if I set x now to
+false, because I already
+
+846
+00:45:08,372 --> 00:45:10,080
+showed that it works
+for x equal to true,
+
+847
+00:45:10,080 --> 00:45:15,070
+if I set x equal to false,
+if I set now y to be true,
+
+848
+00:45:15,070 --> 00:45:16,760
+this is going to hold.
+
+849
+00:45:16,760 --> 00:45:21,890
+So this expression
+is true, because it
+
+850
+00:45:21,890 --> 00:45:23,960
+is the case that for
+every way to set x,
+
+851
+00:45:23,960 --> 00:45:25,730
+there is a way to set y.
+
+852
+00:45:25,730 --> 00:45:27,620
+So this part holds.
+
+853
+00:45:27,620 --> 00:45:30,200
+Let's compare that
+with this case.
+
+854
+00:45:30,200 --> 00:45:36,790
+Is there some way to set y such
+that no matter how I set x,
+
+855
+00:45:36,790 --> 00:45:39,197
+this is going to hold?
+
+856
+00:45:39,197 --> 00:45:40,530
+And that's not going to be true.
+
+857
+00:45:40,530 --> 00:45:44,120
+No matter what you
+pick for y, there
+
+858
+00:45:44,120 --> 00:45:47,800
+is going to be some way to
+set x to make this false.
+
+859
+00:45:47,800 --> 00:45:51,210
+So does there exist a y such
+that every x makes this true?
+
+860
+00:45:51,210 --> 00:45:52,320
+No.
+
+861
+00:45:52,320 --> 00:45:55,380
+If you try x equal to true,
+it's not going to work.
+
+862
+00:45:55,380 --> 00:45:58,150
+If you try x equal to false,
+it's not going to work.
+
+863
+00:45:58,150 --> 00:46:03,835
+So this second phi 2
+expression-- quantified QBF--
+
+864
+00:46:03,835 --> 00:46:04,335
+is false.
+
+865
+00:46:04,335 --> 00:46:07,110
+
+
+866
+00:46:07,110 --> 00:46:09,640
+We're going to be
+playing with these a lot.
+
+867
+00:46:09,640 --> 00:46:15,870
+So it's important to understand
+how this quantification works.
+
+868
+00:46:15,870 --> 00:46:21,870
+So TQBF is the problem
+of testing whether one
+
+869
+00:46:21,870 --> 00:46:24,180
+of these QBFs is true.
+
+870
+00:46:24,180 --> 00:46:30,630
+Or phrased as a language, it's
+the collection of true QBFs.
+
+871
+00:46:30,630 --> 00:46:36,105
+And that's where we
+get the acronym TQBF--
+
+872
+00:46:36,105 --> 00:46:40,332
+not acronym, the abbreviation
+TQBF for the True Quantified
+
+873
+00:46:40,332 --> 00:46:41,040
+Boolean Formulas.
+
+874
+00:46:41,040 --> 00:46:45,830
+
+
+875
+00:46:45,830 --> 00:46:48,790
+So going back to
+that example, phi 1
+
+876
+00:46:48,790 --> 00:46:50,530
+is a true quantified
+Boolean formula,
+
+877
+00:46:50,530 --> 00:46:53,930
+and phi 2 is not a true
+quantified Boolean formula.
+
+878
+00:46:53,930 --> 00:46:56,087
+So that's why phi 1
+is in the language.
+
+879
+00:46:56,087 --> 00:46:57,295
+Phi 2 is not in the language.
+
+880
+00:46:57,295 --> 00:47:00,450
+
+
+881
+00:47:00,450 --> 00:47:03,420
+Now our computational
+problem is to test
+
+882
+00:47:03,420 --> 00:47:08,660
+whether quantified Boolean
+formulas are true or not.
+
+883
+00:47:08,660 --> 00:47:11,370
+And then we can do it
+in polynomial space.
+
+884
+00:47:11,370 --> 00:47:12,600
+Oh, there's a Check-in first.
+
+885
+00:47:12,600 --> 00:47:16,200
+
+
+886
+00:47:16,200 --> 00:47:21,850
+I claim that SAT is a
+special case of TQBF.
+
+887
+00:47:21,850 --> 00:47:23,430
+Why is that?
+
+888
+00:47:23,430 --> 00:47:28,350
+How can we think of
+SAT as a special case?
+
+889
+00:47:28,350 --> 00:47:31,500
+If I give you a SAT
+formula, how can I
+
+890
+00:47:31,500 --> 00:47:34,560
+see that as also a TQBF problem?
+
+891
+00:47:34,560 --> 00:47:37,788
+If you want to test if
+that formula is true,
+
+892
+00:47:37,788 --> 00:47:38,580
+what would you say?
+
+893
+00:47:38,580 --> 00:47:42,270
+Remove all the quantifiers
+or add some quantifiers?
+
+894
+00:47:42,270 --> 00:47:44,820
+And what kind of
+quantifiers, maybe?
+
+895
+00:47:44,820 --> 00:47:47,890
+
+
+896
+00:47:47,890 --> 00:47:52,890
+How is SAT, just testing
+a formula is satisfiable,
+
+897
+00:47:52,890 --> 00:47:54,720
+a special case of this--
+
+898
+00:47:54,720 --> 00:47:56,520
+what I claim is a
+more general problem
+
+899
+00:47:56,520 --> 00:47:59,385
+of solving these TQBF problems?
+
+900
+00:47:59,385 --> 00:48:02,720
+
+
+901
+00:48:02,720 --> 00:48:05,355
+Closing down.
+
+902
+00:48:05,355 --> 00:48:05,855
+Last call.
+
+903
+00:48:05,855 --> 00:48:11,250
+
+
+904
+00:48:11,250 --> 00:48:12,600
+Yes, indeed.
+
+905
+00:48:12,600 --> 00:48:17,040
+Satisfiability--
+so C is correct.
+
+906
+00:48:17,040 --> 00:48:19,260
+When you're talking about
+a satisfiability problem,
+
+907
+00:48:19,260 --> 00:48:22,440
+you're saying, is there
+a satisfying assignment?
+
+908
+00:48:22,440 --> 00:48:28,800
+Another way of writing that down
+is take that Boolean formula
+
+909
+00:48:28,800 --> 00:48:32,160
+and put "exists" in front
+of all the variables.
+
+910
+00:48:32,160 --> 00:48:35,430
+
+
+911
+00:48:35,430 --> 00:48:39,390
+Does there exist a way to
+set x1 and x2 and x3 and x4
+
+912
+00:48:39,390 --> 00:48:43,740
+to make the formula true--
+to make that formula hold?
+
+913
+00:48:43,740 --> 00:48:49,770
+So SAT is a special case
+by aiding exist qualifiers
+
+914
+00:48:49,770 --> 00:48:52,430
+of a TQBF problem.
+
+915
+00:48:52,430 --> 00:48:53,140
+So C is correct.
+
+916
+00:48:53,140 --> 00:48:57,620
+
+
+917
+00:48:57,620 --> 00:49:02,290
+So why is this problem
+in PSPACE, as I claimed?
+
+918
+00:49:02,290 --> 00:49:05,830
+And for that, we're going
+to give a simple recursive
+
+919
+00:49:05,830 --> 00:49:08,212
+algorithm.
+
+920
+00:49:08,212 --> 00:49:11,575
+In any quantified
+Boolean formula--
+
+921
+00:49:11,575 --> 00:49:13,450
+now, if you want to test
+if it's true or not,
+
+922
+00:49:13,450 --> 00:49:20,140
+we're going to basically strip
+off the leading quantifiers.
+
+923
+00:49:20,140 --> 00:49:22,120
+So if it's an exist
+quantifier, we'll
+
+924
+00:49:22,120 --> 00:49:25,630
+remove it and plug
+in true and false
+
+925
+00:49:25,630 --> 00:49:32,080
+associated to its variable,
+and then solve those problems
+
+926
+00:49:32,080 --> 00:49:32,860
+recursively.
+
+927
+00:49:32,860 --> 00:49:35,980
+
+
+928
+00:49:35,980 --> 00:49:40,630
+So this is just going to be a
+recursive procedure for solving
+
+929
+00:49:40,630 --> 00:49:44,390
+TQBF problems, operating
+by stripping off
+
+930
+00:49:44,390 --> 00:49:47,682
+the quantifiers in
+front and getting
+
+931
+00:49:47,682 --> 00:49:48,890
+smaller and smaller formulas.
+
+932
+00:49:48,890 --> 00:49:50,307
+But now we're going
+to be plugging
+
+933
+00:49:50,307 --> 00:49:53,690
+in values, true
+and false, instead
+
+934
+00:49:53,690 --> 00:50:01,070
+of relying on the
+quantifier to give us
+
+935
+00:50:01,070 --> 00:50:02,195
+the meaning of the formula.
+
+936
+00:50:02,195 --> 00:50:04,920
+
+
+937
+00:50:04,920 --> 00:50:07,110
+So first of all, if
+there are no quantifiers,
+
+938
+00:50:07,110 --> 00:50:09,960
+then there are no variables,
+because all variables have to--
+
+939
+00:50:09,960 --> 00:50:11,370
+bound within quantifiers.
+
+940
+00:50:11,370 --> 00:50:15,060
+And in that case, that
+quantified Boolean formula
+
+941
+00:50:15,060 --> 00:50:18,750
+has to simply be the statement
+true or the statement false.
+
+942
+00:50:18,750 --> 00:50:20,520
+And so you're going
+to output accordingly
+
+943
+00:50:20,520 --> 00:50:24,560
+because that's all it can
+be if you have no variables.
+
+944
+00:50:24,560 --> 00:50:29,310
+If the formula starts
+with an exists quantifier,
+
+945
+00:50:29,310 --> 00:50:31,000
+what you're going to do--
+
+946
+00:50:31,000 --> 00:50:34,080
+so here, psi is the
+remainder of the formula
+
+947
+00:50:34,080 --> 00:50:37,140
+after you strip off
+that exist quantifier.
+
+948
+00:50:37,140 --> 00:50:39,720
+So you're going to
+evaluate psi now, but take
+
+949
+00:50:39,720 --> 00:50:42,510
+that variable that was
+bound by the exists
+
+950
+00:50:42,510 --> 00:50:48,340
+and just plug in true
+and false respectively.
+
+951
+00:50:48,340 --> 00:50:53,490
+So you're going to get
+two, now, new problems,
+
+952
+00:50:53,490 --> 00:51:00,990
+and run them and evaluate
+them using the same procedure
+
+953
+00:51:00,990 --> 00:51:04,590
+recursively, but now
+with x plugged in for--
+
+954
+00:51:04,590 --> 00:51:06,960
+true plugged in for x,
+and also then with false
+
+955
+00:51:06,960 --> 00:51:09,450
+plugged in for x--
+
+956
+00:51:09,450 --> 00:51:13,440
+and get the answers
+for those two cases.
+
+957
+00:51:13,440 --> 00:51:17,170
+And if either one of
+them ended up accepting,
+
+958
+00:51:17,170 --> 00:51:19,260
+then you're going to
+accept, because there exists
+
+959
+00:51:19,260 --> 00:51:24,360
+a value of 4x which makes
+the whole thing true,
+
+960
+00:51:24,360 --> 00:51:29,130
+because you just
+recursively showed
+
+961
+00:51:29,130 --> 00:51:31,650
+that there was such a
+value, either true or false,
+
+962
+00:51:31,650 --> 00:51:33,210
+the thing has accepted.
+
+963
+00:51:33,210 --> 00:51:36,490
+And if both of them fail,
+then you're going to reject.
+
+964
+00:51:36,490 --> 00:51:40,810
+And the very same idea if you
+have a for all quantifier.
+
+965
+00:51:40,810 --> 00:51:44,890
+You're going to evaluate the
+remainder of the formula,
+
+966
+00:51:44,890 --> 00:51:49,800
+again, with x equal to true and
+false, so as two subproblems.
+
+967
+00:51:49,800 --> 00:51:51,300
+But now you're going
+to require them
+
+968
+00:51:51,300 --> 00:51:54,510
+both to accept because that's
+the meaning of for all--
+
+969
+00:51:54,510 --> 00:51:58,740
+that both assignments to x
+have to make the formula true.
+
+970
+00:51:58,740 --> 00:52:02,100
+So you're going to evaluate
+them recursively and accept
+
+971
+00:52:02,100 --> 00:52:07,740
+if both of them are true, as
+determined by your recursive--
+
+972
+00:52:07,740 --> 00:52:09,780
+your recursion.
+
+973
+00:52:09,780 --> 00:52:12,868
+So how much space does this use?
+
+974
+00:52:12,868 --> 00:52:14,910
+I'm not going to go through
+this in great detail.
+
+975
+00:52:14,910 --> 00:52:20,450
+But each recursive level
+uses just a constant amount
+
+976
+00:52:20,450 --> 00:52:21,240
+of space.
+
+977
+00:52:21,240 --> 00:52:22,880
+So every time you
+do a recursion,
+
+978
+00:52:22,880 --> 00:52:27,380
+you have to remember
+that that value--
+
+979
+00:52:27,380 --> 00:52:30,805
+that assignment
+to that variable.
+
+980
+00:52:30,805 --> 00:52:32,430
+You want to think of
+recursion as being
+
+981
+00:52:32,430 --> 00:52:33,960
+implemented on a stack.
+
+982
+00:52:33,960 --> 00:52:36,150
+So you're just going to
+pop-- push on the stack
+
+983
+00:52:36,150 --> 00:52:40,690
+that value of that variable,
+which is that true or false.
+
+984
+00:52:40,690 --> 00:52:44,040
+So basically it's
+1 bit of memory
+
+985
+00:52:44,040 --> 00:52:47,040
+that you're going to require
+every time you're going down
+
+986
+00:52:47,040 --> 00:52:48,420
+the recursion.
+
+987
+00:52:48,420 --> 00:52:50,100
+You just have to remember what--
+
+988
+00:52:50,100 --> 00:52:52,650
+
+
+989
+00:52:52,650 --> 00:52:57,090
+which case you're working on,
+whether x equal to true or x
+
+990
+00:52:57,090 --> 00:53:00,100
+equal to false.
+
+991
+00:53:00,100 --> 00:53:05,320
+And so each recursive level
+just involves constant space.
+
+992
+00:53:05,320 --> 00:53:07,480
+And the depth of the recursion--
+
+993
+00:53:07,480 --> 00:53:09,430
+how much might you
+have to remember?
+
+994
+00:53:09,430 --> 00:53:12,970
+Well, it's going to be at
+most 1 for every quantifier,
+
+995
+00:53:12,970 --> 00:53:13,765
+because that's--
+
+996
+00:53:13,765 --> 00:53:15,223
+you're stripping
+them off as you're
+
+997
+00:53:15,223 --> 00:53:16,370
+going down the recursion.
+
+998
+00:53:16,370 --> 00:53:19,150
+So that's going to be at most
+the length of the formula.
+
+999
+00:53:19,150 --> 00:53:22,220
+That's at most the number
+of quantifiers you can have.
+
+1000
+00:53:22,220 --> 00:53:25,510
+And so the total amount
+of space used by this
+
+1001
+00:53:25,510 --> 00:53:29,900
+is going to be just n, order n.
+
+1002
+00:53:29,900 --> 00:53:35,010
+So this problem is
+solved in NSPACE,
+
+1003
+00:53:35,010 --> 00:53:38,500
+and so that's why
+it's in PSPACE.
+
+1004
+00:53:38,500 --> 00:53:41,480
+I think that's all I
+wanted to say about this.
+
+1005
+00:53:41,480 --> 00:53:46,890
+
+
+1006
+00:53:46,890 --> 00:53:48,630
+If we regard the tape
+in a Turing machine
+
+1007
+00:53:48,630 --> 00:53:51,960
+as memory in a modern computer,
+what does the finite control
+
+1008
+00:53:51,960 --> 00:53:53,220
+correspond to?
+
+1009
+00:53:53,220 --> 00:53:54,990
+The finite control
+corresponds to just
+
+1010
+00:53:54,990 --> 00:53:57,840
+a finite additional memory.
+
+1011
+00:53:57,840 --> 00:54:00,570
+The tape is an unlimited
+amount of memory.
+
+1012
+00:54:00,570 --> 00:54:03,180
+Or if we're putting
+bounds, the amount
+
+1013
+00:54:03,180 --> 00:54:06,510
+of tape is going to be,
+say, n squared memory,
+
+1014
+00:54:06,510 --> 00:54:07,950
+where n is the length of m--
+
+1015
+00:54:07,950 --> 00:54:09,510
+n is the length of the input.
+
+1016
+00:54:09,510 --> 00:54:17,040
+So, yeah, they're both memories,
+but the finite control is--
+
+1017
+00:54:17,040 --> 00:54:18,310
+it doesn't grow with n.
+
+1018
+00:54:18,310 --> 00:54:23,543
+So that's going to be just
+some constant amount of memory.
+
+1019
+00:54:23,543 --> 00:54:25,710
+What would be the time
+complexity of this algorithm?
+
+1020
+00:54:25,710 --> 00:54:28,260
+Time complexity would be bad.
+
+1021
+00:54:28,260 --> 00:54:29,513
+It's going to be exponential.
+
+1022
+00:54:29,513 --> 00:54:31,180
+So you'd have to just
+double-check that.
+
+1023
+00:54:31,180 --> 00:54:34,020
+But it's going to
+be something like 2
+
+1024
+00:54:34,020 --> 00:54:37,170
+to the number of
+variables that you have--
+
+1025
+00:54:37,170 --> 00:54:40,500
+2 the number of quantifiers,
+plus some small overhead
+
+1026
+00:54:40,500 --> 00:54:42,935
+for evaluating the
+formula multiple time.
+
+1027
+00:54:42,935 --> 00:54:44,310
+But it's going to
+be exponential.
+
+1028
+00:54:44,310 --> 00:54:47,550
+
+
+1029
+00:54:47,550 --> 00:54:48,930
+What else can I answer for you?
+
+1030
+00:54:48,930 --> 00:54:57,570
+
+
+1031
+00:54:57,570 --> 00:55:00,927
+So someone is asking,
+going back again to coNP,
+
+1032
+00:55:00,927 --> 00:55:03,260
+and how do we know there
+exists a problem in coNP that's
+
+1033
+00:55:03,260 --> 00:55:04,280
+coNP-complete?
+
+1034
+00:55:04,280 --> 00:55:06,470
+We didn't define
+even what that means.
+
+1035
+00:55:06,470 --> 00:55:10,490
+But coNP-complete
+means-- we're going
+
+1036
+00:55:10,490 --> 00:55:14,030
+to start seeing other
+examples of completeness
+
+1037
+00:55:14,030 --> 00:55:15,830
+for different
+complexity classes.
+
+1038
+00:55:15,830 --> 00:55:19,355
+In particular, one thing that's
+going to happen on Tuesday
+
+1039
+00:55:19,355 --> 00:55:24,330
+is we'll see a problem
+that's complete for PSPACE.
+
+1040
+00:55:24,330 --> 00:55:27,530
+In fact, it's going to be TQBF.
+
+1041
+00:55:27,530 --> 00:55:32,500
+So looking ahead is going to
+be a PSPACE-complete problem.
+
+1042
+00:55:32,500 --> 00:55:35,320
+But we even have
+to have the notion
+
+1043
+00:55:35,320 --> 00:55:39,100
+of what we mean by complete
+for these other classes.
+
+1044
+00:55:39,100 --> 00:55:43,030
+And in the case of coNP,
+a problem is coNP-complete
+
+1045
+00:55:43,030 --> 00:55:47,380
+if it's in coNP, and
+every other coNP problem
+
+1046
+00:55:47,380 --> 00:55:50,170
+is polynomial time-reducible
+to it, so just exactly
+
+1047
+00:55:50,170 --> 00:55:54,730
+the same as we had for NP,
+just plugging in coNP instead.
+
+1048
+00:55:54,730 --> 00:56:01,320
+And you just have to
+work through the logic,
+
+1049
+00:56:01,320 --> 00:56:03,430
+but it's pretty straightforward.
+
+1050
+00:56:03,430 --> 00:56:06,360
+The complement of any
+NP-complete problem
+
+1051
+00:56:06,360 --> 00:56:12,010
+is going to be a coNP-complete
+problem using that definition.
+
+1052
+00:56:12,010 --> 00:56:17,100
+So I don't want to go through
+that, those simple steps.
+
+1053
+00:56:17,100 --> 00:56:19,770
+But you just can go and
+verify that offline--
+
+1054
+00:56:19,770 --> 00:56:21,665
+that that's going to be true.
+
+1055
+00:56:21,665 --> 00:56:23,790
+And I think we're going to
+probably talk about that
+
+1056
+00:56:23,790 --> 00:56:25,350
+later in the semester, too.
+
+1057
+00:56:25,350 --> 00:56:29,020
+
+
+1058
+00:56:29,020 --> 00:56:33,580
+So another question-- how
+does the TQBF algorithm--
+
+1059
+00:56:33,580 --> 00:56:37,450
+
+
+1060
+00:56:37,450 --> 00:56:40,320
+ah, that is a good
+question here.
+
+1061
+00:56:40,320 --> 00:56:45,000
+Why is the TQBF algorithm that
+I just described in PSPACE?
+
+1062
+00:56:45,000 --> 00:56:47,940
+Doesn't the thing-- every
+time I'm doing a recursion,
+
+1063
+00:56:47,940 --> 00:56:50,070
+doesn't things branch
+out so that I end up
+
+1064
+00:56:50,070 --> 00:56:52,080
+using exponential space?
+
+1065
+00:56:52,080 --> 00:56:55,780
+Critical thing which I actually
+don't think I mentioned,
+
+1066
+00:56:55,780 --> 00:56:57,480
+which I think is
+important to observe,
+
+1067
+00:56:57,480 --> 00:57:00,780
+is that when you're doing
+those two recursive calls, when
+
+1068
+00:57:00,780 --> 00:57:04,300
+you set x equal to true
+and set x equal to false,
+
+1069
+00:57:04,300 --> 00:57:07,320
+after you've determined
+the answer for when you set
+
+1070
+00:57:07,320 --> 00:57:11,190
+x equal to true, now
+you reuse that space,
+
+1071
+00:57:11,190 --> 00:57:14,160
+that very same space,
+to test what happens
+
+1072
+00:57:14,160 --> 00:57:16,410
+when you have x equal to false.
+
+1073
+00:57:16,410 --> 00:57:18,720
+So that's the power
+of space, which
+
+1074
+00:57:18,720 --> 00:57:21,970
+makes it different from time,
+is that it can be reused.
+
+1075
+00:57:21,970 --> 00:57:24,090
+So after you've got
+the answer for when
+
+1076
+00:57:24,090 --> 00:57:27,270
+you have x equal to true,
+now you free up that space.
+
+1077
+00:57:27,270 --> 00:57:29,100
+That's no longer needed anymore.
+
+1078
+00:57:29,100 --> 00:57:30,570
+You just remember the answer.
+
+1079
+00:57:30,570 --> 00:57:33,070
+And now you see what happens
+when you have x equal to false,
+
+1080
+00:57:33,070 --> 00:57:34,180
+using that same space.
+
+1081
+00:57:34,180 --> 00:57:36,390
+So there's no
+exponential blow-up.
+
+1082
+00:57:36,390 --> 00:57:37,640
+That's an important point.
+
+1083
+00:57:37,640 --> 00:57:41,950
+I'm glad you gave me
+the chance to say it.
+
+1084
+00:57:41,950 --> 00:57:44,050
+So somebody's asking
+about defining
+
+1085
+00:57:44,050 --> 00:57:45,800
+time of a non-deterministic
+Turing machine
+
+1086
+00:57:45,800 --> 00:57:48,885
+to the maximum time
+of each branch.
+
+1087
+00:57:48,885 --> 00:57:50,510
+Well, that's sort of
+what we have done.
+
+1088
+00:57:50,510 --> 00:57:52,135
+Maybe I don't understand
+your question.
+
+1089
+00:57:52,135 --> 00:57:55,460
+But you'll have to
+ask it afterward
+
+1090
+00:57:55,460 --> 00:58:00,920
+because I don't want to be
+delaying any more than we have.
+
+1091
+00:58:00,920 --> 00:58:07,010
+So we're going to go
+back and move on, here.
+
+1092
+00:58:07,010 --> 00:58:13,130
+
+
+1093
+00:58:13,130 --> 00:58:17,660
+Second example-- and this one
+is a kind of a fun example,
+
+1094
+00:58:17,660 --> 00:58:20,330
+but it's also going to be
+an important one for us.
+
+1095
+00:58:20,330 --> 00:58:23,030
+It's called the Ladder Problem.
+
+1096
+00:58:23,030 --> 00:58:25,750
+So you may have seen something
+called a word ladder.
+
+1097
+00:58:25,750 --> 00:58:29,450
+But in general, a ladder
+is a sequence of strings
+
+1098
+00:58:29,450 --> 00:58:31,600
+which are all of
+the same length,
+
+1099
+00:58:31,600 --> 00:58:34,195
+but where consecutive strings
+differ in a single symbol.
+
+1100
+00:58:34,195 --> 00:58:40,810
+
+
+1101
+00:58:40,810 --> 00:58:43,390
+So for example, if you a
+word ladder for English,
+
+1102
+00:58:43,390 --> 00:58:46,240
+it's going to be a ladder
+where all the words are--
+
+1103
+00:58:46,240 --> 00:58:49,360
+all of the strings
+are English words.
+
+1104
+00:58:49,360 --> 00:58:52,262
+So here's an example.
+
+1105
+00:58:52,262 --> 00:58:53,610
+I thought I fixed that.
+
+1106
+00:58:53,610 --> 00:59:02,160
+OK, here is a word
+ladder for English.
+
+1107
+00:59:02,160 --> 00:59:03,810
+And maybe you've seen these.
+
+1108
+00:59:03,810 --> 00:59:07,640
+Suppose I want to try to
+get from "work" to "play."
+
+1109
+00:59:07,640 --> 00:59:11,900
+But all of the
+intermediate strings
+
+1110
+00:59:11,900 --> 00:59:16,250
+should be English words
+with four letters that
+
+1111
+00:59:16,250 --> 00:59:20,510
+differ from their previous
+one in only a single letter.
+
+1112
+00:59:20,510 --> 00:59:24,260
+And I want to somehow change the
+word "work" to the word "play."
+
+1113
+00:59:24,260 --> 00:59:26,300
+So I don't know if you know.
+
+1114
+00:59:26,300 --> 00:59:30,660
+So for example, I can
+change "work" to "pork."
+
+1115
+00:59:30,660 --> 00:59:33,840
+So here's just one
+letter difference,
+
+1116
+00:59:33,840 --> 00:59:36,070
+which looks like it's an
+improvement, because now I
+
+1117
+00:59:36,070 --> 00:59:36,570
+have the--
+
+1118
+00:59:36,570 --> 00:59:39,600
+I'm in agreement on the play.
+
+1119
+00:59:39,600 --> 00:59:41,270
+But sometimes, you
+might change it.
+
+1120
+00:59:41,270 --> 00:59:43,020
+You might have a good
+change, and then you
+
+1121
+00:59:43,020 --> 00:59:46,930
+have to undo it later, which
+I think actually happens here.
+
+1122
+00:59:46,930 --> 00:59:49,140
+So "pork" then is "port."
+
+1123
+00:59:49,140 --> 00:59:52,050
+But then we gave
+up that progress.
+
+1124
+00:59:52,050 --> 00:59:58,535
+We made "port" to "sort"
+to "suit" to "slot."
+
+1125
+00:59:58,535 --> 01:00:00,410
+You've got to understand
+what I'm doing here.
+
+1126
+01:00:00,410 --> 01:00:03,470
+Each case, I'm just
+changing a single letter.
+
+1127
+01:00:03,470 --> 01:00:05,130
+But all of these words--
+
+1128
+01:00:05,130 --> 01:00:07,520
+all of these have to be
+legitimate English words
+
+1129
+01:00:07,520 --> 01:00:09,400
+of length 4.
+
+1130
+01:00:09,400 --> 01:00:12,970
+"Plot," "ploy,"
+and then "play"--
+
+1131
+01:00:12,970 --> 01:00:15,720
+
+
+1132
+01:00:15,720 --> 01:00:17,762
+so that's what a word
+ladder in English would be.
+
+1133
+01:00:17,762 --> 01:00:19,762
+Of course, you can do it
+in different languages.
+
+1134
+01:00:19,762 --> 01:00:22,020
+And now I'm going to
+talk about it abstractly,
+
+1135
+01:00:22,020 --> 01:00:27,060
+where instead of having a
+natural human language as being
+
+1136
+01:00:27,060 --> 01:00:30,990
+the test for a word--
+
+1137
+01:00:30,990 --> 01:00:33,390
+for being-- a string
+being legitimate--
+
+1138
+01:00:33,390 --> 01:00:37,560
+I'm going to define
+any old language.
+
+1139
+01:00:37,560 --> 01:00:40,175
+
+
+1140
+01:00:40,175 --> 01:00:43,970
+Let's say A is going to be some
+language, some set of strings.
+
+1141
+01:00:43,970 --> 01:00:46,940
+And those are going to
+be the legal strings that
+
+1142
+01:00:46,940 --> 01:00:49,090
+can be in the ladder.
+
+1143
+01:00:49,090 --> 01:00:51,040
+So ladder A is a
+ladder of strings
+
+1144
+01:00:51,040 --> 01:00:54,310
+that are all members of A.
+
+1145
+01:00:54,310 --> 01:01:01,200
+And now the ladder
+DFA problem is A going
+
+1146
+01:01:01,200 --> 01:01:03,840
+to be the language of some DFA.
+
+1147
+01:01:03,840 --> 01:01:11,290
+So I'm giving you B and then a
+start string and an end string.
+
+1148
+01:01:11,290 --> 01:01:13,090
+So this is like work and play.
+
+1149
+01:01:13,090 --> 01:01:16,870
+U and v are like work and
+play, so where B is a DFA.
+
+1150
+01:01:16,870 --> 01:01:21,430
+And its language has a
+ladder that goes from u to v,
+
+1151
+01:01:21,430 --> 01:01:23,035
+and here are the
+intermediate strings.
+
+1152
+01:01:23,035 --> 01:01:36,840
+
+
+1153
+01:01:36,840 --> 01:01:44,190
+All right, so I'm going to
+show you that this ladder DFA
+
+1154
+01:01:44,190 --> 01:01:45,180
+problem is an NPSPACE.
+
+1155
+01:01:45,180 --> 01:01:48,800
+
+
+1156
+01:01:48,800 --> 01:01:52,160
+This not super hard
+because basically--
+
+1157
+01:01:52,160 --> 01:01:56,600
+well, let's just actually
+look at the slide here.
+
+1158
+01:01:56,600 --> 01:01:58,920
+The way it's going to work
+is it's nondeterministically
+
+1159
+01:01:58,920 --> 01:02:01,430
+going to guess that
+sequence from u to v.
+
+1160
+01:02:01,430 --> 01:02:05,280
+So if I'm trying to get from
+work to play, imagine those--
+
+1161
+01:02:05,280 --> 01:02:09,020
+I'm going to be
+using this in place
+
+1162
+01:02:09,020 --> 01:02:13,970
+of the language of
+my finite automaton,
+
+1163
+01:02:13,970 --> 01:02:15,780
+just because this is
+easier to talk about.
+
+1164
+01:02:15,780 --> 01:02:17,540
+But imagine these
+are being strings
+
+1165
+01:02:17,540 --> 01:02:22,190
+that are accepted by that DFA.
+
+1166
+01:02:22,190 --> 01:02:25,490
+So now I'm trying to get from
+my string u to the string v.
+
+1167
+01:02:25,490 --> 01:02:26,360
+And I want to test.
+
+1168
+01:02:26,360 --> 01:02:31,150
+Can I get there by changing
+one letter at a time,
+
+1169
+01:02:31,150 --> 01:02:34,375
+but staying at strings that
+are accepted by the DFA?
+
+1170
+01:02:34,375 --> 01:02:37,590
+
+
+1171
+01:02:37,590 --> 01:02:42,600
+I'm just going to guess that
+sequence nondeterministically.
+
+1172
+01:02:42,600 --> 01:02:46,230
+But I have to make sure--
+careful of two things.
+
+1173
+01:02:46,230 --> 01:02:49,290
+I don't want to guess the
+sequence all in advance
+
+1174
+01:02:49,290 --> 01:02:52,970
+because that sequence might
+be exponentially long.
+
+1175
+01:02:52,970 --> 01:02:55,150
+You have to calculate how
+long it could possibly be.
+
+1176
+01:02:55,150 --> 01:02:59,458
+But you might change
+to one symbol,
+
+1177
+01:02:59,458 --> 01:03:01,000
+then change it to
+a different symbol,
+
+1178
+01:03:01,000 --> 01:03:04,060
+then change it back to
+that original symbol.
+
+1179
+01:03:04,060 --> 01:03:07,180
+So the only bound that
+you can write down
+
+1180
+01:03:07,180 --> 01:03:08,710
+is the number of
+possible strings
+
+1181
+01:03:08,710 --> 01:03:11,140
+that you can have
+of that length.
+
+1182
+01:03:11,140 --> 01:03:13,000
+So it might be exponential.
+
+1183
+01:03:13,000 --> 01:03:15,010
+You don't want to write
+down that whole thing
+
+1184
+01:03:15,010 --> 01:03:18,880
+because that's going to be
+exceeding your space bound.
+
+1185
+01:03:18,880 --> 01:03:20,390
+But you don't need to.
+
+1186
+01:03:20,390 --> 01:03:23,350
+You're just going to
+guess them one at a time,
+
+1187
+01:03:23,350 --> 01:03:24,855
+forgetting about
+the previous one.
+
+1188
+01:03:24,855 --> 01:03:28,300
+So just keep guessing the
+next one in the sequence
+
+1189
+01:03:28,300 --> 01:03:31,770
+and only remembering
+that one and seeing
+
+1190
+01:03:31,770 --> 01:03:38,150
+if you ever get to the
+string-- your target string.
+
+1191
+01:03:38,150 --> 01:03:40,520
+But then when you do that,
+you have to make sure
+
+1192
+01:03:40,520 --> 01:03:43,680
+that you don't end
+up going forever,
+
+1193
+01:03:43,680 --> 01:03:52,680
+because that's not allowed
+in your NPSPACE algorithm.
+
+1194
+01:03:52,680 --> 01:03:55,580
+So you're going to
+have to keep a counter
+
+1195
+01:03:55,580 --> 01:03:59,057
+to make sure that if you
+go beyond that bound, which
+
+1196
+01:03:59,057 --> 01:04:00,890
+is going to be the
+maximum number of strings
+
+1197
+01:04:00,890 --> 01:04:02,450
+you could possibly
+have, then you're
+
+1198
+01:04:02,450 --> 01:04:06,230
+going to just shut that branch
+of the nondeterminism off.
+
+1199
+01:04:06,230 --> 01:04:08,870
+You're going to just
+reject on that branch.
+
+1200
+01:04:08,870 --> 01:04:10,430
+So here is-- I'm
+going to write--
+
+1201
+01:04:10,430 --> 01:04:13,580
+say this here.
+
+1202
+01:04:13,580 --> 01:04:19,870
+Here is my nondeterministic
+polynomial space procedure.
+
+1203
+01:04:19,870 --> 01:04:25,330
+I'm given my language-- my DFA
+B and my start and end strings.
+
+1204
+01:04:25,330 --> 01:04:29,320
+I let y equal to start string.
+
+1205
+01:04:29,320 --> 01:04:31,780
+Write down the
+length of my strings
+
+1206
+01:04:31,780 --> 01:04:35,560
+that I'm going to have to keep
+in mind all the way through.
+
+1207
+01:04:35,560 --> 01:04:38,140
+And then I'm going to just
+repeat the following t
+
+1208
+01:04:38,140 --> 01:04:41,470
+times, where t is the
+maximum length this can be,
+
+1209
+01:04:41,470 --> 01:04:45,310
+which is the size of the
+alphabet of these things
+
+1210
+01:04:45,310 --> 01:04:50,348
+to the mth power, where m is
+the length of those strings.
+
+1211
+01:04:50,348 --> 01:04:52,390
+And I'm just going to
+nondeterministically change
+
+1212
+01:04:52,390 --> 01:04:56,320
+one symbol at a time,
+making sure that I'm
+
+1213
+01:04:56,320 --> 01:05:00,720
+staying in the language,
+so rejecting immediately
+
+1214
+01:05:00,720 --> 01:05:04,710
+if that change introduced a
+string outside the language,
+
+1215
+01:05:04,710 --> 01:05:06,660
+and accepting if
+that string that I
+
+1216
+01:05:06,660 --> 01:05:13,840
+get by changing that single
+symbol is now my target.
+
+1217
+01:05:13,840 --> 01:05:16,600
+And if I've gone
+through my bound,
+
+1218
+01:05:16,600 --> 01:05:20,450
+and I haven't managed
+to reach that target,
+
+1219
+01:05:20,450 --> 01:05:21,700
+then I'm just going to reject.
+
+1220
+01:05:21,700 --> 01:05:25,760
+
+
+1221
+01:05:25,760 --> 01:05:30,910
+And we just have to observe
+that this algorithm doesn't
+
+1222
+01:05:30,910 --> 01:05:32,360
+use too much space.
+
+1223
+01:05:32,360 --> 01:05:34,660
+So if you imagine
+what we need here,
+
+1224
+01:05:34,660 --> 01:05:38,200
+here's my input, u and
+v, which is a blanked n,
+
+1225
+01:05:38,200 --> 01:05:39,580
+and the total amount of space.
+
+1226
+01:05:39,580 --> 01:05:48,120
+I just have to
+remember the current y
+
+1227
+01:05:48,120 --> 01:05:51,840
+and also my counter
+t, my counter up to t.
+
+1228
+01:05:51,840 --> 01:05:58,320
+So each of those can be written
+down essentially in space.
+
+1229
+01:05:58,320 --> 01:06:02,740
+So the total amount is
+going to be order n space.
+
+1230
+01:06:02,740 --> 01:06:06,700
+So that shows that this
+ladder DFA problem is actually
+
+1231
+01:06:06,700 --> 01:06:09,250
+in nondeterministic space n--
+
+1232
+01:06:09,250 --> 01:06:10,600
+nondeterministic linear space.
+
+1233
+01:06:10,600 --> 01:06:14,580
+
+
+1234
+01:06:14,580 --> 01:06:18,540
+And what we're
+going to show next
+
+1235
+01:06:18,540 --> 01:06:20,850
+is that this
+language is actually
+
+1236
+01:06:20,850 --> 01:06:22,590
+solvable in deterministic space.
+
+1237
+01:06:22,590 --> 01:06:24,360
+And this is perhaps
+a bit of a surprise.
+
+1238
+01:06:24,360 --> 01:06:30,940
+
+
+1239
+01:06:30,940 --> 01:06:32,620
+So what's the size of the input?
+
+1240
+01:06:32,620 --> 01:06:37,460
+The size of the
+input is going to be
+
+1241
+01:06:37,460 --> 01:06:43,160
+what it takes to write down
+the DFA and the two strings, u
+
+1242
+01:06:43,160 --> 01:06:52,800
+and v. So here, yeah,
+I mean, I should
+
+1243
+01:06:52,800 --> 01:06:56,335
+have also included as part of
+the input the description of B
+
+1244
+01:06:56,335 --> 01:06:56,835
+itself.
+
+1245
+01:06:56,835 --> 01:07:01,920
+
+
+1246
+01:07:01,920 --> 01:07:06,240
+But that's going to be
+more in my favor because--
+
+1247
+01:07:06,240 --> 01:07:08,370
+this is slightly
+incorrect, because B
+
+1248
+01:07:08,370 --> 01:07:10,620
+itself has to appear
+as part of the input,
+
+1249
+01:07:10,620 --> 01:07:12,220
+so apologies for that.
+
+1250
+01:07:12,220 --> 01:07:15,030
+But still, the
+amount of space used
+
+1251
+01:07:15,030 --> 01:07:17,880
+is going to be order n,
+because these are going
+
+1252
+01:07:17,880 --> 01:07:19,230
+to be actually less than n.
+
+1253
+01:07:19,230 --> 01:07:24,110
+
+
+1254
+01:07:24,110 --> 01:07:26,070
+So we don't run out of
+time for the lecture,
+
+1255
+01:07:26,070 --> 01:07:29,105
+we can save additional
+questions for afterward.
+
+1256
+01:07:29,105 --> 01:07:30,605
+I'll stick around
+for a few minutes.
+
+1257
+01:07:30,605 --> 01:07:33,650
+But I just really have
+one more slide here,
+
+1258
+01:07:33,650 --> 01:07:36,140
+and that is proving
+this theorem that ladder
+
+1259
+01:07:36,140 --> 01:07:38,950
+can be done deterministically
+in polynomial space.
+
+1260
+01:07:38,950 --> 01:07:43,093
+And that's going to be
+important as a kind of preview
+
+1261
+01:07:43,093 --> 01:07:44,885
+of what we're going to
+be doing on Tuesday.
+
+1262
+01:07:44,885 --> 01:07:50,840
+
+
+1263
+01:07:50,840 --> 01:07:54,260
+If this goes a little fast, I'll
+go over it again on Tuesday.
+
+1264
+01:07:54,260 --> 01:07:55,970
+So let's just see how it goes.
+
+1265
+01:07:55,970 --> 01:08:01,240
+So I'm going to show the same
+ladder DFA problem is solvable
+
+1266
+01:08:01,240 --> 01:08:05,342
+deterministically
+in polynomial space.
+
+1267
+01:08:05,342 --> 01:08:07,050
+But this time, it's
+going to be n squared
+
+1268
+01:08:07,050 --> 01:08:09,120
+space instead of
+nondeterministically
+
+1269
+01:08:09,120 --> 01:08:10,290
+in n space.
+
+1270
+01:08:10,290 --> 01:08:11,760
+So there's going
+to be some cost,
+
+1271
+01:08:11,760 --> 01:08:15,040
+but it's only going
+to be a squaring.
+
+1272
+01:08:15,040 --> 01:08:17,140
+So remember what the problem is.
+
+1273
+01:08:17,140 --> 01:08:19,510
+I'm giving you
+that DFA, and I've
+
+1274
+01:08:19,510 --> 01:08:22,300
+given you two strings in
+the language of that DFA.
+
+1275
+01:08:22,300 --> 01:08:26,830
+And I want to know, can I
+get from the first string
+
+1276
+01:08:26,830 --> 01:08:29,979
+to the second string by
+changing one symbol at a time,
+
+1277
+01:08:29,979 --> 01:08:35,200
+but always making sure that
+the strings along the way
+
+1278
+01:08:35,200 --> 01:08:36,505
+are accepted by that DFA?
+
+1279
+01:08:36,505 --> 01:08:40,200
+
+
+1280
+01:08:40,200 --> 01:08:42,990
+So I'm going to introduce
+notation saying,
+
+1281
+01:08:42,990 --> 01:08:45,960
+can I get from string
+u to v by a ladder?
+
+1282
+01:08:45,960 --> 01:08:48,990
+But now I'm limiting how
+many steps I can take.
+
+1283
+01:08:48,990 --> 01:08:51,840
+So I'm writing u to
+v, but doing it only
+
+1284
+01:08:51,840 --> 01:08:55,560
+within B intermediate
+strings, B steps.
+
+1285
+01:08:55,560 --> 01:08:58,590
+So is there a ladder from
+u to v of length at most B?
+
+1286
+01:08:58,590 --> 01:09:01,080
+That's what it means to
+write this notation down.
+
+1287
+01:09:01,080 --> 01:09:03,680
+
+
+1288
+01:09:03,680 --> 01:09:07,069
+So I'm going to give you
+a recursive procedure
+
+1289
+01:09:07,069 --> 01:09:10,609
+to solve the bounded ladder
+problem, where it's just
+
+1290
+01:09:10,609 --> 01:09:13,819
+like before, but now
+I'm going to say,
+
+1291
+01:09:13,819 --> 01:09:15,859
+not only does there
+a ladder from u to v,
+
+1292
+01:09:15,859 --> 01:09:23,020
+but there's a ladder
+of length at most B.
+
+1293
+01:09:23,020 --> 01:09:25,840
+And that's going to allow
+me to solve the ladder
+
+1294
+01:09:25,840 --> 01:09:38,760
+problem recursively by
+shrinking the size of B.
+
+1295
+01:09:38,760 --> 01:09:42,479
+So how is this going to work?
+
+1296
+01:09:42,479 --> 01:09:47,540
+
+
+1297
+01:09:47,540 --> 01:09:49,229
+Here is going to be the idea.
+
+1298
+01:09:49,229 --> 01:09:55,430
+So here's my u and my
+v. And the procedure
+
+1299
+01:09:55,430 --> 01:10:00,770
+is going to work by instead of
+nondeterministically guessing
+
+1300
+01:10:00,770 --> 01:10:03,230
+the steps that take
+me from work to play,
+
+1301
+01:10:03,230 --> 01:10:05,150
+because I don't have
+nondeterminism anymore,
+
+1302
+01:10:05,150 --> 01:10:07,280
+I have to operate
+deterministically.
+
+1303
+01:10:07,280 --> 01:10:10,145
+What I'm going to do is work--
+
+1304
+01:10:10,145 --> 01:10:13,810
+
+
+1305
+01:10:13,810 --> 01:10:15,140
+instead of going from--
+
+1306
+01:10:15,140 --> 01:10:19,880
+looking at the very first
+thing that follows from u,
+
+1307
+01:10:19,880 --> 01:10:22,510
+I'm going to jump
+right to the middle
+
+1308
+01:10:22,510 --> 01:10:25,075
+and try every possible
+middle string.
+
+1309
+01:10:25,075 --> 01:10:28,668
+
+
+1310
+01:10:28,668 --> 01:10:31,210
+I have no clue even what that
+middle string should look like,
+
+1311
+01:10:31,210 --> 01:10:33,945
+so I'm going to try all
+possibilities in sequence.
+
+1312
+01:10:33,945 --> 01:10:37,360
+
+
+1313
+01:10:37,360 --> 01:10:39,220
+Once I have one of
+those possibilities,
+
+1314
+01:10:39,220 --> 01:10:41,380
+I'm going to
+recursively try to solve
+
+1315
+01:10:41,380 --> 01:10:43,690
+the problem by splitting that.
+
+1316
+01:10:43,690 --> 01:10:48,190
+But I'm now going to divide
+that B value in half.
+
+1317
+01:10:48,190 --> 01:10:50,710
+So here is the maximum
+value we can have.
+
+1318
+01:10:50,710 --> 01:10:52,430
+This is the t from
+the previous slide
+
+1319
+01:10:52,430 --> 01:10:53,605
+which is the maximum length.
+
+1320
+01:10:53,605 --> 01:10:57,790
+
+
+1321
+01:10:57,790 --> 01:11:01,210
+Here, I'm going to try
+every possible intermediate.
+
+1322
+01:11:01,210 --> 01:11:05,530
+Let's start off with A, all A's.
+
+1323
+01:11:05,530 --> 01:11:07,990
+And now I can cut
+the problem in half.
+
+1324
+01:11:07,990 --> 01:11:11,368
+Can I get from work to all
+A's and all A's to play?
+
+1325
+01:11:11,368 --> 01:11:12,910
+Well, very first
+thing I should check
+
+1326
+01:11:12,910 --> 01:11:15,700
+is making sure that
+all A's in fact
+
+1327
+01:11:15,700 --> 01:11:18,100
+is a string in the language.
+
+1328
+01:11:18,100 --> 01:11:20,792
+And if we're thinking
+of the language as--
+
+1329
+01:11:20,792 --> 01:11:22,240
+imagining it's like English--
+
+1330
+01:11:22,240 --> 01:11:24,940
+all A's is not a
+legitimate word.
+
+1331
+01:11:24,940 --> 01:11:27,532
+So you try the next one, AAB.
+
+1332
+01:11:27,532 --> 01:11:28,990
+And this is how
+it's going to work,
+
+1333
+01:11:28,990 --> 01:11:31,210
+but now you're going to be--
+instead of using English,
+
+1334
+01:11:31,210 --> 01:11:33,293
+you're going to feed it
+into the finite automaton,
+
+1335
+01:11:33,293 --> 01:11:37,290
+just one after the next, trying
+every possibility until--
+
+1336
+01:11:37,290 --> 01:11:42,470
+like a clock, like an
+odometer, just trying them all,
+
+1337
+01:11:42,470 --> 01:11:47,060
+until eventually you find a
+string that's in the language.
+
+1338
+01:11:47,060 --> 01:11:49,760
+I'm representing that by
+an English word "able."
+
+1339
+01:11:49,760 --> 01:11:52,460
+Maybe that's the first word
+that you would have found.
+
+1340
+01:11:52,460 --> 01:11:55,190
+And then once you find
+that, you're going to--
+
+1341
+01:11:55,190 --> 01:11:57,890
+can I get from "work"
+to "able" and "able"
+
+1342
+01:11:57,890 --> 01:12:03,100
+to "play" recursively, reusing
+the space again, but now
+
+1343
+01:12:03,100 --> 01:12:06,390
+where the bound is cut in half?
+
+1344
+01:12:06,390 --> 01:12:08,680
+So that's the whole algorithm.
+
+1345
+01:12:08,680 --> 01:12:12,890
+So just going
+through it quickly,
+
+1346
+01:12:12,890 --> 01:12:21,500
+and I will do this again,
+here is my DFA going from u
+
+1347
+01:12:21,500 --> 01:12:23,490
+to v within B steps.
+
+1348
+01:12:23,490 --> 01:12:27,090
+First of all-- oh, this is bad.
+
+1349
+01:12:27,090 --> 01:12:28,160
+t should not be 1.
+
+1350
+01:12:28,160 --> 01:12:31,530
+This should be B. If B is 1--
+
+1351
+01:12:31,530 --> 01:12:33,890
+let me quickly fix that.
+
+1352
+01:12:33,890 --> 01:12:36,230
+So these t's should be B's.
+
+1353
+01:12:36,230 --> 01:12:37,160
+My apologies.
+
+1354
+01:12:37,160 --> 01:12:40,070
+
+
+1355
+01:12:40,070 --> 01:12:41,940
+So if t is 1--
+
+1356
+01:12:41,940 --> 01:12:44,640
+if B is 1, then
+they have to-- then
+
+1357
+01:12:44,640 --> 01:12:47,480
+I'm only allowed a
+ladder of length 1.
+
+1358
+01:12:47,480 --> 01:12:49,550
+Now I just check
+intermediate directly.
+
+1359
+01:12:49,550 --> 01:12:53,990
+Do u and v differ in
+just-- in one place?
+
+1360
+01:12:53,990 --> 01:12:57,530
+If yes, then I accept,
+else, I reject.
+
+1361
+01:12:57,530 --> 01:12:59,690
+If it's greater than
+1, now I'm going
+
+1362
+01:12:59,690 --> 01:13:01,760
+to do this procedure
+that I described.
+
+1363
+01:13:01,760 --> 01:13:09,600
+I'm going to try for each
+possible w in the middle,
+
+1364
+01:13:09,600 --> 01:13:15,770
+I'm going to try that
+w, test whether I
+
+1365
+01:13:15,770 --> 01:13:19,100
+can get from u to w in half
+the number of steps and from w
+
+1366
+01:13:19,100 --> 01:13:20,720
+to v in half the
+number of steps,
+
+1367
+01:13:20,720 --> 01:13:23,750
+and accept if they both accept.
+
+1368
+01:13:23,750 --> 01:13:27,890
+And if trying all
+possible w's, none of them
+
+1369
+01:13:27,890 --> 01:13:29,570
+work, then I know
+that there's no way
+
+1370
+01:13:29,570 --> 01:13:31,670
+to get from u to v in B steps.
+
+1371
+01:13:31,670 --> 01:13:34,130
+And so then I reject.
+
+1372
+01:13:34,130 --> 01:13:38,060
+And then to do the original
+problem, which was not
+
+1373
+01:13:38,060 --> 01:13:43,490
+the bounded ladder problem, I
+do the bounded ladder problem
+
+1374
+01:13:43,490 --> 01:13:46,730
+where I put in t, which is the
+maximum possible length that it
+
+1375
+01:13:46,730 --> 01:13:51,250
+could be to get from work to
+play or to get from u to v.
+
+1376
+01:13:51,250 --> 01:13:54,660
+So the space analysis--
+
+1377
+01:13:54,660 --> 01:13:56,160
+well, I'm kind of
+out of time, here.
+
+1378
+01:13:56,160 --> 01:13:58,243
+So we're going to go through
+this again next time.
+
+1379
+01:13:58,243 --> 01:14:01,210
+
+
+1380
+01:14:01,210 --> 01:14:03,510
+So let me skip that analysis.
+
+1381
+01:14:03,510 --> 01:14:05,040
+I'll review this next time.
+
+1382
+01:14:05,040 --> 01:14:06,360
+I have a very quick Check-in.
+
+1383
+01:14:06,360 --> 01:14:09,660
+I just want to get here.
+
+1384
+01:14:09,660 --> 01:14:14,400
+Find an English word ladder
+that connects the word "must"
+
+1385
+01:14:14,400 --> 01:14:17,480
+to the word "vote."
+
+1386
+01:14:17,480 --> 01:14:18,740
+You can think about that.
+
+1387
+01:14:18,740 --> 01:14:21,410
+I mean, it's not that hard
+to come up with such a word
+
+1388
+01:14:21,410 --> 01:14:25,220
+letter, so I encourage you
+to think about that-- also,
+
+1389
+01:14:25,220 --> 01:14:28,550
+to think about voting,
+which is also important.
+
+1390
+01:14:28,550 --> 01:14:29,390
+That's coming up.
+
+1391
+01:14:29,390 --> 01:14:36,850
+
+
+1392
+01:14:36,850 --> 01:14:38,320
+Another 5 seconds here.
+
+1393
+01:14:38,320 --> 01:14:43,892
+
+
+1394
+01:14:43,892 --> 01:14:45,350
+I'm going to end
+this, so make sure
+
+1395
+01:14:45,350 --> 01:14:47,240
+you get your credit
+for the Check-in.
+
+1396
+01:14:47,240 --> 01:14:52,860
+
+
+1397
+01:14:52,860 --> 01:14:54,825
+So we're at the
+end of the hour--
+
+1398
+01:14:54,825 --> 01:14:58,740
+
+
+1399
+01:14:58,740 --> 01:15:00,990
+end of the 80 minutes, anyway.
+
+1400
+01:15:00,990 --> 01:15:03,960
+So this is what we did today.
+
+1401
+01:15:03,960 --> 01:15:09,060
+And looks like I ran over by
+a minute, so my apologies.
+
+1402
+01:15:09,060 --> 01:15:11,520
+But I'll stick around
+here if any of you
+
+1403
+01:15:11,520 --> 01:15:12,840
+have any further questions.
+
+1404
+01:15:12,840 --> 01:15:16,170
+But otherwise, lecture is over.
+
+1405
+01:15:16,170 --> 01:15:17,580
+See you guys.
+
+1406
+01:15:17,580 --> 01:15:20,710
+Do we know anything about ladder
+for other kinds of languages?
+
+1407
+01:15:20,710 --> 01:15:24,070
+I don't know.
+
+1408
+01:15:24,070 --> 01:15:26,010
+Interesting
+question, whether you
+
+1409
+01:15:26,010 --> 01:15:32,780
+can say some nice things about
+the ladder, the ladder problem,
+
+1410
+01:15:32,780 --> 01:15:33,920
+in other cases.
+
+1411
+01:15:33,920 --> 01:15:36,260
+I don't know.
+
+1412
+01:15:36,260 --> 01:15:40,700
+Why is t here, this value of t?
+
+1413
+01:15:40,700 --> 01:15:48,200
+Sigma to the m, the maximum
+length of a word ladder.
+
+1414
+01:15:48,200 --> 01:15:49,473
+First of all, we have the m.
+
+1415
+01:15:49,473 --> 01:15:51,140
+Maybe I should have
+written this down. m
+
+1416
+01:15:51,140 --> 01:15:57,290
+is the length of the words.
+
+1417
+01:15:57,290 --> 01:16:00,635
+Sigma is the alphabet
+of the words.
+
+1418
+01:16:00,635 --> 01:16:03,400
+
+
+1419
+01:16:03,400 --> 01:16:05,500
+So the number of
+possible different words
+
+1420
+01:16:05,500 --> 01:16:07,120
+is sigma to the m.
+
+1421
+01:16:07,120 --> 01:16:10,540
+These are all possible words
+that there could possibly be.
+
+1422
+01:16:10,540 --> 01:16:15,822
+So there's no reason
+in the word ladder ever
+
+1423
+01:16:15,822 --> 01:16:18,280
+to repeat the word because you
+can just find a shorter word
+
+1424
+01:16:18,280 --> 01:16:22,510
+ladder that still does
+the job of connecting
+
+1425
+01:16:22,510 --> 01:16:25,360
+a start and the end,
+because you can just cut out
+
+1426
+01:16:25,360 --> 01:16:29,890
+that middle part,
+the repeated part.
+
+1427
+01:16:29,890 --> 01:16:35,490
+So in that case, the
+longest possible word
+
+1428
+01:16:35,490 --> 01:16:38,602
+ladder is going to be the
+total number of possible words
+
+1429
+01:16:38,602 --> 01:16:40,560
+that you can have, which
+is going to be sigma--
+
+1430
+01:16:40,560 --> 01:16:43,680
+the size of sigma to the m.
+
+1431
+01:16:43,680 --> 01:16:46,240
+Explain again why coNP
+is a subset of PSPACE.
+
+1432
+01:16:46,240 --> 01:16:51,940
+
+
+1433
+01:16:51,940 --> 01:16:56,830
+Well, maybe I'll
+say it this way.
+
+1434
+01:16:56,830 --> 01:17:00,670
+Why is it every coNP
+language also in PSPACE?
+
+1435
+01:17:00,670 --> 01:17:03,220
+Well, take the complement
+of your coNP language.
+
+1436
+01:17:03,220 --> 01:17:05,140
+That's an NP language.
+
+1437
+01:17:05,140 --> 01:17:07,613
+An NP language is in PSPACE
+because we proved that.
+
+1438
+01:17:07,613 --> 01:17:08,530
+That's what we proved.
+
+1439
+01:17:08,530 --> 01:17:11,820
+
+
+1440
+01:17:11,820 --> 01:17:14,580
+But if a language is in
+PSPACE, its complement
+
+1441
+01:17:14,580 --> 01:17:18,360
+is also in PSPACE, because
+for a deterministic procedure,
+
+1442
+01:17:18,360 --> 01:17:20,205
+you can just flip the
+answer of the machine.
+
+1443
+01:17:20,205 --> 01:17:24,510
+
+
+1444
+01:17:24,510 --> 01:17:29,520
+So if B, language B, is in coNP,
+its complement, B complement,
+
+1445
+01:17:29,520 --> 01:17:32,670
+is in NP, which is in PSPACE.
+
+1446
+01:17:32,670 --> 01:17:34,320
+So B complement is in PSPACE.
+
+1447
+01:17:34,320 --> 01:17:37,740
+So now PSPACE-- you
+can invert the answer.
+
+1448
+01:17:37,740 --> 01:17:40,090
+And now B is also in PSPACE.
+
+1449
+01:17:40,090 --> 01:17:43,110
+I hope that helps.
+
+1450
+01:17:43,110 --> 01:17:48,150
+Somebody's giving me the answer
+to get from "must" to "vote."
+
+1451
+01:17:48,150 --> 01:17:51,240
+But I've seen that answer.
+
+1452
+01:17:51,240 --> 01:17:56,010
+There are online tools that
+will answer word ladders.
+
+1453
+01:17:56,010 --> 01:18:00,922
+So you just plug in the
+start and the finish,
+
+1454
+01:18:00,922 --> 01:18:02,380
+and it'll give you
+the word ladder.
+
+1455
+01:18:02,380 --> 01:18:04,590
+And then the one
+that this person
+
+1456
+01:18:04,590 --> 01:18:07,860
+has sent me is the one
+you get from that tool,
+
+1457
+01:18:07,860 --> 01:18:12,450
+so I suspect he didn't
+find it himself.
+
+1458
+01:18:12,450 --> 01:18:14,730
+Before lecture, I actually
+solved that on my own,
+
+1459
+01:18:14,730 --> 01:18:16,020
+besides the one that--
+
+1460
+01:18:16,020 --> 01:18:18,810
+I know the one that
+the tool will give you.
+
+1461
+01:18:18,810 --> 01:18:23,040
+So that tool gives one
+in, I think, five steps.
+
+1462
+01:18:23,040 --> 01:18:25,080
+And I found one on
+my own in six steps.
+
+1463
+01:18:25,080 --> 01:18:26,620
+It's not that hard.
+
+1464
+01:18:26,620 --> 01:18:31,200
+Yeah, "must," "most,"
+"lost," "lose,"
+
+1465
+01:18:31,200 --> 01:18:34,340
+"rose," "rote," and "vote."
+
+1466
+01:18:34,340 --> 01:18:37,610
+So they made that seven steps.
+
+1467
+01:18:37,610 --> 01:18:41,585
+Anyway, for short words, you
+can solve these generally
+
+1468
+01:18:41,585 --> 01:18:42,710
+pretty quickly on your own.
+
+1469
+01:18:42,710 --> 01:18:45,180
+
+
+1470
+01:18:45,180 --> 01:18:45,680
+What else?
+
+1471
+01:18:45,680 --> 01:18:47,240
+What else can I do for you?
+
+1472
+01:18:47,240 --> 01:18:52,530
+
+
+1473
+01:18:52,530 --> 01:18:54,660
+Do we need to worry
+about coming back
+
+1474
+01:18:54,660 --> 01:19:00,447
+to a previously visited word on
+the construction on this page?
+
+1475
+01:19:00,447 --> 01:19:02,280
+No, we don't have to
+worry about coming back
+
+1476
+01:19:02,280 --> 01:19:03,990
+to a previously visited word.
+
+1477
+01:19:03,990 --> 01:19:05,910
+All you need to worry
+about is making sure
+
+1478
+01:19:05,910 --> 01:19:09,660
+that you bound how long
+are you going to go for.
+
+1479
+01:19:09,660 --> 01:19:15,610
+And that's where the previously
+visited issue comes in.
+
+1480
+01:19:15,610 --> 01:19:24,580
+If the word ladder that you
+found repeats some word,
+
+1481
+01:19:24,580 --> 01:19:26,950
+well, then there would have
+been a shorter word ladder
+
+1482
+01:19:26,950 --> 01:19:28,180
+that would have also worked.
+
+1483
+01:19:28,180 --> 01:19:35,740
+But it still shows that it's
+possible to get from the start
+
+1484
+01:19:35,740 --> 01:19:41,050
+word to the finish word if you
+have a repeated one in between.
+
+1485
+01:19:41,050 --> 01:19:43,070
+So that doesn't matter.
+
+1486
+01:19:43,070 --> 01:19:44,740
+We don't have to
+worry about that.
+
+1487
+01:19:44,740 --> 01:19:47,030
+If you did, then it
+would be problem.
+
+1488
+01:19:47,030 --> 01:19:48,590
+So I think I will--
+
+1489
+01:19:48,590 --> 01:19:49,120
+4:05.
+
+1490
+01:19:49,120 --> 01:19:51,280
+I think I'm going to head out.
+
+1491
+01:19:51,280 --> 01:19:52,330
+See you all, guys.
+
+1492
+01:19:52,330 --> 01:19:55,280
+And I'm going to join my
+TAs in a meeting shortly.
+
+1493
+01:19:55,280 --> 01:19:55,780
+So bye-bye.
+
+1494
+01:19:55,780 --> 01:19:58,290
+Thank you for being here.
+
+1495
+01:19:58,290 --> 01:20:09,387

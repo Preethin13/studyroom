@@ -1,0 +1,18 @@
+[
+  {"id": "1a", "prompt": "P ≤ TIME(n^5)?", "answer": "False", "reason": "False, hierarchy theorem."},
+  {"id": "1b", "prompt": "NSPACE(n^5) ≤ PSPACE?", "answer": "True", "reason": "True, Savitch’s theorem."},
+  {"id": "1c", "prompt": "coNP ≤ PSPACE?", "answer": "True", "reason": "True, PSPACE is closed under complement."},
+  {"id": "1d", "prompt": "NP ≤ BPP?", "answer": "Open", "reason": "Open, stated in lecture."},
+  {"id": "1e", "prompt": "P ≤ (NP ∩ coNP)?", "answer": "True", "reason": "True, follows from the definition."},
+  {"id": "1f", "prompt": "PSPACE ≤ (NP ∪ coNP)?", "answer": "Open", "reason": "Open. It would imply NP = coNP. The negation would imply PSPACE is not equal to NP."},
+  {"id": "1g", "prompt": "CLIQUE is coNP-hard?", "answer": "Open", "reason": "Open, equivalent to NP = coNP."},
+  {"id": "1h", "prompt": "ISO is NP-hard?", "answer": "Open", "reason": "Open, stated in lecture."},
+  {"id": "1i", "prompt": "TQBF is EXPSPACE-complete?", "answer": "False", "reason": "False. That would imply PSPACE = EXPSPACE."},
+  {"id": "1j", "prompt": "Log-space reducibility is transitive.", "answer": "True", "reason": "True. Recompute bits of the first reduction."},
+  {"id": "1k", "prompt": "SAT is polynomial-time reducible to the complement of SAT?", "answer": "Open", "reason": "Open, equivalent to NP = coNP."},
+  {"id": "1l", "prompt": "SAT is mapping-reducible to SAT?", "answer": "True", "reason": "True, SAT is decidable."},
+  {"id": "1m", "prompt": "TQBF is log-space reducible to PATH?", "answer": "False", "reason": "False. That would imply PSPACE = NL."},
+  {"id": "1n", "prompt": "HAMPATH is polynomial-time reducible to PATH?", "answer": "Open", "reason": "Open, equivalent to P = NP."},
+  {"id": "1o", "prompt": "PATH is polynomial-time reducible to PATH?", "answer": "True", "reason": "True, PATH is in P."},
+  {"id": "1p", "prompt": "PATH is log-space reducible to PATH?", "answer": "True", "reason": "True, NL = coNL."}
+]

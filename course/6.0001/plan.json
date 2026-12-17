@@ -1,0 +1,242 @@
+{
+  "course": "6.0001",
+  "grading": [
+    {
+      "activity": "Problem sets",
+      "weight": "30%",
+      "detail": "6 problem sets, graded out of 10"
+    },
+    {
+      "activity": "Finger exercises",
+      "weight": "10%",
+      "detail": "Mandatory. Not included in the OpenCourseWare files"
+    },
+    {
+      "activity": "Quiz 1",
+      "weight": "20%",
+      "detail": "Closed book, one page of notes"
+    },
+    {
+      "activity": "Final quiz",
+      "weight": "40%",
+      "detail": "Closed book, two pages of notes"
+    }
+  ],
+  "rules": [
+    "Lectures meet twice a week for 1 hour. Recitation is once a week for 1 hour.",
+    "The course uses Python 3.5. The textbook is Guttag, Introduction to Computation and Programming Using Python, second edition, 2016.",
+    "Students start with two late days. One more can be earned for each day a set is early, up to three late days at once. No other extensions.",
+    "Before the final quiz, at most two problem sets can be dropped and their weight moved onto the final.",
+    "The syllabus calendar gives the lecture for each deadline. A problem-set file may also print a clock time."
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "topic": "What is computation?",
+      "key_date": "Problem set 0 released"
+    },
+    {
+      "number": 2,
+      "topic": "Branching and iteration",
+      "key_date": "Problem set 1 released"
+    },
+    {
+      "number": 3,
+      "topic": "String manipulation, guess and check, approximations, bisection",
+      "key_date": "Problem set 0 due"
+    },
+    {
+      "number": 4,
+      "topic": "Decomposition, abstractions, functions",
+      "key_date": "Problem set 2 released"
+    },
+    {
+      "number": 5,
+      "topic": "Tuples, lists, aliasing, mutability, cloning",
+      "key_date": "Problem set 1 due"
+    },
+    {
+      "number": 6,
+      "topic": "Recursion, dictionaries",
+      "key_date": "Problem set 3 released"
+    },
+    {
+      "number": 7,
+      "topic": "Testing, debugging, exceptions, assertions",
+      "key_date": "Problem set 2 due; Quiz 1"
+    },
+    {
+      "number": 8,
+      "topic": "Object oriented programming",
+      "key_date": null
+    },
+    {
+      "number": 9,
+      "topic": "Python classes and inheritance",
+      "key_date": "Problem set 3 due; Problem set 4 released"
+    },
+    {
+      "number": 10,
+      "topic": "Understanding program efficiency, part 1",
+      "key_date": "Problem set 4 due; Problem set 5 released"
+    },
+    {
+      "number": 11,
+      "topic": "Understanding program efficiency, part 2",
+      "key_date": null
+    },
+    {
+      "number": 12,
+      "topic": "Searching and sorting",
+      "key_date": "Problem set 5 due; Final quiz"
+    }
+  ],
+  "deadlines": [
+    {
+      "id": "ps0",
+      "title": "Problem set 0",
+      "session": 3,
+      "kind": "homework",
+      "file": "ps0-MIT6_0001F16_Getting_Start.pdf",
+      "date": "Tuesday, Sept 13, 2016",
+      "problems": [
+        {
+          "number": "1",
+          "book": "",
+          "label": "ps0-MIT6_0001F16_Getting_Start.pdf",
+          "optional": false
+        },
+        {
+          "number": "1",
+          "book": "",
+          "label": "ps0.py",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ps1",
+      "title": "Problem set 1",
+      "session": 5,
+      "kind": "homework",
+      "file": "ps1.pdf",
+      "date": "11:59 PM, Tuesday, September 20, 2016",
+      "problems": [
+        {
+          "number": "1",
+          "book": "",
+          "label": "ps1a.py",
+          "optional": false
+        },
+        {
+          "number": "2",
+          "book": "",
+          "label": "ps1b.py",
+          "optional": false
+        },
+        {
+          "number": "3",
+          "book": "",
+          "label": "ps1c.py",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ps2",
+      "title": "Problem set 2",
+      "session": 7,
+      "kind": "homework",
+      "file": "ps2-MIT6_0001F16_Pset2.pdf",
+      "date": "Tuesday, September 27th, 2016 at 11:59pm",
+      "problems": [
+        {
+          "number": "1",
+          "book": "",
+          "label": "ps2-MIT6_0001F16_Pset2.pdf",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "quiz1",
+      "title": "Quiz 1",
+      "session": 7,
+      "kind": "exam",
+      "file": "",
+      "date": null,
+      "problems": [],
+      "note": "The syllabus places Quiz 1 at lecture 7. The quiz itself is not in the OpenCourseWare files."
+    },
+    {
+      "id": "ps3",
+      "title": "Problem set 3",
+      "session": 9,
+      "kind": "homework",
+      "file": "ps3-MIT6_0001F16_ProblemSet3.pdf",
+      "date": "Wednesday, October 5, 2016 at 11:59 PM",
+      "problems": [
+        {
+          "number": "1",
+          "book": "",
+          "label": "ps3.py",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ps4",
+      "title": "Problem set 4",
+      "session": 10,
+      "kind": "homework",
+      "file": "ps4-MIT6_0001F16_Pset4.pdf",
+      "date": "October 12, 2016 @ 11:59 PM",
+      "problems": [
+        {
+          "number": "1",
+          "book": "",
+          "label": "ps4a.py",
+          "optional": false
+        },
+        {
+          "number": "2",
+          "book": "",
+          "label": "ps4b.py",
+          "optional": false
+        },
+        {
+          "number": "3",
+          "book": "",
+          "label": "ps4c.py",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ps5",
+      "title": "Problem set 5",
+      "session": 12,
+      "kind": "homework",
+      "file": "ps5-MIT6_0001F16_ps5.pdf",
+      "date": "11:59pm, Wednesday, October 19, 2016.",
+      "problems": [
+        {
+          "number": "1",
+          "book": "",
+          "label": "ps5.py",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "title": "Final quiz",
+      "session": 12,
+      "kind": "exam",
+      "file": "",
+      "date": null,
+      "problems": [],
+      "note": "The syllabus places the final quiz at lecture 12. The quiz itself is not in the OpenCourseWare files."
+    }
+  ]
+}

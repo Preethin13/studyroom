@@ -1,0 +1,224 @@
+{
+  "source": "course/18.404/assignments/final.pdf",
+  "solution": "course/18.404/assignments/final_soln.pdf",
+  "note": "True, false, or open, from the final exam sample. The marked answer is the one written in the solution file.",
+  "questions": [
+    {
+      "id": "lec27-a",
+      "lecture": 27,
+      "prompt": "Is P a subset of TIME(n^5)?",
+      "choices": ["True", "False", "Open"],
+      "answer": "False",
+      "reason": "Hierarchy theorem."
+    },
+    {
+      "id": "lec27-b",
+      "lecture": 27,
+      "prompt": "Is NSPACE(n^5) a subset of PSPACE?",
+      "choices": ["True", "False", "Open"],
+      "answer": "True",
+      "reason": "Savitch’s theorem."
+    },
+    {
+      "id": "lec27-c",
+      "lecture": 27,
+      "prompt": "Is coNP a subset of PSPACE?",
+      "choices": ["True", "False", "Open"],
+      "answer": "True",
+      "reason": "PSPACE is closed under complement."
+    },
+    {
+      "id": "lec27-d",
+      "lecture": 27,
+      "prompt": "Is NP a subset of BPP?",
+      "choices": ["True", "False", "Open"],
+      "answer": "Open",
+      "reason": "Stated in lecture."
+    },
+    {
+      "id": "lec27-e",
+      "lecture": 27,
+      "prompt": "Is P a subset of NP intersect coNP?",
+      "choices": ["True", "False", "Open"],
+      "answer": "True",
+      "reason": "Follows from the definition."
+    },
+    {
+      "id": "lec27-f",
+      "lecture": 27,
+      "prompt": "Is P with a SAT oracle a subset of NP union coNP?",
+      "choices": ["True", "False", "Open"],
+      "answer": "Open",
+      "reason": "It implies NP = coNP. The negation implies PSPACE is not equal to NP."
+    },
+    {
+      "id": "lec27-g",
+      "lecture": 27,
+      "prompt": "Is CLIQUE coNP-hard?",
+      "choices": ["True", "False", "Open"],
+      "answer": "Open",
+      "reason": "Equivalent to NP = coNP."
+    },
+    {
+      "id": "lec27-h",
+      "lecture": 27,
+      "prompt": "Is ISO NP-hard?",
+      "choices": ["True", "False", "Open"],
+      "answer": "Open",
+      "reason": "Stated in lecture."
+    },
+    {
+      "id": "lec27-i",
+      "lecture": 27,
+      "prompt": "Is TQBF EXPSPACE-complete?",
+      "choices": ["True", "False", "Open"],
+      "answer": "False",
+      "reason": "It implies PSPACE = EXPSPACE."
+    },
+    {
+      "id": "lec27-j",
+      "lecture": 27,
+      "prompt": "For any languages A, B, and C, if A logspace-reduces to B and B logspace-reduces to C, does A logspace-reduce to C?",
+      "choices": ["True", "False", "Open"],
+      "answer": "True",
+      "reason": "Recompute the bits of the first reduction."
+    },
+    {
+      "id": "lec27-k",
+      "lecture": 27,
+      "prompt": "Does SAT polynomial-time reduce to the complement of SAT?",
+      "choices": ["True", "False", "Open"],
+      "answer": "Open",
+      "reason": "Equivalent to NP = coNP."
+    },
+    {
+      "id": "lec27-l",
+      "lecture": 27,
+      "prompt": "Does SAT mapping-reduce to SAT?",
+      "choices": ["True", "False", "Open"],
+      "answer": "True",
+      "reason": "SAT is decidable."
+    },
+    {
+      "id": "lec27-m",
+      "lecture": 27,
+      "prompt": "Does TQBF logspace-reduce to PATH?",
+      "choices": ["True", "False", "Open"],
+      "answer": "False",
+      "reason": "It implies PSPACE = NL."
+    },
+    {
+      "id": "lec27-n",
+      "lecture": 27,
+      "prompt": "Does HAMPATH polynomial-time reduce to PATH?",
+      "choices": ["True", "False", "Open"],
+      "answer": "Open",
+      "reason": "Equivalent to P = NP."
+    },
+    {
+      "id": "lec27-o",
+      "lecture": 27,
+      "prompt": "Does PATH polynomial-time reduce to the complement of PATH?",
+      "choices": ["True", "False", "Open"],
+      "answer": "True",
+      "reason": "PATH is in P."
+    },
+    {
+      "id": "lec27-p",
+      "lecture": 27,
+      "prompt": "Does PATH logspace-reduce to the complement of PATH?",
+      "choices": ["True", "False", "Open"],
+      "answer": "True",
+      "reason": "NL = coNL."
+    }
+  ],
+  "sets": [
+    {
+      "title": "Homework 1",
+      "lecture": 5,
+      "file": "hw1.pdf",
+      "items": [
+        "Do not turn in. Book 2.18. CFL intersect regular is CFL.",
+        "Do not turn in. Book 2.26. Chomsky normal form.",
+        "Book 1.32. Parallel addition.",
+        "Book 1.41. Regular languages are closed under perfect shuffle.",
+        "Book 1.53. Sequential addition.",
+        "Book 1.60. A small NFA for strings with an a exactly k places from the end.",
+        "Book 1.61. Any DFA for that language must be large.",
+        "Book 2.24. A tricky context-free language.",
+        "Book 2.27. An if-then-else grammar that is ambiguous.",
+        "Optional. Book 1.59. Synchronizing sequence."
+      ]
+    },
+    {
+      "title": "Homework 2",
+      "lecture": 9,
+      "file": "hw2.pdf",
+      "items": [
+        "Book 2.32. Proving a language is not context-free.",
+        "Book 3.12. A left-reset Turing machine.",
+        "Book 3.18. Decidable if and only if enumerable in lexicographic order.",
+        "Book 4.17. A projection of a decidable language is Turing-recognizable, and the converse.",
+        "Book 4.22. Useless states in a PDA.",
+        "Book 4.25. A decidable DFA problem.",
+        "Book 2.22. A tricky context-free language."
+      ]
+    },
+    {
+      "title": "Homework 3",
+      "lecture": 12,
+      "file": "hw3.pdf",
+      "items": [
+        "Book 5.22 and 5.23. Turing-recognizable if and only if it mapping-reduces to A_TM, and decidable if and only if it mapping-reduces to 0*1*.",
+        "Book 5.25. An undecidable language that mapping-reduces to itself. Can it be Turing-recognizable?",
+        "Book 5.26. A_2DFA and E_2DFA.",
+        "Book 5.21. Testing ambiguity is undecidable.",
+        "Book 6.1. A recursion theorem example.",
+        "Book 6.11. A model of the textbook’s formula.",
+        "Book 4.14. Testing whether a CFG generates 1* is decidable."
+      ]
+    },
+    {
+      "title": "Homework 4",
+      "lecture": 16,
+      "file": "hw4.pdf",
+      "items": [
+        "Book 7.12. MODEXP is in P.",
+        "Book 7.14. P is closed under star.",
+        "Book 7.17. If P = NP, then nearly all languages in P are NP-complete.",
+        "Book 7.26. PUZZLE is NP-complete.",
+        "Book 7.32. U is NP-complete. The book should say NTM M, not TM M.",
+        "Book 7.37. If P = NP, then factoring can be done in polynomial time.",
+        "Book 7.49. Resolution and 2SAT."
+      ]
+    },
+    {
+      "title": "Homework 5",
+      "lecture": 20,
+      "file": "hw5.pdf",
+      "items": [
+        "Book 7.24. Not-all-equal SAT is NP-complete.",
+        "Book 7.25. MAX-CUT is NP-complete.",
+        "Book 8.15. HAPPY-CAT is in P.",
+        "Book 8.10. Go-moku is in PSPACE.",
+        "Book 8.8. EQ_REX is in PSPACE.",
+        "Book 8.13. ALBA is PSPACE-complete.",
+        "Book 7.35. An NP-complete DFA construction problem."
+      ]
+    },
+    {
+      "title": "Homework 6",
+      "lecture": 25,
+      "file": "hw6.pdf",
+      "items": [
+        "Book 8.22. ADD and PAL-ADD are in L.",
+        "Book 8.27. STRONGLY-CONNECTED is NL-complete.",
+        "Book 9.19. USAT is in P with a SAT oracle.",
+        "Book 9.17. P contains a language that no 2DFA decides.",
+        "Book 10.21. EQ_BP is coNP-complete.",
+        "Book 10.20. RP intersect coRP is ZPP.",
+        "Book 10.19. If NP is not a subset of BPP, then NP = RP."
+      ]
+    }
+  ]
+}

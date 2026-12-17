@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Course Q&amp;A</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <p class="kicker">ONE LECTURE · THREE INDEXES</p>
+    <h1>Do slide images improve the answer?</h1>
+    <p class="lede" id="lede">Ask a question. Transcript only, transcript plus slide text, and those plus the slide images answer side by side. Each answer cites the slide, and the time, when the recording shows that slide.</p>
+    <p class="source" id="source"></p>
+  </header>
+  <main>
+    <form id="ask" class="card">
+      <label for="question">Question from the lecture</label>
+      <textarea id="question" name="question" rows="3" placeholder="When does a nondeterministic machine accept?"></textarea>
+      <div class="chips" id="chips"></div>
+      <div class="row">
+        <button class="primary" type="submit">Ask the lecture</button>
+        <button class="ghost" id="score" type="button">Score the labeled questions</button>
+      </div>
+      <p class="status" id="status"></p>
+    </form>
+    <section id="results" class="results" aria-live="polite"></section>
+    <section id="scores" class="card hidden"></section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
